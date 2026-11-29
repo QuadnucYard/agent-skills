@@ -17,6 +17,10 @@ during execution. Do not publish or replace the user's branch implicitly.
 
 ## Admit the plan
 
+- For follow-up work after a completed rebuild, use the active rebuilt stack as
+  the base. Append ordinary fixes through the development workflow. Execute
+  another rebuild only when an authorized requirement needs a history change,
+  and use the current stack as its source.
 - Verify the intended `.jj` repository with `jj root`; use noninteractive
   `jj --no-pager` commands with explicit descriptions. In colocated repositories,
   mutate with jj and use Git only for read-only verification. Preserve unrelated
@@ -99,6 +103,11 @@ during execution. Do not publish or replace the user's branch implicitly.
    copy in the task workspace before handoff. Apply the
    [completion and recovery rules](references/validation-and-recovery.md).
 
+When a completed rebuild replaces the source stack, hand off the rebuilt tip
+as the base for future work. Retire the superseded source from development.
+Keep its commits, safety tags, and existing refs for reference and recovery.
+A no-op or a selective port that leaves its source in use does not retire it.
+
 ## Deviations and reporting
 
 When unexpected complexity affects execution, distinguish inherent feature
@@ -107,10 +116,10 @@ reconstruction mechanics. Cite source evidence and mark mixed or uncertain cause
 Return changed structural needs to planning within the existing authorization;
 do not turn integration difficulty into an implicit refactoring mandate.
 
-Repair reconstruction mistakes within the existing plan through verified
-correction children. New source defects, changed dependencies, ambiguous
-ownership, or different commit purposes return to planning. Do not smuggle
-behavior changes into conflict resolution. If replanning adds an authorized
+During an unfinished rebuild, repair reconstruction mistakes within the existing
+plan through verified correction children. Return to planning for new source
+defects, changed dependencies, ambiguous ownership, or different commit purposes.
+Keep behavior changes separate from conflict resolution. If replanning adds an authorized
 source fix, append it to the preserved source, pin a fresh corrected target,
 and rebuild from the first affected boundary; never move an existing safety tag.
 If extraction is active, regenerate and validate its target against the updated

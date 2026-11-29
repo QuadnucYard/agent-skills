@@ -15,6 +15,11 @@ authorized repairs. Both modes preserve completed changes and can use an
 isolated `jj workspace` when needed. A review-only request ends with findings.
 Restacking, folding patches, and publishing have their own scope.
 
+After a rebuild replaces a stack, use the rebuilt tip for follow-up development
+and verified fix commits. The superseded source is read-only history. Keep the
+rebuilt commits intact and rebuild again only when the task requires a change to
+the history itself.
+
 ## Choose a workspace
 
 Get explicit user approval before affecting another workspace you did not

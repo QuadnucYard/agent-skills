@@ -18,6 +18,9 @@ and result review.
 For an existing rebuilt stack, follow [review the result](references/review-restack.md)
 instead of assuming the execution report proves correctness. Review is read-only;
 report defects and proposed owners without repairing history.
+Plan another rebuild only when the task requires a history change. Use the
+current rebuilt stack as the source for that plan. Ordinary fixes belong in new
+commits on the active stack.
 
 ## Review and design
 

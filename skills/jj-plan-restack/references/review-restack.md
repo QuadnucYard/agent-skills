@@ -143,6 +143,12 @@ errors, and missing evidence. Do not silently repair any of them during review.
 Report separate conclusions for target content, behavior/design adoption,
 intermediate boundaries, and source/ref preservation, followed by blockers and
 verification limits. A partial result is reviewed only through its last proven
-milestone; do not claim the unbuilt suffix passed. If repair is requested, update
-the affected plan before execution and invalidate affected evidence according
-to content, parent-tree, metadata, and check-environment changes.
+milestone; do not claim the unbuilt suffix passed.
+
+For authorized repairs after handoff, append verified fix commits to the active
+rebuilt stack through the ordinary development workflow. Treat the superseded
+source as read-only history. Reopen restack planning only when the requested
+outcome requires changing history, and plan from the current stack. If repairs
+are requested while a rebuild is still in progress, update the affected plan
+before resuming and invalidate affected evidence according to content,
+parent-tree, metadata, and check-environment changes.
