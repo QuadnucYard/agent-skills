@@ -124,7 +124,7 @@ description; do not finish or advance the working-copy change.
    unexpected untracked files. A described empty change is clean.
    Requests to commit existing edits, draft messages, or only describe changes
    do not require an initially empty working copy.
-2. Determine the change's purpose. Prefer `jj describe -m "planned message"`
+2. Determine the change's purpose. Prefer setting a provisional description
    before editing to name the scope and motivation. For quick development,
    identify the plan step when one exists. For exploration, state the goal.
    Inspect existing edits first when continuing a task.
@@ -141,12 +141,13 @@ description; do not finish or advance the working-copy change.
    rules allow the commit. Record what was checked, what is pending or blocked,
    and why. If no tests apply, say so and run applicable verification. Message
    drafting may proceed without claiming verification.
-5. Commit in-scope work where it was done, including in `default`, with
-   `jj commit -m "complete message"`.
-   This creates an empty working-copy change. Prefer this over `jj describe`
-   followed by `jj new`, even when a provisional description exists. For
-   description-only requests, use `jj describe -r <target> -m "message"`
-   without advancing `@`.
+5. Finish verified work where it was done, including in `default`. To commit
+   the whole working-copy change, apply the complete final description to
+   `@` using the stdin workflow below. After it succeeds, read back the
+   description and confirm the working copy still contains the verified change
+   and no new divergence appeared. Run `jj --no-pager new` to start an empty
+   child. A description-only request ends after applying and verifying the
+   description on its target.
 6. Read back the saved description, checking the revision, backticks, and
    newlines. Before handing off file-changing work, verify a clean working copy
    with `jj status` and `jj diff`. Check for conflicts and unexpected untracked
@@ -154,34 +155,55 @@ description; do not finish or advance the working-copy change.
    available for follow-up amends. Report the change ID and verification
    separately. Skip empty completion commits.
 
-Always pass `-m` with the complete subject and body as one literal argument.
-Preserve backticks and actual newlines through a process API or safe shell
-quoting; never evaluate message text or launch an interactive editor.
+## Apply a description from stdin
 
-PowerShell treats backticks as escapes in double-quoted strings; POSIX shells
-can treat them as command substitution. Use shell-appropriate literal quoting:
-PowerShell single-quoted strings or single-quoted here-strings, and POSIX
-single-quoted strings. Handle embedded apostrophes according to that shell's
-rules; double quotes and JSON serialization alone do not protect the message.
-Never strip Markdown backticks to work around shell interpretation.
+Run `jj --no-pager describe --stdin -r CHANGE_ID` under the runner's normal
+repository permissions. Replace `CHANGE_ID` with the resolved target, or use
+`@` for the working-copy change. Pass the complete subject and body through
+the runner's stdin input if available. Otherwise, use the shell's literal
+multiline syntax. Run `jj` directly in the selected shell.
 
-When literal quoting is uncertain, write the complete message to a temporary
-UTF-8 file through a literal file-write API, then read it into a process argument
-without a shell. For example, run this as a saved Python script:
+In POSIX shells, quote the opening delimiter and choose one that does not
+occur on a line by itself in the message.
 
-```python
-from pathlib import Path
-import subprocess
-import sys
+```sh
+jj --no-pager describe --stdin -r CHANGE_ID <<'JJ_DESCRIPTION'
+fix(cache): preserve cached settings
 
-message = Path(sys.argv[1]).read_text(encoding="utf-8")
-subprocess.run(["jj", "--no-pager", "commit", "-m", message], check=True)
+Keep `--no-cache` available for troubleshooting.
+JJ_DESCRIPTION
 ```
 
-Pass only the temporary file's path to the script. For description-only work,
-use `["jj", "--no-pager", "describe", "-r", target, "-m", message]` instead.
-Keep `shell=False` (the default), await completion, and read back the saved
-description to confirm literal backticks and paragraph breaks survived.
+In PowerShell 7+, use a single-quoted here-string with its default UTF-8
+native pipeline encoding. Use another input method if a message line begins
+with the closing marker `'@`. Windows PowerShell 5.1 can add a byte-order
+mark to this pipe. Use the runner's stdin input or the file redirect below
+in Command Prompt when PowerShell 7 is unavailable.
+
+```powershell
+$description = @'
+fix(cache): preserve cached settings
+
+Keep `--no-cache` available for troubleshooting.
+'@
+$description | jj --no-pager describe --stdin -r CHANGE_ID
+```
+
+In Windows Command Prompt, use file redirection if the runner already
+provides a writable temporary location outside the working copy. Save the
+message there as literal UTF-8 without a BOM.
+
+```bat
+jj --no-pager describe --stdin -r CHANGE_ID < "C:\path\to\commit-message.txt"
+```
+
+Check the exit status and read back the full saved description with
+`jj --no-pager log --no-graph -r CHANGE_ID -T description` before continuing.
+Verify the backticks, paragraph breaks, and non-ASCII text as applicable.
+
+For a one-step or path-selective `jj commit`, a runner with a shell-free
+argument array can pass the complete message as one `-m` argument. Keep
+the message text out of shell command strings and avoid interactive editors.
 
 For signing failures, use only a repository-documented solution within existing
 authorization. Otherwise stop, report the issue, and provide the full proposed

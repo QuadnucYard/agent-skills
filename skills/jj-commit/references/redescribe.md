@@ -49,10 +49,11 @@ Use the shared message rules in `SKILL.md` for new descriptions and replacements
    Before applying, confirm the target's commit ID and full description have
    not changed since inspection. If either changed, reread the description and
    recheck the content before reconciling the draft. Record the target
-   and descendant file-tree identities before applying for comparison after. Use
-   `jj describe -r <target> -m "message"` with the safe literal argument handling
-   in `SKILL.md`'s commit workflow. Never use `jj commit`, edit files, split, squash, or restack just to
-   repair a description. A metadata rewrite changes commit IDs and can rewrite
+   and descendant file-tree identities before applying for comparison after.
+   Apply the replacement with `jj describe --stdin` using the
+   [stdin workflow](../SKILL.md#apply-a-description-from-stdin). Never use
+   `jj commit`, edit files, split, squash, or restack just to repair a
+   description. A metadata rewrite changes commit IDs and can rewrite
    descendants; do not bypass immutability or rewrite published history without
    authorization. If blocked, provide the replacement text and explain why it
    was not applied.
