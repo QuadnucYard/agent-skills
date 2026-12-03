@@ -2,6 +2,19 @@
 
 Reusable workflows for coding and research agents. Requires Bun 1.3.14+ and Git. Node.js is not required.
 
+## Give an agent one skill
+
+Provide [the `skill-router` skill](skills/skill-router/SKILL.md) and read access to
+this checkout. The router uses each skill's description to pick what to load for
+the task. It reads the selected skills directly from the checkout, so you only
+need to register the router with the agent.
+
+To install the router on its own, select `--skill skill-router` using the
+installer below. Include the checkout path with the task, for example
+`Use $skill-router. The agent-skills checkout is at <path>. Review this PR.`
+
+## Skill catalog
+
 | Skill | Purpose |
 | --- | --- |
 | `academic-paper-writing` | Draft and revise academic papers with properly placed definitions and evidence-backed claims. |
@@ -24,6 +37,7 @@ Reusable workflows for coding and research agents. Requires Bun 1.3.14+ and Git.
 | `requirement-alignment-check` | Restate requests for confirmation and check refinements against original intent, ambiguities, and acknowledged issues. |
 | `rust-style-guide` | Apply personal Rust conventions for project layout, naming, types, control flow, and error handling. |
 | `seminar-supervisor` | Critique arguments and designs for substantive defects. |
+| `skill-router` | Discover and load the repository skills relevant to the task from a readable checkout. |
 | `temporal-architecture-review` | Plan or audit how component contracts, feature dependencies, and tests evolve across commits. |
 | `weekly-research-mentor` | Rehearse and review research updates. |
 
