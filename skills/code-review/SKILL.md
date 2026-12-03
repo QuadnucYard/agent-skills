@@ -41,6 +41,14 @@ Trace success, failure, and boundary paths across components.
 - **Adoption:** Verify that callers use the design coherently and obsolete paths
   disappear or have an explicit compatibility purpose. Flag unused abstractions,
   duplicated sources of truth, and incomplete migrations.
+- **Return on investment (ROI):** For material design choices in the change,
+  explain what the design delivers and whether that benefit justifies its
+  complexity, migration effort, and ongoing maintenance cost. Use the current
+  design or a simpler viable approach as the baseline.
+- **Defensive edge cases:** Check whether the scenario can occur under supported
+  conditions and assess its likelihood and impact. Defer substantial optional
+  hardening when the risk reduction is too small to justify the work. Cover
+  cases required by the contract and prefer the smallest remedy that meets it.
 - **Complexity source:** Distinguish complexity inherent in required behavior
   from integration difficulty caused by the existing architecture. Cite the
   contracts and code responsible; both may contribute, and missing evidence
@@ -172,6 +180,13 @@ requirements. Group findings by category, ordered by severity; omit empty groups
 For each finding, state category, severity, acceptance impact, location, evidence,
 trigger and consequence, remedy, and verification. Distinguish confirmed defects
 from questions and optional improvements; omit unsupported claims.
+
+State the ROI of each proposed remedy explicitly. Name the expected benefit
+and weigh it against implementation and verification effort, plus any material
+migration risk or maintenance cost. Use measurements when available and label
+estimates or uncertainty. For optional work, explain whether the tradeoff
+justifies doing it now or deferring it. Required fixes remain acceptance blockers
+regardless of effort. Use the tradeoff to choose a proportionate remedy.
 
 Include a proposed change sequence when splitting is needed, unresolved
 requirement questions, and verification limits. If no substantive findings exist,
