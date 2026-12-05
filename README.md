@@ -32,6 +32,7 @@ installer below. Include the checkout path with the task, for example
 | `jj-repair-state` | Diagnose and repair damaged Jujutsu metadata. |
 | `jj-plan-restack` | Plan restacks and feature extraction, or audit rebuilt behavior, boundaries, and preservation without mutations. |
 | `jj-split` | Split mixed jj changes into semantic commits, with existing-feature fixes and refactors first. |
+| `omp-delegation` | Delegate work to Oh My Pi with an explicit model choice and verify the result. |
 | `pull-upstream-changes` | Merge selected upstream features into a fork or migrate Rust callers to updated crate APIs, with smoke tests at integration checkpoints. |
 | `recognize-stack-features` | Infer vertical features, real consumers, and dependencies across original commit boundaries. |
 | `requirement-alignment-check` | Restate requests for confirmation and check refinements against original intent, ambiguities, and acknowledged issues. |
