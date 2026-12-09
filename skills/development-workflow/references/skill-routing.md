@@ -38,6 +38,7 @@ an automatic post-implementation checklist.
 | Split a bounded set of mixed jj changes into semantic units | `jj-split` | Preserve combined behavior and original history as specified; splitting grants no behavior-fix authority. |
 | Review a jj stack and design a broader reconstruction | `jj-plan-restack` | Owns read-only review, source snapshot, semantic timeline, redistribution, boundaries, and handoff. |
 | Reconstruct a jj stack from an actionable plan | `jj-execute-restack` | Owns authorized fixes, source protection, separate reconstruction, milestone checks, final-tree proof, and recovery. |
+| Solve a specific jj history problem such as transplanting edits across an upstream rename, preserving descendant trees, recovering a patch, or bisecting a regression | `jj-history-recipes` | Supplies command techniques within the owning workflow's scope, or handles a focused operation directly. |
 | Layer fixes while preserving original target IDs | `jj-patch-stack` | Additive patches; applying their squash guide needs explicit rewrite authorization. |
 | Diagnose missing objects or damaged jj operation/working-copy metadata | `jj-repair-state` | Read-only diagnosis first; its recovery procedure supersedes ordinary snapshotting or cleanup commands while state is broken. |
 

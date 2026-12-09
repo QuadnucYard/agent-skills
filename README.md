@@ -28,6 +28,7 @@ installer below. Include the checkout path with the task, for example
 | `jj-execute-restack` | Execute restack or feature-extraction plans and verify each rebuilt commit against its intended target. |
 | `jj-commit` | Write or refresh Conventional Commit descriptions and commit verified jj changes. |
 | `jj-development-workflow` | Develop and apply targeted review fixes with additive history, workspace reuse, and reviewable change descriptions. |
+| `jj-history-recipes` | Handle targeted jj history operations, including difficult rebases, snapshot-preserving edits, patch recovery, and bisection. |
 | `jj-patch-stack` | Add fixes without rewriting existing changes, then guide squashing after approval. |
 | `jj-repair-state` | Diagnose and repair damaged Jujutsu metadata. |
 | `jj-plan-restack` | Plan restacks and feature extraction, or audit rebuilt behavior, boundaries, and preservation without mutations. |
