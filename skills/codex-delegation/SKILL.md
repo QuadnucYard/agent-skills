@@ -50,18 +50,22 @@ Done when: <observable result or evidence that answers the question>
 Return: <deliverables or finding, supporting evidence, and remaining gaps>
 ```
 
-For delivery, describe intended behavior and how to confirm it through its
-normal entry point. Ask Codex to carry out and verify the work, report artifact
-paths and check outcomes, and identify anything it could not finish. For a
-query, ask for the direct answer, where the evidence came from, and which
+For delivery, describe the intended outcome and tell Codex to keep validation
+minimal. Ask it to skip writing tests unless the user requests them, the
+repository requires them, or a specific regression cannot be checked adequately
+with existing coverage. Default to the smallest relevant existing check or
+direct inspection that confirms the changed behavior. Run broader checks only
+when requested, required by the repository, or needed to resolve a concrete
+correctness concern. Ask for artifact paths, the check outcome, and any gaps.
+For a query, ask for the direct answer, where the evidence came from, and which
 claims are inferred or unresolved. Request a rationale only as needed to make
 the result checkable. For a small request, a few sentences are enough.
 
 For example, “Have Sol fix the missing headers in the CSV download” becomes
 “Fix the CSV download so it writes column headers before the data rows.
-Verify with the download entry point and report the result.” If the user asks
-where the headers come from, ask Codex to trace that entry point and cite the
-code that selects the header values, with no changes to files.
+Use one sample download to confirm the header row and report the result.”
+If the user asks where the headers come from, ask Codex to trace that entry
+point and cite the code that selects the header values, with no changes to files.
 
 Use conversation and workspace evidence to resolve routine ambiguity. If
 different interpretations would materially change the result or permissions,
@@ -78,13 +82,14 @@ Remember the session identifier, workspace, model, and current running handle
 as applicable. Keep following the run until the requested outcome is verified
 or a concrete blocker remains.
 
-Treat GPT output as a report. For delivery, inspect the actual artifact or diff
-and confirm the requested checks or external receipt where accessible. For a
-query, check that the answer addresses the question and that material claims
-have evidence. Distinguish checks you ran from checks Codex reported. If results
-are incomplete or contradictory, send a focused follow-up with the observed
-gap. Before retrying a run that may have had side effects, inspect the current
-state so the follow-up handles only unfinished work.
+Treat GPT output as a report. Confirm delivery with the smallest relevant
+artifact, diff, or receipt inspection. Reuse reported check results and repeat
+a check only if independent verification is required or the evidence leaves a
+material gap. For a query, confirm the answer addresses the question and that
+its material claims have evidence. Distinguish checks you ran from checks Codex
+reported. If results are incomplete or contradictory, send a focused follow-up
+with the observed gap. Before retrying a run that may have had side effects,
+inspect the current state so the follow-up handles only unfinished work.
 
 ## Translate the result for the user
 
