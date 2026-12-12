@@ -163,5 +163,5 @@ Other language profiles or backends can reuse the full-file input/output interfa
 and correction/validation contract. A tree-wide tool must additionally establish
 cross-file identity and a path/entity-to-destination map, preserving deletions
 and compatibility stages. Keep candidate generation separate from ownership and
-history mutation; retain source preservation and final-tree equivalence.
+history mutation. Preserve source history and audit the final target delta.
 No additional merger or backend framework is needed to reserve these extensions.

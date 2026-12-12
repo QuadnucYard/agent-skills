@@ -61,8 +61,8 @@ dependency conflict; do not silently relax behavior preservation.
 Use the extraction target protocol below when the source mixes retained work
 and residuals. Verify mainline behavior against the recorded baseline, and its
 tree against the independently prepared target. Audit every residual's content,
-branch point, and preservation destination. Same-base history-only restacks still
-preserve the source tree; they do not implicitly request this narrower mainline.
+branch point, and preservation destination. A same-base restack uses the full
+source scope unless the user requests this narrower mainline.
 
 ## Define the retained contract
 
@@ -110,14 +110,15 @@ Do not derive it by copying the rebuilt tip or bless an unexplained delta after
 the fact. Exact target identity is execution evidence; its intended content and
 acceptance criteria belong in the plan.
 
-The clean tip must equal this target. Review the entire full-source-to-target
-delta against the extraction map, and the pre-fix-to-clean delta against fixes
-plus extraction. Test retained behavior and relevant interactions, and verify
-excluded public entry points or registrations are absent as intended. Passing
-tests alone cannot prove no unplanned change occurred.
+Audit any difference between the clean tip and this target against the recorded
+[restack cleanup](stack-design.md#cleanup-during-a-restack). Review the entire
+full-source-to-target delta against the extraction map, and the pre-fix-to-clean
+delta against fixes, extraction, and cleanup. Test retained behavior and
+relevant interactions, and verify excluded public entry points or registrations
+are absent as intended.
 
 If excluded features should be delivered later, identify their preserved source
 and the retained contracts they depend on; reserve extension seams without
 implementing or rebuilding a second stack unless requested. Multiple requested
-outputs need separate scopes, targets, mappings, and result refs; equality applies
-per output, not between different selections.
+outputs need separate scopes, targets, mappings, and result refs. Compare each
+output against its own target.

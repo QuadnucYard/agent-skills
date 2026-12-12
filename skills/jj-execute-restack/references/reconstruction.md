@@ -18,7 +18,7 @@ before each operation.
 | Selected features excluded from the result | Reconstruct the dependency-closed retained set; compare to the separately pinned extraction target, accounting for all excluded hunks and shared support. |
 | Rebuild onto another branch, often a newer trunk | Start at the pinned destination; skip evidenced fully ported/superseded work and rebuild only the still-needed remainder of partial ports. Compare to the independent integration target. |
 | Pure mechanical movement | Isolate from behavior when both commits remain checkable. |
-| Accidental/noise change | Omit only with approved content change; otherwise preserve it in a coherent commit. |
+| Stale docs or claims, or incidental comment or blank-line churn | Correct or undo it in its owning commit. Record the evidence and the delta under [restack cleanup](validation-and-recovery.md#cleanup-during-a-restack). |
 | Deletion/removal | Treat as a first-class change; use `jj revert` for a known duplicate change, then add any replacement later. |
 | Generated artifact | Follow repository policy; never silently drop it while claiming tree equivalence. |
 | Explained structural conflict | Resolve in a correction child using the conflict-resolution reference, then revalidate the owner and affected descendants. |
@@ -110,10 +110,10 @@ source, not proof that this tactic is safe.
    completeness, and run the relevant behavioral check before splitting or
    creating the next commit.
 7. If a final-state change must be removed or corrected, make the subtraction
-   explicit before adding the replacement. Validate the resulting final tree
-   against `EXPECTED_TIP`. In extraction, never restore the full old tip as a
-   residual: that would reintroduce excluded features. The semantic audit must
-   still account for each excluded intermediate state explicitly.
+   explicit before adding the replacement. Audit the resulting delta from
+   `EXPECTED_TIP` against recorded restack cleanup. In extraction, never restore
+   the full old tip as a residual: that would reintroduce excluded features.
+   The semantic audit must still account for each excluded intermediate state.
 
 ### Mixed-source sequencing
 

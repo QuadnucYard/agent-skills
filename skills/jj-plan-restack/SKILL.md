@@ -11,7 +11,9 @@ description: >
 # Plan a Jujutsu Restack
 
 Produce an actionable reconstruction plan. Review the whole stack before
-choosing boundaries. This skill works independently of `jj-execute-restack`.
+choosing boundaries. Treat the request to restack as settled and plan how to
+rebuild it without evaluating whether to skip the restack. This skill works
+independently of `jj-execute-restack`.
 Feature recognition and user discussion below are mandatory for both planning
 and result review.
 
@@ -52,7 +54,9 @@ commits on the active stack.
   textual applicability does not establish semantic dependency or ownership.
 - Propose fixes with acceptance criteria and destination owners; do not implement
   or commit them. Distinguish authorized fixes from recommendations and unresolved
-  behavior decisions. A same-base history-only request preserves the source tree.
+  behavior decisions. Include evidence-backed documentation and incidental diff
+  cleanup as part of the restack, as defined in
+  [stack design](references/stack-design.md#cleanup-during-a-restack).
 - For planned features or fixes, specify the concrete affected modules, key
   function signatures and caller wiring, and important data structures with
   fields, types, variants, and invariants. Identify existing contracts reused
@@ -97,7 +101,7 @@ commits on the active stack.
   reserve optional possibilities with a brief note and minimal existing boundary.
   Essential uncertainty needs bounded investigation or redesign before dependent
   execution. If unsound behavior already exists in the source, report it and seek
-  an authorized correction; a same-base history-only restack must still preserve the tree.
+  an authorized correction before changing that behavior.
 
 ## Recognize features and discuss with the user
 
@@ -130,9 +134,9 @@ again before finalizing the revised boundaries.
 ## Deliver the plan
 
 Use the [handoff contract](references/plan-contract.md). Retain the longest
-unchanged prefix compatible with the destination ancestry; a later fix
-targeting it moves the affected boundary into the
-rebuilt suffix. If no changes are needed, report a no-op.
+unchanged prefix compatible with the destination ancestry and planned
+reconstruction. A later fix targeting the prefix moves the affected boundary
+into the rebuilt suffix.
 
 Use short jj change IDs with descriptions in user-facing material; keep exact
 commit and operation identities in a separate internal snapshot record. Local

@@ -12,7 +12,7 @@ prepared or last substantively revised. Tie any relative timing to a stated date
 or milestone. Record the repository snapshot separately as specified below.
 
 For a different destination base, apply the contract below in addition to these
-contents; it replaces same-base source-tree equality and prefix assumptions.
+contents; it changes the comparison target and prefix assumptions.
 Also record whether the request is partial feature picking or a full rebuild
 with a focused prefix, following [scope modes](feature-extraction.md#partial-porting-or-a-focused-full-rebuild).
 Map focused, prerequisite, excluded/deferred, and trailing contributions per
@@ -48,7 +48,8 @@ preservation and contribution accounting still cover the whole result.
    Keep immature optional features outside executable fixes and target commits;
    record only minimal extension possibilities. Essential immature designs require
    an investigation or redesign gate, not speculative implementation. Preserve
-   source content unless a correction or exclusion is authorized.
+   source content except for authorized fixes and exclusions and the
+   [cleanup covered by a restack request](stack-design.md#cleanup-during-a-restack).
 3. **History accounting.** Original inventory, semantic timeline, and complete
    redistribution map from [stack design](stack-design.md). Account for every
    source change, meaningful hunk, and state, including removals absent at the tip.
@@ -66,17 +67,20 @@ preservation and contribution accounting still cover the whole result.
    by stack design. State source tactics and evidence:
    selective reconstruction, a small confirmed duplicate slice, or a justified
    final-state partition. Reserve relevant extension boundaries, not speculative
-   commits. If the whole source qualifies unchanged, state the no-op.
+   commits. For a foundational commit followed by many fixups, record the
+   independent slices identified in the squashed view and justify their order,
+   or record why the candidate slices depend on the rest of the change.
 5. **Preservation and completion.** Existing refs and original revisions remain
    unchanged. Reserve fresh safety-tag, clean-bookmark, and planned residual
-   bookmark names; only these new bookmarks may move. With authorized fixes
-   intended for the mainline, the clean tree equals the verified corrected
-   source and its delta from the pre-fix source is exactly those fixes. Otherwise
-   it equals the original source. For [feature extraction](feature-extraction.md),
+   bookmark names; only these new bookmarks may move. For a same-base restack
+   without extraction, use the verified corrected source as the comparison
+   target when authorized fixes exist and the original source otherwise.
+   Record each expected cleanup delta from the applicable target and require
+   a full diff audit. For [feature extraction](feature-extraction.md),
    include the retained/excluded map, dependency closure, authorized adaptations,
    and complete expected source-to-target delta. Require an independently prepared,
-   validated target pinned before reconstruction; clean-to-target equality replaces
-   clean-to-full-source equality. Specify checks at every boundary and final
+   validated target pinned before reconstruction and audit cleanup deltas against
+   that target. Specify checks at every boundary and final
    graph, source, tree, and semantic-timeline checks, plus unavailable evidence.
 6. **Result review.** Identify the comparison mode and evidence needed for the
    [post-restack audit](review-restack.md), including exact execution targets,
@@ -106,19 +110,20 @@ Set `REBUILD_BASE=DESTINATION_BASE`. Source commits already in destination
 ancestry are base-provided evidence, not a source prefix to replay. Retain a
 source prefix only if its exact ancestry already satisfies the requested base;
 otherwise its length is zero. Keep the destination immutable under the same
-source/ref protections. The requested base change is not a history-only no-op.
+source/ref protections.
 
 The rebuilt tip's identity changes, and its tree generally differs from the old
-source tip; source-to-clean tree equality is no longer the completion invariant.
+source tip.
 Specify an independently prepared integration target on the pinned destination,
 combining the remaining source intent, authorized fixes/extraction, and necessary
 adaptations. Require validation and a fresh immutable target tag before clean
 reconstruction. Never derive this target from the rebuilt tip. Audit both the
 destination-to-target delta and the source-to-target delta, separating inherited
 destination changes, ported/superseded work, adaptations, and authorized changes.
-Require clean-to-target tree equality plus behavior checks against the actual
-destination APIs and contracts. If every change is supplied or superseded,
-the verified result may be the destination itself, with complete skip accounting.
+Audit the full clean-to-target delta against the recorded cleanup and check
+behavior against the actual destination APIs and contracts. If every change is
+supplied or superseded, the verified result may be the destination itself,
+with complete skip accounting.
 
 ## Execution and changes
 

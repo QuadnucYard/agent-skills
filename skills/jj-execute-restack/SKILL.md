@@ -32,7 +32,17 @@ during execution. Do not publish or replace the user's branch implicitly.
 - Require a source snapshot record, explicit base/tip and retained prefix,
   original inventory and semantic timeline, complete redistribution map,
   ordered target commits, authorized fixes, per-boundary checks, final-tree
-  target, and unresolved decisions. Missing decisions block affected work.
+  target, and unresolved decisions. A same-base history-only restack requires
+  a rebuilt suffix. Missing decisions block affected work.
+- For a foundational commit followed by many fixups, require analysis of the
+  pinned base-to-tip diff and evidence for moving independently valid slices
+  to the earliest positions their dependencies allow.
+- Check planned boundaries, including the retained prefix, for documentation-only
+  commits and items introduced before their intended use using the
+  [per-commit protocol](references/validation-and-recovery.md#per-commit-check-protocol).
+- Include [restack cleanup](references/validation-and-recovery.md#cleanup-during-a-restack)
+  in the owning rebuilt commits. Keep evidence of the intended deltas for
+  final comparison.
 - Require the selection mode: partial feature picking, or a full rebuild with
   focused work first and other features last. Follow the
   [scope and suffix contract](references/scope-and-safety.md#partial-porting-and-presence-only-suffixes).
@@ -43,7 +53,7 @@ during execution. Do not publish or replace the user's branch implicitly.
   fully/partially ported and superseded mapping, remaining dependency closure,
   and an integration-target contract. Follow
   [destination preparation](references/scope-and-safety.md#another-destination-base);
-  old-source-tip equality does not apply to this mode.
+  compare to the integration target.
 - Compare exact source commit identities, trees, relevant refs, and working-copy
   state to the plan. Short change IDs alone cannot detect rewritten versions.
   Drift blocks affected mutations until an updated plan is available; use the
@@ -94,10 +104,10 @@ during execution. Do not publish or replace the user's branch implicitly.
    dedicated clean bookmark after validation. For structural conflicts use
    [correction children](references/conflict-resolution.md); revalidate rewritten
    owners and affected descendants oldest first.
-4. **Finish.** Prove clean-tip tree equality with `EXPECTED_TIP`, and that
-   the pre-fix-to-clean delta contains precisely the authorized fixes and
-   extraction changes, plus the accounted destination integration delta when
-   changing bases. Audit the target delta independently of the rebuilt tip.
+4. **Finish.** Compare the clean tip with `EXPECTED_TIP` and verify every
+   difference is evidenced cleanup. Verify the complete pre-fix-to-clean
+   delta against the fixes, extraction, destination integration, and cleanup
+   that apply. Audit the prepared target independently of the rebuilt tip.
    Verify preserved source IDs and refs, retained-prefix identity, a separate
    suffix, semantic milestones, and per-commit evidence. Verify a clean working
    copy in the task workspace before handoff. Apply the
@@ -106,7 +116,7 @@ during execution. Do not publish or replace the user's branch implicitly.
 When a completed rebuild replaces the source stack, hand off the rebuilt tip
 as the base for future work. Retire the superseded source from development.
 Keep its commits, safety tags, and existing refs for reference and recovery.
-A no-op or a selective port that leaves its source in use does not retire it.
+A selective port that leaves its source in use does not retire it.
 
 ## Deviations and reporting
 
@@ -117,8 +127,10 @@ Return changed structural needs to planning within the existing authorization;
 do not turn integration difficulty into an implicit refactoring mandate.
 
 During an unfinished rebuild, repair reconstruction mistakes within the existing
-plan through verified correction children. Return to planning for new source
-defects, changed dependencies, ambiguous ownership, or different commit purposes.
+plan through verified correction children. Record newly found cleanup and its
+owner before applying it, and revise the suffix boundary if the owner was
+retained. Return to planning for new source behavior defects, changed
+dependencies, ambiguous ownership, or different commit purposes.
 Keep behavior changes separate from conflict resolution. If replanning adds an authorized
 source fix, append it to the preserved source, pin a fresh corrected target,
 and rebuild from the first affected boundary; never move an existing safety tag.
@@ -134,9 +146,9 @@ Changed content or parent trees invalidate affected behavior evidence. For
 description-only rewrites, prove those trees unchanged, record old-to-new exact
 identities, and recheck descriptions, graph, refs, and metadata-sensitive checks;
 applicable behavior evidence may carry forward. See the
-[validation protocol](references/validation-and-recovery.md) for details. A no-op
-needs no clean bookmark; extraction or destination integration with no rebuilt suffix follows the explicit
-empty-result rules there.
+[validation protocol](references/validation-and-recovery.md) for details.
+Extraction or destination integration with no rebuilt suffix follows the
+explicit completion rules there.
 
 Report findings addressed, final order and source mapping, safety tags, clean
 bookmark, tree comparisons, and verification limits. Use short jj change IDs

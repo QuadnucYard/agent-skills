@@ -9,16 +9,16 @@ First distinguish a completed selective port from an unfinished rebuild. Judge
 a selected port only against its requested capabilities and dependency closure;
 excluded/deferred features are not missing deliveries. For a full focused
 rebuild with an explicit presence-only suffix waiver, apply behavior/design
-review, per-commit verification, and target equality only through `FOCUS_TIP`.
+review, per-commit verification, and target comparison only through `FOCUS_TIP`.
 Check the suffix's requested contribution presence and source/ref preservation,
 and report known gaps without treating waived checks as completion blockers.
 Do not infer a waiver or certify the full stack from the prefix. These scope
-rules override whole-stack review requirements below, including full-target
-equality and validated intermediate boundaries for the waived suffix.
+rules override whole-stack review requirements below, including target
+comparison and validated intermediate boundaries for the waived suffix.
 
 Establish whether the result is complete. For an unfinished rebuild, record the
 last validated milestone and any later unvalidated work separately. Apply the
-final-target equality checks below only to a completed result. Compare a partial
+final-target checks below only to a completed result. Compare a partial
 result to that milestone's intended content and acceptance criteria, using its
 recorded comparison tree when available. Account for the remaining target delta
 as pending work; do not report planned, unbuilt features as dropped regressions.
@@ -37,10 +37,10 @@ this review. Reconcile source and rebuilt capabilities, adoption, and ownership;
 discuss inferred feature boundaries before finalizing boundary findings. An
 existing plan or matching final trees do not replace this step.
 
-- Same-base history only: require source-to-clean tree equality.
+- Same-base history only: compare the clean result to the pinned source.
 - Another destination base: resolve the pinned destination and independent
-  integration target. Require clean-to-target equality, not old-source-to-clean
-  equality. Audit destination-to-target and source-to-target deltas separately.
+  integration target. Compare the clean result to that target. Audit
+  destination-to-target and source-to-target deltas separately.
   Verify fully/partially ported and superseded dispositions against destination
   implementations, consumers, and tests; only the still-needed remainder belongs
   in rebuilt commits. Check preserved destination fixes/removals and actual-base
@@ -49,17 +49,19 @@ existing plan or matching final trees do not replace this step.
 - Behavior-preserving mainline: verify the explicit baseline contract and reject
   behavior-changing features/fixes on the mainline, including ones absorbed into
   refactors. Check residual side-branch ownership, branch points, dependencies,
-  and reference bookmarks; use extraction equality when the source mixes both.
-- Same-base authorized fixes: require equality to the verified corrected source and
+  and reference bookmarks; use the extraction target when the source mixes both.
+- Same-base authorized fixes: compare to the verified corrected source and
   account for the complete original-to-corrected delta.
-- Same-base feature extraction: require equality to the independently prepared retained
+- Same-base feature extraction: compare to the independently prepared retained
   target and audit the full-source-to-target delta against retained/excluded
   ownership and dependency decisions. Follow [extraction scope](feature-extraction.md).
 
 Read both summary and full content diffs, including binary, mode, generated,
-and submodule changes where applicable. An empty final diff establishes content
-equality only; it says nothing about useful boundaries or intermediate validity.
-An explained extraction delta is expected, but an unexplained hunk is a defect.
+and submodule changes where applicable. The clean result may differ from the
+comparison target by evidence-backed
+[restack cleanup](stack-design.md#cleanup-during-a-restack). Verify each
+cleanup hunk against the source and its owning commit. Treat unexplained hunks
+as defects and check commit boundaries even when the final diff is empty.
 
 For example, with exact recorded identities and `EXPECTED_TIP` resolved to the
 appropriate target above, collect evidence without a working-copy snapshot:
@@ -107,10 +109,9 @@ delta separately, even when clean-to-target is empty.
    retained-prefix identity, and a separate rebuilt suffix rooted at the declared
    base. For another destination, distinguish source commits already inherited
    through destination ancestry from reused prefix or newly rebuilt work. Inspect
-   conflicts and unexplained empty or temporary commits. A declared same-base
-   no-op may share the original tip. Extraction or fully supplied/superseded work
-   with no rebuilt suffix may end
-   at `REBUILD_BASE` with an optional fresh result bookmark; it still requires
+   conflicts and unexplained empty or temporary commits. Extraction or fully
+   supplied/superseded work with no rebuilt suffix may end at `REBUILD_BASE`
+   with an optional fresh result bookmark. The result still requires
    target verification and complete exclusion/skip accounting. A stripped feature
    cannot remain in a reused prefix without an explicit valid removal milestone.
 
@@ -118,13 +119,19 @@ delta separately, even when clean-to-target is empty.
 
 Inspect full parent diffs and trace additions across the rebuilt sequence:
 
+- Reject documentation-only commits, especially at the tip, unless their
+  documentation has an independent purpose and could land separately. Route
+  dependent documentation to its owning change.
+- Reject items introduced without their intended use. If a real consumer first
+  appears in a later commit, identify that boundary and propose introducing
+  the item and its wiring there or combining the dependent changes.
 - Reject fixture-only commits unless they add new fixtures to establish baseline
   behavior or contain a large test change with several new test modules. Harness
   or test-execution changes are not fixture-only. Otherwise, propose combining
   fixtures with the implementation they test.
-- Flag blank-line-only changes, including a single added or removed blank
-  line, as restack artifacts. Include necessary blank lines in the relevant
-  implementation change and remove unrelated edits.
+- Flag stale docs and claims and incidental diff churn. Identify the owner
+  that should correct inaccurate text or restore unintentionally removed
+  comments or blank lines.
 - Flag code added in one place and moved in a later commit, including within
   the same file. This leaves the restack unclean: add the code at its final
   location in the introducing commit. Keep an intermediate location only when

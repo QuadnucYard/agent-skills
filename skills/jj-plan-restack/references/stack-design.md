@@ -79,13 +79,20 @@ Prefer one capability across layers or crates, including its integration,
 callers, tests, and documentation. File boundaries and convenient patch
 application do not establish independently valid commits. For an upstream API
 used by downstream behavior, keep the feature coherent across both unless the
-upstream change is independently useful and confidently ready earlier. Record
-that evidence; dependency alone does not justify grouping every upstream change
-ahead of all consumers.
+upstream change already has a real use at an independently valid earlier
+boundary. Record the use and the evidence for that boundary.
 
 Map late fixup hunks to their semantic owners, including corrections across
 moved or extracted code. Line provenance does not decide ownership. Preserve
 meaningful introduction and removal states even when both vanish at the tip.
+
+When the source is one foundational commit followed by many fixups, inspect the
+aggregate diff from the pinned base to the pinned tip as a read-only squashed
+view. Use the net change to identify independent work buried across the source
+commits, such as a refactor that can run on the base with existing callers.
+Verify each candidate against the source diffs, dependencies, and semantic
+timeline. Extract the independently valid slices and place them as early as
+their dependencies allow.
 
 ## Boundaries and order
 
@@ -108,6 +115,13 @@ Reject fixture-only commits unless they add new fixtures to establish baseline
 behavior or contain a large test change with several new test modules. Harness
 or test-execution changes are not fixture-only. Otherwise, keep fixtures with
 the implementation they test.
+
+Reject documentation-only commits at every boundary, especially at the tip,
+unless the documentation has an independent purpose and can land separately.
+Put documentation for a feature, fix, or refactor in the commit that owns it.
+Require each new item to have its intended use in the commit that introduces
+it. If its first real consumer appears later, move the item and its wiring to
+that commit or combine the changes into one coherent boundary.
 
 Respect semantic dependencies first. Among independent units, put the most
 confident, well-understood changes first, using demonstrated correctness and
@@ -137,14 +151,12 @@ adoption rather than size or clean patch application.
   one place and moved later, including within the same file, place it at the
   final location in the introducing commit. Keep an intermediate location only
   when a required migration or compatibility stage needs it.
-- Treat blank-line-only changes, including a single added or removed blank line,
-  as restack artifacts. Include necessary blank lines in the relevant
-  implementation change and omit unrelated edits.
 - Preserve meaningful migration, compatibility, and removal stages. Net-zero
   content does not prove that intermediate behavior is disposable.
 - Retain the longest initial prefix whose content, descriptions, and order fit
-  the plan and whose ancestry satisfies the requested destination base. For a
-  different base, follow the destination/prefix contract in `plan-contract.md`.
+  the plan and whose ancestry satisfies the requested destination base. Keep
+  the planned reconstruction in the suffix. For a different base, follow the
+  destination/prefix contract in `plan-contract.md`.
   A later correction targeting a prefix owner moves that owner and
   subsequent changes into the rebuilt suffix. Never retain scattered originals
   after divergence.
@@ -156,3 +168,19 @@ A final-state partition requires a commit-by-commit audit proving it loses no
 meaningful intermediate state. Plan their sequencing so no content is applied
 both by restoration and duplication. Leave command selection and mutations to
 the executor.
+
+## Cleanup during a restack
+
+Correct stale documentation and claims against the code and behavior at the
+owning commit. Remove claims that the evidence cannot support. Undo incidental
+diff churn, including by restoring comments and blank lines that were removed
+without a purpose. Read the original and surrounding diffs to distinguish churn
+from intentional removals and necessary layout changes.
+
+Fold each correction into its semantic owner. If a cleanup affects a retained
+prefix commit, start the rebuilt suffix at the first affected owner. Record the
+affected paths or claims, evidence, intended correction, and destination in the
+redistribution map. Include the resulting content deltas in the final comparison
+even when they differ from the source or prepared target tree. This cleanup is
+within a restack request. Changes to runtime behavior, compatibility, or feature
+scope still need their own authorization.

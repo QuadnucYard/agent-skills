@@ -90,8 +90,9 @@ including hunks in shared files. Check retained production paths, compatibility,
 and absence of excluded entry points; run the relevant behavior/build checks.
 Pin the verified result with a fresh immutable `TARGET_TAG`, record its exact
 commit/tree identities as `EXPECTED_TIP`, and retain the target-preparation
-evidence. The rebuilt stack must match this target, but must not inherit these
-subtraction commits as a shortcut to clean history.
+evidence. Audit the rebuilt stack against this target under the
+[restack cleanup rules](validation-and-recovery.md#cleanup-during-a-restack).
+Keep the subtraction commits separate from clean history.
 
 With fixes, separately validate pre-fix-to-`OLD_TIP` as fixes and
 `OLD_TIP`-to-`EXPECTED_TIP` as extraction; inspect the combined delta too, since
@@ -126,9 +127,9 @@ diffs against the mapping, separating inherited destination changes, skipped
 source work, adaptations, and authorized fixes/exclusions. Run the relevant
 integration/behavior checks, pin the verified target with a fresh immutable tag,
 and record its exact identity as `EXPECTED_TIP`. Never copy the rebuilt tip to
-prepare it. The old source and destination need not equal this tree; clean-to-
-`EXPECTED_TIP` equality remains required. If nothing remains to port, validate
-the destination as the target and result, accounting for every skipped change.
+prepare it. Audit the clean result against this target under the restack cleanup
+rules. If nothing remains to port, validate the destination as the target and
+result, accounting for every skipped change.
 
 ## Freeze the original
 
@@ -288,20 +289,19 @@ jj bookmark set "$CLEAN_BOOKMARK" -r "$CLEAN_TIP"
 NEW_STACK="$REBUILD_BASE..$CLEAN_TIP"
 ```
 
-Regardless of order, the clean tip's tree must match the recorded expected
-target before cleanup continues:
+Read the full diff against the recorded comparison target:
 
 ```sh
-jj diff --from "$EXPECTED_TIP" --to "$CLEAN_TIP" --summary
+jj diff --from "$EXPECTED_TIP" --to "$CLEAN_TIP" --git
 ```
 
-If the result is non-empty, stop. The wrong range, base, order, or mapping
-was used.
+Verify that any difference is recorded restack cleanup. Investigate unexplained
+hunks before completing the rebuild.
 
 If extraction leaves no suffix, validate `REBUILD_BASE` against `EXPECTED_TIP`
 and account for every omitted source change. Report that base as `CLEAN_TIP`;
 if a result bookmark is needed, create the fresh clean bookmark there after
-validation. This is a verified extraction, not a history-only no-op.
+validation.
 
 ## Mutation gate
 

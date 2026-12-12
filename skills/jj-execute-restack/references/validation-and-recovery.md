@@ -9,11 +9,11 @@ dependencies do not block it. Selected work still requires its prerequisites.
 For a full rebuild with an explicit presence-only suffix waiver, the contract
 in [scope and safety](scope-and-safety.md#partial-porting-and-presence-only-suffixes)
 overrides the whole-stack gates and definition of done below. Apply full
-per-commit review/checks and target equality to `FOCUS_TIP` against
+per-commit review/checks and target comparison to `FOCUS_TIP` against
 `FOCUS_EXPECTED_TIP`. Preserve the focus bookmark while the result bookmark
 reaches the full `CLEAN_TIP`. For the suffix require contribution presence and
 source/ref preservation accounting, not behavior checks, design review, or
-validated full-tip equality. Known suffix failures/conflicts or waived checks
+validated full-tip comparison. Known suffix failures/conflicts or waived checks
 do not block this requested delivery and must be reported as unverified.
 Do not let suffix work rewrite the validated prefix without invalidating and
 rechecking affected prefix evidence. Report the verified scope, full rebuilt
@@ -22,15 +22,15 @@ scope, waiver, skipped checks, and deferred prerequisites separately.
 For a behavior-preserving mainline, verify the recorded baseline contract at
 every retained boundary. Reject any feature/fix that changes it, even when
 folded into a refactor or present in the source. If residual behavior was removed
-from the source, use the independently prepared extraction target for tree
-equality; full-source equality would reintroduce the excluded behavior. Audit
-each preserved residual against its branch parent, run its relevant checks,
+from the source, use the independently prepared extraction target for the tree
+comparison. Audit each preserved residual against its branch parent and run its
+relevant checks,
 verify its fresh bookmark and absence from mainline ancestry, and report its
 source mapping and branch point separately. Account for unimplemented residual
 recommendations without creating commits. Tree equality alone does not prove behavior
 preservation, and baseline defects are not permission to change that baseline.
 
-The clean tip must equal `EXPECTED_TIP`: the independently prepared integration
+Compare the clean tip to `EXPECTED_TIP`: the independently prepared integration
 target for another destination base (composing extraction when requested), the
 extraction target for same-base exclusions, otherwise `ORIGINAL_TIP`. `ORIGINAL_TIP` is
 the corrected full source when fixes exist, otherwise the pre-fix source.
@@ -40,26 +40,30 @@ jj diff --from "$EXPECTED_TIP" --to "$CLEAN_TIP" --summary
 jj diff --from "$EXPECTED_TIP" --to "$CLEAN_TIP" --git
 ```
 
+Exact tree equality is unnecessary when the full diff is explained by
+[recorded restack cleanup](#cleanup-during-a-restack). Verify the correction
+against its source evidence and clean owner. Investigate any unexplained hunk.
+
 With fixes or extraction, inspect the complete pre-fix-to-corrected,
 corrected-to-target, and pre-fix-to-clean diffs. These must account separately
-for authorized fixes, exclusions, and adaptations, with no unexplained hunks.
+for authorized fixes, exclusions, adaptations, and cleanup, with no unexplained
+hunks.
 Check retained behavior and interactions and absence of excluded entry points.
 Verify the target was prepared and validated independently of clean history;
 matching a target copied from the rebuilt tip proves nothing. Never claim
 equality to a full-source tree when extraction intentionally changes it.
 
-For another destination base, old-source-to-clean equality is not required.
-Verify the pinned destination and inspect destination-to-target as well as
-source-to-target diffs. Account separately for inherited destination changes,
-fully/partially ported or superseded work, remaining contributions, and planned
-adaptations/fixes/exclusions. Verify skip evidence, dependency substitutions,
+For another destination base, verify the pinned destination and inspect
+destination-to-target as well as source-to-target diffs. Account separately for
+inherited destination changes, fully/partially ported or superseded work,
+remaining contributions, and planned adaptations/fixes/exclusions. Verify skip evidence, dependency substitutions,
 destination fixes/removals, and behavior against the actual parent contracts.
 Do not use final-tree equality to excuse replaying already supplied changes or
 resurrecting obsolete implementations. Report the destination, integration
 target, and skip mapping alongside the source and clean identities.
 
-Tip equivalence is necessary but insufficient. Compare the rebuilt sequence to
-the semantic timeline recorded during analysis. Every meaningful incremental
+Compare the rebuilt sequence to the semantic timeline recorded during analysis.
+Every meaningful incremental
 feature, migration or compatibility stage, deprecation, and intentional
 removal must appear at an appropriate clean commit, including states no longer
 present in `OLD_TIP`. For every omitted original state, verify the recorded
@@ -96,6 +100,24 @@ graph, and refs. Carry forward applicable behavior evidence explicitly; rerun
 checks dependent on revision metadata or changed execution conditions. A new
 commit hash alone does not invalidate content-based behavior evidence.
 
+## Cleanup during a restack
+
+Correct stale docs and claims against the behavior at the owning commit. Remove
+unsupported claims. Undo incidental churn, including by restoring comments or
+blank lines that the source history or rebuild dropped without a purpose.
+Check the surrounding change and original history. For example, if a refactor
+deleted a still-accurate comment incidentally, keep the comment where it applies
+after the refactor. Preserve intentional removals and meaningful syntax or
+migration changes.
+
+Fold cleanup into the owning rebuilt commit. Record the affected hunk or claim,
+the evidence that it is stale or incidental, the intended correction, and its
+owner in the plan or execution record before applying it. For completed owners,
+use a verified correction child and revalidate affected commits. If an owner is
+in the retained prefix, start the rebuilt suffix there and keep the original
+revision intact. This cleanup is part of the restack. Changes to runtime
+behavior, compatibility, or feature scope still require explicit authorization.
+
 ## Per-commit check protocol
 
 For each clean commit, from oldest to newest:
@@ -103,9 +125,8 @@ For each clean commit, from oldest to newest:
 1. Manually read the complete diff against the commit's actual clean parent;
    do not rely on `--stat`, summaries, tests, or tree equivalence as a proxy.
    Confirm that every hunk belongs to the stated purpose and that no expected
-   hunk is missing. Flag blank-line-only changes, including a single added or
-   removed blank line, as restack artifacts. Include necessary blank lines in
-   the relevant implementation change and remove unrelated edits. Check for
+   hunk is missing. Fix stale documentation or claims and undo incidental
+   comment and blank-line churn under the cleanup rules above. Check for
    code added in one place and moved later, including within the same file;
    add it at its final location in the introducing commit instead. Keep an
    intermediate location only when a required migration or compatibility stage
@@ -114,9 +135,14 @@ For each clean commit, from oldest to newest:
    establish baseline behavior or contain a large test change with several new
    test modules. Harness or test-execution changes are not fixture-only.
    Otherwise, keep fixtures with the implementation they test.
+   Reject documentation-only commits, especially at the tip, unless their
+   documentation has an independent purpose and could land separately. Move
+   dependent documentation to the commit that owns it.
 2. Confirm every referenced symbol,
    schema, generated file, and test fixture is provided by the parent or the
-   commit itself.
+   commit itself. Confirm each new item has its intended use at this boundary.
+   If its first real consumer arrives later, move the item and its wiring to
+   that boundary or combine the dependent changes.
 3. Confirm which semantic milestone the commit realizes and compare its tree
    and behavior with the relevant original milestone evidence. Exact trees need
    not match when boundaries were intentionally redesigned, but the capability
@@ -147,11 +173,10 @@ shows `CLEAN_BOOKMARK` on `CLEAN_TIP` when a clean bookmark was created. Inspect
 the final graph and confirm the
 clean stack is a separate suffix rooted at `REBUILD_BASE`. For same-base rebuilding, its intersection
 with the original range must be exactly the recorded retained prefix; no
-original suffix commit may appear in the rebuilt suffix. If nothing needed
-rebuilding in a history-only no-op, the two tips may be identical and no clean
-bookmark is required. Extraction can instead end at `REBUILD_BASE` with no
-rebuilt suffix and an optional fresh result bookmark. Verify target equality
-and every exclusion even though no new clean commit exists; this is not a no-op.
+original suffix commit may appear in the rebuilt suffix. A same-base
+history-only restack requires a rebuilt suffix. Extraction can end at
+`REBUILD_BASE` with no rebuilt suffix and an optional fresh result bookmark.
+Verify the target comparison and account for every exclusion in that case.
 
 For another destination base, exclude destination ancestry when computing the
 new suffix; source commits already inherited there are not reconstruction
@@ -195,7 +220,7 @@ The explicitly recorded unchanged prefix remains shared and untouched. Abandon o
 newly created duplicates after confirming the exact targets through the
 recorded source-to-new mapping, then rebuild from a freshly verified plan.
 
-### Tree equivalence fails
+### The final diff contains unexplained changes
 
 Inspect the full diff and locate dropped, duplicated, mis-split, mis-absorbed,
 or conflict-resolved hunks. Repair only duplicate or newly reconstructed
@@ -212,8 +237,8 @@ repair of content this workflow produced — a split's assembly, a conflict
 resolution, a new commit — create a new change on top of the affected
 duplicate, fix it there, verify, and squash it into the duplicate per the
 operating contract in `SKILL.md`; never edit the duplicate in place. A
-finding in preserved original content is a reported caveat, not an unapproved
-tree change.
+behavior defect in preserved original content requires an authorized fix.
+Apply documentation and incidental diff cleanup under the rules above.
 
 ## Report
 
@@ -221,17 +246,18 @@ State the pre-fix and corrected source tips, base, `REBUILD_BASE`, retained pref
 suffix counts, clean tip, the safety tag and clean bookmark with their target
 short jj change IDs, original and clean commit counts, fixups folded or
 distributed across multiple destinations, preserved semantic milestones,
-justified omitted states, splits, reorders, checks run, tree equivalence,
-internal original-commit preservation, and remaining caveats. Never expose a
+justified omitted states, splits, reorders, checks run, and the final target diff
+with evidence and owners for each cleanup delta. Include evidence of
+original-commit preservation and remaining caveats. Never expose a
 commit ID/Git hash in the report or other user-facing output; identify each
 reported revision with at least its short jj change ID and enough role/ref
 context to disambiguate it. A result is not complete until every item is
 evidenced or explicitly marked unverified.
 
 For extraction, also report retained/excluded features, dependency adaptations,
-target tag and identity, full-source-to-target delta audit, and clean-to-target
-equality. Distinguish source defects, reconstruction defects, plan/scope errors,
-and evidence gaps; the execution report is input to a post-restack review, not
+target tag and identity, full-source-to-target delta audit, and the audited
+clean-to-target result. Distinguish source defects, reconstruction defects,
+plan/scope errors, and evidence gaps; the execution report is input to a post-restack review, not
 proof that it passed. Such a review reads both histories and actual parent
 boundaries, reuses only still-valid evidence, and makes no mutations.
 
@@ -247,10 +273,10 @@ boundaries, reuses only still-valid evidence, and makes no mutations.
   bookmark was created, it targets `CLEAN_TIP`; a clean bookmark is optional
   when no suffix was rebuilt. Extraction to `REBUILD_BASE` still meets the
   target contract.
-- Clean and expected-target trees are identical; any difference from the full
-  source is exactly the verified authorized fixes/extraction delta and, for
-  another base, the accounted destination integration delta. Integration/extraction
-  target tags and their preparation evidence remain preserved unchanged.
+- The complete final diff against the comparison target is accounted for by
+  verified restack cleanup. The complete diff from the source is accounted
+  for by fixes, extraction, destination integration, and cleanup as applicable.
+  Preserve integration/extraction target tags and their preparation evidence.
 - Every meaningful incremental state in the original semantic timeline has a
   validated clean destination, including features absent from the final tree;
   every omission has an explicit evidence-backed justification.
