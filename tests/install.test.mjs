@@ -70,6 +70,7 @@ for (const [name, resource] of [
   ["skill-router", "SKILL.md"],
   ["development-workflow", "references/skill-routing.md"],
   ["experiment-design-and-audit", "references/report-contract.md"],
+  ["typst-paper-writing", "references/method-and-formalization.md"],
   ["recognize-stack-features", "scripts/stack_evidence.py"],
   ["jj-plan-restack", "scripts/analyze-history.nu"],
   ["jj-execute-restack", "assets/mergiraf.toml"],

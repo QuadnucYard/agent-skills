@@ -15,32 +15,55 @@ installer below. Include the checkout path with the task, for example
 
 ## Skill catalog
 
+### Skill discovery and delegation
+
 | Skill | Purpose |
 | --- | --- |
-| `academic-paper-writing` | Draft and revise academic papers with properly placed definitions and evidence-backed claims. |
+| `skill-router` | Discover and load the repository skills relevant to the task from a readable checkout. |
 | `codex-delegation` | Send tasks and read-only questions to GPT through Codex, then verify and explain the results. |
-| `code-review` | Review requirements, behavior, design quality, and change boundaries. |
+| `omp-delegation` | Delegate work to Oh My Pi with an explicit model choice and verify the result. |
+
+### Planning and development
+
+| Skill | Purpose |
+| --- | --- |
 | `development-workflow` | Connect relevant skills from requirements and planning through implementation, review, and verified commits. |
-| `experiment-design-and-audit` | Design experiments and audit settings, execution, results, fair comparisons, and anomalous outcomes. |
+| `requirement-alignment-check` | Restate requests for confirmation and check refinements against original intent, ambiguities, and acknowledged issues. |
 | `feature-planning` | Confirm design details and prioritize incremental features with effective tests and evidence-based confidence. |
+| `rust-style-guide` | Apply personal Rust conventions for project layout, naming, types, control flow, and error handling. |
+| `pull-upstream-changes` | Merge selected upstream features into a fork or migrate Rust callers to updated crate APIs, with smoke tests at integration checkpoints. |
+
+### Design and code review
+
+| Skill | Purpose |
+| --- | --- |
 | `feature-plan-review` | Audit feature boundaries, dependencies, complexity, and verifiable delivery; reject structurally unclear plans with a rewrite request. |
+| `code-review` | Review requirements, behavior, design quality, and change boundaries. |
 | `fix-commit-review` | Audit bug-fix claims, completeness, cost, scope, ownership, and reuse; separate existing defects from commit corrections. |
-| `jj-execute-restack` | Execute restack or feature-extraction plans and verify each rebuilt commit against its intended target. |
-| `jj-commit` | Write or refresh Conventional Commit descriptions and commit verified jj changes. |
+| `temporal-architecture-review` | Plan or audit how component contracts, feature dependencies, and tests evolve across commits. |
+| `recognize-stack-features` | Infer vertical features, real consumers, and dependencies across original commit boundaries. |
+
+### Jujutsu workflows and history
+
+| Skill | Purpose |
+| --- | --- |
 | `jj-development-workflow` | Develop and apply targeted review fixes with additive history, workspace reuse, and reviewable change descriptions. |
+| `jj-commit` | Write or refresh Conventional Commit descriptions and commit verified jj changes. |
 | `jj-history-recipes` | Handle targeted jj history operations, including difficult rebases, snapshot-preserving edits, patch recovery, and bisection. |
 | `jj-patch-stack` | Add fixes without rewriting existing changes, then guide squashing after approval. |
-| `jj-repair-state` | Diagnose and repair damaged Jujutsu metadata. |
-| `jj-plan-restack` | Plan restacks and feature extraction, or audit rebuilt behavior, boundaries, and preservation without mutations. |
 | `jj-split` | Split mixed jj changes into semantic commits, with existing-feature fixes and refactors first. |
-| `omp-delegation` | Delegate work to Oh My Pi with an explicit model choice and verify the result. |
-| `pull-upstream-changes` | Merge selected upstream features into a fork or migrate Rust callers to updated crate APIs, with smoke tests at integration checkpoints. |
-| `recognize-stack-features` | Infer vertical features, real consumers, and dependencies across original commit boundaries. |
-| `requirement-alignment-check` | Restate requests for confirmation and check refinements against original intent, ambiguities, and acknowledged issues. |
-| `rust-style-guide` | Apply personal Rust conventions for project layout, naming, types, control flow, and error handling. |
+| `jj-plan-restack` | Plan restacks and feature extraction, or audit rebuilt behavior, boundaries, and preservation without mutations. |
+| `jj-execute-restack` | Execute restack or feature-extraction plans and verify each rebuilt commit against its intended target. |
+| `jj-repair-state` | Diagnose and repair damaged Jujutsu metadata. |
+
+### Research and academic writing
+
+| Skill | Purpose |
+| --- | --- |
+| `experiment-design-and-audit` | Design experiments and audit settings, execution, results, fair comparisons, and anomalous outcomes. |
+| `academic-paper-writing` | Draft and revise academic papers with properly placed definitions and evidence-backed claims. |
+| `typst-paper-writing` | Draft and review Typst manuscripts, reconcile theory with implementation, and track changes to the argument. |
 | `seminar-supervisor` | Critique arguments and designs for substantive defects. |
-| `skill-router` | Discover and load the repository skills relevant to the task from a readable checkout. |
-| `temporal-architecture-review` | Plan or audit how component contracts, feature dependencies, and tests evolve across commits. |
 | `weekly-research-mentor` | Rehearse and review research updates. |
 
 ## Install

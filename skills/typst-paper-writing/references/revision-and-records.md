@@ -1,0 +1,63 @@
+# Revision and working records
+
+## Preserve the story behind each revision
+
+Before changing the framing, explanatory decomposition, order or role of any part of the paper, capture the current presentation. This applies even without an original outline, a review comment or a change in scientific meaning.
+
+- Keep intended changes in the working outline or notes. After applying a change, update the outline to show the current argument and append a separate entry to the project's decision history. Use `notes/story-changes.md` if there is no equivalent. Keep it outside the published manuscript.
+- Record the revision or date, previous and new story or organization, rationale, affected sections or displays, and consequences for meaning, evidence and implementation correspondence. Explicitly identify presentation-only changes. Link relevant review items or discrepancy notes.
+- Preserve earlier entries when reversing or superseding a decision. A current outline, source diff or brief handoff alone cannot explain the history. Routine wording edits that preserve framing and organization need no entry.
+- For a chat-only rewrite, return the complete entry with the revision. For read-only review, identify proposed changes and missing records in the findings without writing files.
+
+### Example entry
+
+**Revision 4 — Overview, Method and Figure 2**
+
+- **Before** The overview followed the prototype's queue operations.
+- **After** The overview establishes the reachability invariant, illustrates it on a path, then explains the queue as one way to maintain it.
+- **Reason** Readers can now see why each update preserves the invariant before encountering scheduling details.
+- **Impact** Presentation only. The update rule, proof obligations, execution order and measured variant are unchanged.
+
+## Review comments and incremental revision
+
+The user may leave review questions, suggestions, or objections as Typst source comments, or provide feedback in successive messages. Preserve their intent and distinguish discussion from authorization to edit.
+
+1. Read the comment and enough surrounding text to understand its concern; identify affected claims, definitions, sections, or evidence.
+2. Discuss the issue with the user. Explain the interpretation, proposed change, rationale, and meaningful alternatives or tradeoffs when relevant. Do not silently implement an unresolved suggestion. An explicit, unambiguous approval or direct instruction to apply the specific change counts as agreement; do not require duplicate confirmation.
+3. After agreement, apply the smallest coherent change, including explicitly necessary cross-file consistency fixes. If a proposed change would materially alter a scientific claim, the scope of the requested revision, or another accepted decision, discuss that dependency before changing it.
+4. Update the source comment (or the existing review tracking system) with the agreed decision, resolution status, and a concise record of what changed. Keep the original user comment verbatim, either alongside the update or in a traceable review archive. Do not delete or mark unresolved comments as resolved. If the anchor text moves or is removed, retain the comment in a meaningful location or archive it with a pointer.
+5. For each incremental feedback batch, start from the latest working version, identify new, superseded, and still-open items, and carry forward previous decisions. Apply independent approved edits even if other comments remain open. If feedback conflicts with an earlier decision or is ambiguous in a material way, clarify only that part. Avoid rewriting unaffected passages or restarting the manuscript from the original draft.
+
+Use the existing review-comment convention. If none exists, a lightweight example is:
+
+```typst
+// [Review: R-012] <original user comment, kept verbatim>
+// [Review-Status: R-012] Open | Agreed | Applied | Verified | Deferred
+// [Resolution: R-012] <agreed decision and actual change, if applied>
+```
+
+Choose one current status; `Verified` requires actual verification, and `Deferred` is not equivalent to resolved. Keep the user's original wording separate from agent-authored logic and status comments. Do not create artificial review items for routine edits.
+
+## Backups before substantial deletion
+
+- Before deleting, condensing, or replacing a substantial passage (e.g., a complete paragraph, multiple sentences carrying substantive content, a subsection, a figure/table body, or an entire file), save the exact pre-edit content. When in doubt, back it up. Ordinary typographical fixes need no separate backup.
+- Store backups in a designated non-published location such as `notes/deletions/`, or the project's existing archival area. Use unique names or append-only records; never overwrite earlier backups. Include the original path, section/label or nearby anchor, date/revision identifier, reason, and related review ID if applicable. Preserve Typst source, comments, citations, and relevant context, not only rendered text or a summary.
+- Create and verify the backup before making the destructive edit. Version control can supplement this record, but do not rely on an unstaged diff, an assumed commit, or a remote history alone. Do not use destructive history operations. If no recoverable backup can be made, leave the affected passage intact and report the blocker.
+- Keep the archive out of all manuscript includes and publication artifacts. Mention backup locations in the handoff so the user can inspect or restore the deleted material. Do not restore archived text into the manuscript without authorization.
+
+## Working records
+
+Keep the records relevant to the task synchronized with the paper. Reuse existing equivalent files; do not duplicate documentation for its own sake.
+
+| Record | Minimum useful contents |
+| --- | --- |
+| Outline | Section goal, ordered paragraph roles, prerequisites, intended claim, planned evidence |
+| Story history | One entry per narrative or organizational change, as described above |
+| Design discrepancies | Competing accounts, evidence, chosen semantics, rationale, defects, affected claims and reruns |
+| Citation registry | Citation key, locations, exact claim(s) supported, role of the source, verification status or caveat |
+| Symbols | Printed symbol, alias, meaning, domain, scope, definition location, first dependent use and substantive uses |
+| Terminology | Canonical term, variants, meaning, scope, definition location, first dependent use and substantive uses |
+| Evaluation plan | RQ, design, data, configurations, dependencies, missing evidence, rerun status |
+| Evaluation claims | RQ and claim, metric, comparison, evidence location/table/figure, limitations and status |
+| Review log (if used) | Stable review ID, original comment, source location, agreement, status and implemented change |
+| Deletion archive | Exact removed source, original location, revision/date, reason, related review ID |
