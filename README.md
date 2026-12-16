@@ -100,14 +100,14 @@ From the repository directory, install everything:
 
 ```sh
 bun install --frozen-lockfile
-bun run install:skills --global --yes
+bun run install:skills --yes
 ```
 
-Edit skills in the checkout and rerun the install command to use local changes.
+The local installer installs globally by default. Edit skills in the checkout and rerun the install command to use local changes.
 To pull committed changes and reinstall:
 
 ```sh
-bun run sync:skills --install --global --yes
+bun run sync:skills --install --yes
 ```
 
 Sync requires a clean worktree and fast-forward history. Run

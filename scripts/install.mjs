@@ -19,6 +19,7 @@ export async function install(input = process.argv.slice(2)) {
     throw new Error("Run bun install --frozen-lockfile in the skills repository first.");
   if (!args.some((arg) => ["--agent", "-a"].includes(arg))) args.push("--agent", "codex");
   if (!args.some((arg) => ["--skill", "-s"].includes(arg))) args.push("--skill", "*");
+  if (!args.some((arg) => ["--global", "-g"].includes(arg))) args.push("--global");
   const result = Bun.spawn([process.execPath, cli, "add", source, ...args], {
     cwd: process.cwd(),
     stdin: "inherit",

@@ -45,7 +45,7 @@ async function runInstall(skills) {
 test("real skills CLI installs available skills with every resource", async () => {
   const sandbox = await runInstall(["*"]);
   const source = path.join(root, "skills");
-  const installed = path.join(sandbox, ".agents", "skills");
+  const installed = path.join(sandbox, "home", ".agents", "skills");
   const names = readdirSync(source);
   assert.ok(names.length > 0, "Repository must contain installable skills");
   assert.deepEqual(readdirSync(installed).sort(), names.sort());
@@ -77,7 +77,7 @@ for (const [name, resource] of [
 ]) {
   test(`${name} installs independently with its resources`, async () => {
     const sandbox = await runInstall([name]);
-    const installed = path.join(sandbox, ".agents", "skills");
+    const installed = path.join(sandbox, "home", ".agents", "skills");
     assert.deepEqual(readdirSync(installed), [name]);
     verifySkill(path.join(installed, name));
     assert.deepEqual(
