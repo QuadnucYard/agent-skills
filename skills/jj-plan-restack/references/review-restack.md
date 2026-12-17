@@ -119,6 +119,10 @@ delta separately, even when clean-to-target is empty.
 
 Inspect full parent diffs and trace additions across the rebuilt sequence:
 
+- Reject the entire sequence if the last commit bundles unrelated residual
+  changes, even when the tip matches the target exactly. A blind `jj restore`
+  from the final state can produce this pattern. Cite the mixed hunks and
+  identify which commits should own them.
 - Reject documentation-only commits, especially at the tip, unless their
   documentation has an independent purpose and could land separately. Route
   dependent documentation to its owning change.

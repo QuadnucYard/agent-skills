@@ -115,6 +115,11 @@ source, not proof that this tactic is safe.
    the full old tip as a residual: that would reintroduce excluded features.
    The semantic audit must still account for each excluded intermediate state.
 
+Before using `jj restore` from the final state for the last commit, verify that
+every remaining hunk serves its planned purpose. Reject the sequence if a blind
+restore bundles unrelated residual changes. Remap the hunks to their owning
+commits and rebuild from the earliest affected boundary.
+
 ### Mixed-source sequencing
 
 When clean history combines selectively reconstructed milestones, confirmed
