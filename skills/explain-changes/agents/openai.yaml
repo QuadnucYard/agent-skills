@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain Changes"
+  short_description: "Explain the problem, solution, and impact of a change"
+  default_prompt: "Use $explain-changes to explain what problem these commits solve, how the solution works, and what changes as a result."

@@ -38,6 +38,7 @@ installer below. Include the checkout path with the task, for example
 | Skill | Purpose |
 | --- | --- |
 | `feature-plan-review` | Audit feature boundaries, dependencies, complexity, and verifiable delivery; reject structurally unclear plans with a rewrite request. |
+| `explain-changes` | Explain the problem, solution, and impact of a change or series of commits. |
 | `code-review` | Review requirements, behavior, design quality, and change boundaries. |
 | `fix-commit-review` | Audit bug-fix claims, completeness, cost, scope, ownership, and reuse; separate existing defects from commit corrections. |
 | `temporal-architecture-review` | Plan or audit how component contracts, feature dependencies, and tests evolve across commits. |
