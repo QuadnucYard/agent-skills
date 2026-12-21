@@ -25,18 +25,20 @@ The user may leave review questions, suggestions, or objections as Typst source 
 1. Read the comment and enough surrounding text to understand its concern; identify affected claims, definitions, sections, or evidence.
 2. Discuss the issue with the user. Explain the interpretation, proposed change, rationale, and meaningful alternatives or tradeoffs when relevant. Do not silently implement an unresolved suggestion. An explicit, unambiguous approval or direct instruction to apply the specific change counts as agreement; do not require duplicate confirmation.
 3. After agreement, apply the smallest coherent change, including explicitly necessary cross-file consistency fixes. If a proposed change would materially alter a scientific claim, the scope of the requested revision, or another accepted decision, discuss that dependency before changing it.
-4. Update the source comment (or the existing review tracking system) with the agreed decision, resolution status, and a concise record of what changed. Keep the original user comment verbatim, either alongside the update or in a traceable review archive. Do not delete or mark unresolved comments as resolved. If the anchor text moves or is removed, retain the comment in a meaningful location or archive it with a pointer.
+4. Preserve unresolved comments. For resolved feedback, archive the user's original wording verbatim along with the decision, status and actual change. Leave a [design note](#design-notes-for-resolved-feedback) beside the affected text, including for feedback received in chat.
 5. For each incremental feedback batch, start from the latest working version, identify new, superseded, and still-open items, and carry forward previous decisions. Apply independent approved edits even if other comments remain open. If feedback conflicts with an earlier decision or is ambiguous in a material way, clarify only that part. Avoid rewriting unaffected passages or restarting the manuscript from the original draft.
 
-Use the existing review-comment convention. If none exists, a lightweight example is:
+Track one current status in the review log (Open, Agreed, Applied, Verified or Deferred). Mark an item Verified only after checking the change. Deferred items remain open. Skip review items for routine edits.
+
+### Design notes for resolved feedback
+
+Replace the resolved discussion in the manuscript with a note that states the problem, why the revision addresses it and which alternative would reintroduce it. Follow the [source comment rules](typst-authoring.md#diff-friendly-writing) so the note stands on its own. Move it with the claim. If the passage disappears, place the note where the same mistake could recur.
 
 ```typst
-// [Review: R-012] <original user comment, kept verbatim>
-// [Review-Status: R-012] Open | Agreed | Applied | Verified | Deferred
-// [Resolution: R-012] <agreed decision and actual change, if applied>
+// NOTE: The earlier wording implied a guarantee for all inputs.
+// Keep “observed on both tasks” because the experiments cover only those tasks.
+// Avoid “always succeeds” unless a proof establishes the general claim.
 ```
-
-Choose one current status; `Verified` requires actual verification, and `Deferred` is not equivalent to resolved. Keep the user's original wording separate from agent-authored logic and status comments. Do not create artificial review items for routine edits.
 
 ## Backups before substantial deletion
 

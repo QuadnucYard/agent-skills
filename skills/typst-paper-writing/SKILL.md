@@ -13,6 +13,14 @@ Build the argument around the contribution and the evidence needed to establish 
 Adapt the presentation to the venue, language, genre and audience.
 Report conflicts with project or venue requirements.
 
+## First read in a manuscript project
+
+When you first read this skill for a manuscript project, read the project
+instructions and add or update a short entry in the applicable `AGENTS.md`.
+Direct future manuscript work to `$typst-paper-writing` and summarize the core
+rules on definitions, evidence, challenge framing and review notes. If the
+project is explicitly read-only, include the proposed entry in the handoff.
+
 ## Scientific requirements
 
 **Define before use. Use every definition.** Explain each technical concept before
@@ -30,6 +38,11 @@ and their consequences for proofs and experiments. Keep proposed behavior,
 proven guarantees, implemented capabilities and measured results distinct.
 Never invent evidence, citations, experiments, capabilities or guarantees.
 
+**Separate problem and method challenges.** In the motivation, identify what
+any solution must address. In the overview, explain which additional difficulties
+arise from specific design choices. Make the same distinction in
+[motivating cases and diagrams](references/argument-and-story.md#link-motivating-cases-to-challenges).
+
 **Tell the story in the order readers need.** Reorder, combine, split, rename or
 abstract implementation steps when that improves the explanation. Preserve
 scientific meaning and flag any material change to a claim, method, definition
@@ -45,12 +58,12 @@ Combine them when a change crosses topics. Resolve links from this skill.
 
 | Task | Guidance |
 | --- | --- |
-| Outlines, prose, dependencies, terminology or reorganization | [Argument and story](references/argument-and-story.md) |
-| Overview, algorithm, theory, guarantees or conflicting accounts | [Method and formalization](references/method-and-formalization.md) |
+| Motivation, challenges, outlines, prose, terminology or dependencies | [Argument and story](references/argument-and-story.md) |
+| Overview, design choices, algorithms, formalization, guarantees or conflicting accounts | [Method and formalization](references/method-and-formalization.md) |
 | Research questions, experiments, metrics or results | [Evaluation](references/evaluation.md) |
 | Diagrams, evidence displays or captions | [Figures and tables](references/figures-and-tables.md) |
 | Source support, bibliography or citation registry | [Citations](references/citations.md) |
-| Typst source, project layout, notation or builds | [Typst authoring](references/typst-authoring.md) |
+| Typst source, project layout, shared styles, notation or builds | [Typst authoring](references/typst-authoring.md) |
 | Story changes, comments, incremental revisions, backups or working records | [Revision and records](references/revision-and-records.md) |
 
 ## Workflow
@@ -58,7 +71,7 @@ Combine them when a change crosses topics. Resolve links from this skill.
 1. **Inspect the scope.** Read project instructions, the entry point and affected
    neighboring sections, user drafts, outlines, definitions and relevant evidence.
    Identify protected files, the current argument and the documented build command.
-   For review only, report findings without editing files, records or artifacts.
+   For review only, report findings without editing the manuscript or its records.
 2. **Plan the argument.** Identify each section's role, claims, prerequisites and
    evidence. For evaluation, consult the research questions, metrics and evidence
    map. Capture the existing story before reorganizing it. Start new manuscripts
@@ -71,8 +84,11 @@ Combine them when a change crosses topics. Resolve links from this skill.
    leave the passage intact and report the blocker.
 4. **Revise within scope.** Work from the latest version. Treat user review comments
    as discussion items until their resolution is agreed. Apply already authorized
-   changes without asking again. Preserve earlier decisions, unresolved comments
-   and concurrent work. Avoid reformatting untouched prose.
+   changes without asking again. Follow the
+   [review procedure](references/revision-and-records.md#review-comments-and-incremental-revision)
+   to preserve feedback and record the rationale for each resolution beside the
+   edited passage. Preserve earlier decisions and concurrent work. Avoid
+   reformatting untouched prose.
 5. **Synchronize.** Update affected aliases, terms, symbols, citations, diagrams,
    evidence records, review statuses and the working outline. Append the actual
    story changes to the history. Recheck dependencies after moves and deletions.
@@ -88,13 +104,15 @@ context or changes outside the requested scope.
       sound design. Discrepancies, potential defects and consequences are recorded.
 - [ ] Proofs, sources and actual data support the claims. Empirical conclusions
       cover only the evaluated versions and conditions.
-- [ ] Research questions are answerable. Comparisons, metrics, oracles, aggregation
-      and uncertainty are explicit where applicable. Results report exceptions.
+- [ ] Research questions are answerable and task selection is justified.
+      Comparisons, metrics, oracles, aggregation and uncertainty are explicit
+      where applicable. Results report exceptions.
 - [ ] Figures and tables have a clear purpose, labels, units and informative captions.
 - [ ] The organization serves the argument. Each story change has a history entry
       and any change in meaning is explicit.
-- [ ] Working records and review statuses are current. Substantial removals have
-      verified backups. Protected files and unrelated changes are intact.
+- [ ] Resolved feedback has a self-contained design note. Working records and
+      review statuses are current. Substantial removals have verified backups.
+      Protected files and unrelated changes are intact.
 
 After source edits, build the actual entry point and check diagnostics, references,
 terminology and the diff. Report unavailable prerequisites and unverified checks.

@@ -4,11 +4,18 @@
 
 - Begin with the paper's central contribution and the evidence needed to establish it. Assign each section a distinct argumentative function. Plan each section's opening, logical order, and expected takeaway before polishing sentences.
 - Consider alternative ways to explain the same contribution. A motivating failure can establish the problem before the method. A central invariant can explain why several operations belong together. Choose the order that makes the reasoning easiest to follow.
+- Connect adjacent subsections and subsubsections through the question left open or the result the next step needs. Before the first child heading, consider a short introduction explaining the shared goal and why the parts follow in this order.
 - For each paragraph, identify what the reader needs on entry and what the next paragraph can now assume. Give a short explanation before deferring technical details.
 - Prefer one substantive role per paragraph. Start with a claim, question, transition, or definition that makes its role clear; follow with explanation or evidence. Move sentences that belong to another argument. Avoid repeating a claim unless the new occurrence serves a distinct purpose.
 - Keep the manuscript at the paper's abstraction level. Choose names for explanatory accuracy rather than matching internal identifiers. Avoid implementation-specific names and incidental engineering details unless necessary for understanding, reproducibility, or a stated contribution.
 - Maintain a traceable chain from problem to gap, contribution, design, and supporting evidence. Remove orphan technical concepts and unsupported promises. Keep context that is needed to understand the problem, assumptions, evaluation, or limitations even if it is not part of the method itself.
 - Prefer precise, concise statements to inflated novelty or generic benefits. Do not conflate a plausible explanation with an established causal result. Scope conclusions to the available evidence.
+
+## Link motivating cases to challenges
+
+Show what each case demonstrates before introducing the proposed mechanism. For example, multiple paths can reach the same node regardless of the algorithm. Keeping a work queue free of duplicate entries becomes relevant only after choosing a queue-based approach.
+
+Give cases and challenges distinct labels and state their relationship in both the prose and the diagram. Use wording such as “Case A illustrates Challenge 1.” A bare “C1” beside a case can look like a case number.
 
 ## Check definitions in both directions
 
@@ -44,6 +51,7 @@ Do not force empirical sections or this exact order onto theoretical papers, qua
 
 ## Voice, terminology, and emphasis
 
+- Split sentences with nested clauses. Keep conditions close to the claims they qualify. Give long parenthetical explanations their own sentences and reserve parentheses for brief asides such as examples.
 - In English, use “We” for authorial decisions, definitions, and evaluation actions; use the method/system name or a precise noun for what the artifact itself does. Follow venue or disciplinary voice requirements.
 - Default to Typst `_emph_` for first introductions of important technical terms and `*strong*` for meaningful paragraph lead-ins, table headers, or key result labels. Do not bold routine prose or italicize every occurrence of a term. Use mathematical typography according to its semantics and the venue.
 - Explain a newly emphasized concept when introducing it, before relying on it. Follow a bold result label with evidence or interpretation.

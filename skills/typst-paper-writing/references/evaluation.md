@@ -8,9 +8,14 @@ Adapt the evaluation to the actual study design. Some papers have no baselines, 
 - Example: prefer “How accurately does the proposed method identify relevant cases?” to “Can we evaluate the proposed method on the dataset?” Make comparisons explicit when central to the question.
 - Build a mapping: `RQ → claim → comparison/control → metric → data/oracle → evidence → qualified conclusion`. Check that the resulting study can actually answer the question.
 - Prefer organizing RQs by distinct scientific claims (e.g., overall effectiveness, then cost, then component effects) when this yields meaningful shared comparisons. A scenario-, benchmark-, or task-oriented split is acceptable when different settings require different methods or evidence. Explain the distinction and avoid forced aggregation.
+- Explain why each task tests the claim and what the tasks cover together. For two tasks, explain why both are needed, whether for complementary coverage or replication. Flag missing rationale for the author.
 - Audit redundant metrics both within and across RQs. Keep complementary metrics when they expose different error modes or tradeoffs. Do not multiply experiments that answer the same question without adding evidence. Distinguish computational efficiency from other performance dimensions rather than treating them as interchangeable.
 
-## Shared experimental setup
+## Experimental setup
+
+Present comparable experiments in a consistent sequence, such as task, dataset, metric, then result. Keep the order of datasets and metrics consistent across experiments. Present shared details once and use the same sequence for task-specific differences.
+
+### Shared setup
 
 Put common, stable setup information in a shared section; defer RQ-specific choices to their RQ. State what differs rather than repeating common settings.
 
@@ -20,7 +25,7 @@ Put common, stable setup information in a shared section; defer RQ-specific choi
 - If metrics vary by RQ, say where they are defined. Describe common metrics once if truly identical. For each RQ, explain the required ground truth and which dataset fields, annotations, or procedures supply it.
 - After defining the objects of comparison and their shared conditions, describe the comparison protocol: what is held fixed, what varies, which units are compared, and how results will be interpreted.
 
-## RQ-specific methods and metrics
+### RQ-specific methods and metrics
 
 Separate metric definitions/calculation from results, using a short dedicated subsection or clearly labeled paragraph where complexity warrants it. Specify:
 

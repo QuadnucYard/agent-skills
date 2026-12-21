@@ -20,8 +20,13 @@ For example, a reachability algorithm starts at the source and extends the reach
 
 ## Explain the chosen design
 
+- Link each major step to the problem it addresses. Identify further constraints imposed by that step, such as maintaining a queue without duplicates, only after introducing the step.
 - Test the overview as a self-contained explanation: can a reader trace the input through the major steps to the output, identify why the steps fit together, and understand what the subsequent method subsections will explain?
 - In detailed method sections, focus on mechanism and formal specification. Do not repeat motivations, challenge-to-step mappings, or obvious benefits already established in the overview. Explain locally when rationale is needed for an otherwise unclear definition or assumption.
 - For non-obvious design choices, explain why a meaningful alternative was not selected, under which assumptions, and what tradeoff follows. Do not invent alternative designs or imply measured superiority without evidence. Not every routine step needs justification.
 - Audit entities, intermediate products, and steps introduced in background, overview, or diagrams against the chosen design. Remove unused details unless they serve another explicit role. Ensure every promised component is specified or clearly scoped out.
 - Cite selectively in methods: support a specific non-obvious design choice, acknowledge borrowed/adapted methods, or establish a necessary known fact. Attribute borrowed material even if it is routine. Avoid unrelated citation surveys inside algorithm descriptions.
+
+## Choose the level of formalism
+
+Prefer prose for simple conditions and interpretations. Use formulas when readers need to inspect dependencies, reproduce calculations or reuse relations. Explain what each formula means and follow the [notation guidance](typst-authoring.md#math-notation-and-syntax) for recurring expressions.

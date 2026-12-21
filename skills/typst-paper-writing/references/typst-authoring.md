@@ -24,7 +24,7 @@ notes/
   evaluation-plan.md      # Planned experiments, missing evidence, reruns
   evaluation-claims.md    # RQ/claim-to-evidence mapping
   deletions/              # Recoverable pre-edit text for substantial removals
-  review-log.md           # Optional review history if inline comments are insufficient
+  review-log.md           # Original feedback and status unless tracked elsewhere
 ```
 
 - Compose sections with `#include`; import shared definitions explicitly in each dependent file. Do not assume imports in the entry point are inherited by included files.
@@ -36,6 +36,8 @@ notes/
 ## Modular source and aliases
 
 Use shared `#let` definitions for recurring technical names, method and baseline names, benchmark names, variant labels, and nontrivial or rename-prone mathematical notation. Define each shared alias once. Readers still need an explanation in the manuscript. Do not create aliases for ordinary prose or every local mathematical variable. Keep presentation separate from semantic definitions when useful.
+
+Extract recurring styles into shared functions named for their purpose. For example, define `#let rule-name(body) = smallcaps(body)` once and use `#rule-name[Assign]` in prose, rule headings and tables. Change the function when the venue changes the style.
 
 Illustrative files:
 
@@ -83,8 +85,9 @@ We compare its success rate with that of #method-name on the same candidate sets
 
 A figure/table file should return its body without duplicating the surrounding numbered figure. Use stable descriptive labels and `@label` references, not hard-coded section, figure, table, or equation numbers. Choose explicit `kind` when automatic inference is unreliable. Respect the existing template and bibliography style.
 
-## Math and syntax
+## Math notation and syntax
 
+- Check frequent expressions for crowded subscripts and superscripts. Consider a short distinct symbol for a recurring quantity with fixed indices. State the shorthand's scope and preserve indices that distinguish varying quantities.
 - Distinguish math mode, markup mode, and code mode. Use named aliases directly in math when appropriate, and `#alias` in markup. Use quoted math text or `op(...)` for multi-letter notation as appropriate.
 - Avoid the subscript/function-call parsing trap: if the intended expression is a subscripted symbol followed by an ordinary parenthesized argument, use `$a_b (c)$` or explicit grouping, rather than `$a_b(c)$`, where the parentheses may bind to the subscript or be parsed as a math call. Preserve intentional Typst calls such as `frac(a, b)`; do not globally insert spaces before parentheses.
 - Use the manuscript's existing Typst version, template, and packages. Consult the official documentation for unfamiliar or version-sensitive syntax. Avoid new dependencies unless they provide a clear benefit.
@@ -92,7 +95,8 @@ A figure/table file should return its body without duplicating the surrounding n
 ## Diff-friendly writing
 
 - Use one sentence per source line for new or modified prose. Split very long sentences at natural clause boundaries if helpful. Use blank lines between paragraphs; do not introduce unintended line breaks in rendered prose. Do not reflow untouched paragraphs.
-- Precede each new or modified argumentative body paragraph with `// [Logic] ...` summarizing its role in the argument. Preserve or update existing logic comments. Use `// NOTE:` for technical caveats and the project's convention for review status. Keep comments out of the rendered text.
+- Precede each new or modified argumentative body paragraph with `// [Logic] ...` summarizing its role in the argument. Preserve or update existing logic comments. Use `// NOTE:` for technical caveats. Follow the [design note guidance](revision-and-records.md#design-notes-for-resolved-feedback) when recording a review resolution.
+- Write self-contained source comments. Keep ephemeral review IDs, checklist numbers and volatile source line numbers such as `R-001`, `H1`, `M4`, `L2`, `draft.typ:941` and `object.rs:469` out of all comments. Keep any needed references in the review log and keep source comments out of rendered text.
 
 ## Build and check the source
 
