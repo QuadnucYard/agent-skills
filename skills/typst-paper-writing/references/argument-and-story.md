@@ -11,6 +11,15 @@
 - Maintain a traceable chain from problem to gap, contribution, design, and supporting evidence. Remove orphan technical concepts and unsupported promises. Keep context that is needed to understand the problem, assumptions, evaluation, or limitations even if it is not part of the method itself.
 - Prefer precise, concise statements to inflated novelty or generic benefits. Do not conflate a plausible explanation with an established causal result. Scope conclusions to the available evidence.
 
+## Maintain `outline.typ`
+
+Create `outline.typ` as a working document for inspecting the current manuscript's argument. Use the project's existing location for `outline.typ` or place it at `notes/outline.typ`. Keep it outside the published manuscript.
+
+- Follow the reading order of the assembled paper. Mirror its section and subsection hierarchy, and place the paragraph summaries under their corresponding headings in the same order.
+- Write one concise sentence per paragraph that states the point it makes or the claim it supports. For a definition or transition, state what it establishes or connects. Preserve qualifications that affect a claim's scope. Write the summary in terms specific enough to reveal what the paragraph actually contributes.
+- Read the outline by itself to check whether the claims build on one another, whether a section advances the argument, and where the paper repeats a point or leaves a gap. Record proposed moves or new claims in planning notes until the manuscript incorporates them.
+- Sync `outline.typ` in the same revision whenever the paper's structure, section content or claims change. Add, remove, move or rewrite entries to match the edited paper. Compare the affected sections and their entries in reading order before handing off the revision.
+
 ## Link motivating cases to challenges
 
 Show what each case demonstrates before introducing the proposed mechanism. For example, multiple paths can reach the same node regardless of the algorithm. Keeping a work queue free of duplicate entries becomes relevant only after choosing a queue-based approach.

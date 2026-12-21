@@ -18,8 +18,9 @@ Report conflicts with project or venue requirements.
 When you first read this skill for a manuscript project, read the project
 instructions and add or update a short entry in the applicable `AGENTS.md`.
 Direct future manuscript work to `$typst-paper-writing` and summarize the core
-rules on definitions, evidence, challenge framing and review notes. If the
-project is explicitly read-only, include the proposed entry in the handoff.
+rules on definitions, evidence, challenge framing, review notes and keeping
+`outline.typ` current. If the project is explicitly read-only, include the proposed
+entry in the handoff.
 
 ## Scientific requirements
 
@@ -74,8 +75,10 @@ Combine them when a change crosses topics. Resolve links from this skill.
    For review only, report findings without editing the manuscript or its records.
 2. **Plan the argument.** Identify each section's role, claims, prerequisites and
    evidence. For evaluation, consult the research questions, metrics and evidence
-   map. Capture the existing story before reorganizing it. Start new manuscripts
-   with a lightweight outline.
+   map. For an existing draft, create or refresh
+   [the current manuscript outline](references/argument-and-story.md#maintain-outlinetyp)
+   from the draft before planning changes. For a new paper, create `outline.typ`
+   when the first manuscript content is drafted.
 3. **Protect the sources.** Keep user-provided original drafts and protected outlines
    read-only. Edit a separate working manuscript. Never hand-edit managed bibliography
    exports, raw measurements, generated artifacts or designated read-only files.
@@ -89,9 +92,11 @@ Combine them when a change crosses topics. Resolve links from this skill.
    to preserve feedback and record the rationale for each resolution beside the
    edited passage. Preserve earlier decisions and concurrent work. Avoid
    reformatting untouched prose.
-5. **Synchronize.** Update affected aliases, terms, symbols, citations, diagrams,
-   evidence records, review statuses and the working outline. Append the actual
-   story changes to the history. Recheck dependencies after moves and deletions.
+5. **Keep `outline.typ` synced with the paper.** Whenever paper structure, section
+   content or claims change, update `outline.typ` to match the current manuscript
+   in the same revision. Update affected aliases, terms, symbols, citations,
+   diagrams, evidence records and review statuses. Append the actual story
+   changes to the history. Recheck dependencies after moves and deletions.
 
 ## Verify and report
 
@@ -108,6 +113,8 @@ context or changes outside the requested scope.
       Comparisons, metrics, oracles, aggregation and uncertainty are explicit
       where applicable. Results report exceptions.
 - [ ] Figures and tables have a clear purpose, labels, units and informative captions.
+- [ ] `outline.typ` matches the manuscript's heading order and each paragraph's
+      central point, including the scope of its claims.
 - [ ] The organization serves the argument. Each story change has a history entry
       and any change in meaning is explicit.
 - [ ] Resolved feedback has a self-contained design note. Working records and

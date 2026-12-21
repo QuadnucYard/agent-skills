@@ -4,7 +4,7 @@
 
 Before changing the framing, explanatory decomposition, order or role of any part of the paper, capture the current presentation. This applies even without an original outline, a review comment or a change in scientific meaning.
 
-- Keep intended changes in the working outline or notes. After applying a change, update the outline to show the current argument and append a separate entry to the project's decision history. Use `notes/story-changes.md` if there is no equivalent. Keep it outside the published manuscript.
+- Keep intended changes in planning notes. After applying a change, sync [`outline.typ`](argument-and-story.md#maintain-outlinetyp) with the manuscript and append a separate entry to the project's decision history when the story or organization changes. Use `notes/story-changes.md` if there is no equivalent. Keep it outside the published manuscript.
 - Record the revision or date, previous and new story or organization, rationale, affected sections or displays, and consequences for meaning, evidence and implementation correspondence. Explicitly identify presentation-only changes. Link relevant review items or discrepancy notes.
 - Preserve earlier entries when reversing or superseding a decision. A current outline, source diff or brief handoff alone cannot explain the history. Routine wording edits that preserve framing and organization need no entry.
 - For a chat-only rewrite, return the complete entry with the revision. For read-only review, identify proposed changes and missing records in the findings without writing files.
@@ -53,7 +53,7 @@ Keep the records relevant to the task synchronized with the paper. Reuse existin
 
 | Record | Minimum useful contents |
 | --- | --- |
-| Outline | Section goal, ordered paragraph roles, prerequisites, intended claim, planned evidence |
+| `outline.typ` | Current section hierarchy and one sentence per paragraph identifying its central point or claim, in manuscript order |
 | Story history | One entry per narrative or organizational change, as described above |
 | Design discrepancies | Competing accounts, evidence, chosen semantics, rationale, defects, affected claims and reruns |
 | Citation registry | Citation key, locations, exact claim(s) supported, role of the source, verification status or caveat |

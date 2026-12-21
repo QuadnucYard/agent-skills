@@ -16,7 +16,7 @@ references/
 data/                     # Raw or derived research data, kept distinguishable
 notes/
   original-draft.*        # Protected source, if supplied; preserve its original path if needed
-  outline.md              # Mutable argument/section/paragraph plan
+  outline.typ             # Current section hierarchy and paragraph summaries
   story-changes.md        # History of changes to the argument and organization
   citations.typ           # Standalone citation-usage registry
   symbols.md              # Notation reference
