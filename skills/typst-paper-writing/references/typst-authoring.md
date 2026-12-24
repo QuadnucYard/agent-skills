@@ -14,23 +14,22 @@ references/
   supplemental.bib        # Editable entries absent from managed sources
   patched.bib             # Optional generated correction; never edit manually
 data/                     # Raw or derived research data, kept distinguishable
+changes/                  # Changes to the argument, decisions and open findings
 notes/
   original-draft.*        # Protected source, if supplied; preserve its original path if needed
   outline.typ             # Current section hierarchy and paragraph summaries
-  story-changes.md        # History of changes to the argument and organization
   citations.typ           # Standalone citation-usage registry
   symbols.md              # Notation reference
   terminology.md          # Canonical terminology
   evaluation-plan.md      # Planned experiments, missing evidence, reruns
   evaluation-claims.md    # RQ/claim-to-evidence mapping
-  deletions/              # Recoverable pre-edit text for substantial removals
   review-log.md           # Original feedback and status unless tracked elsewhere
 ```
 
 - Compose sections with `#include`; import shared definitions explicitly in each dependent file. Do not assume imports in the entry point are inherited by included files.
 - Keep section prose separate from nontrivial table/figure bodies. Keep the caption, label, and `#figure` wrapper near the relevant discussion. Put reusable drawing and table-formatting helpers in shared modules.
 - Store raw observations independently of derived summaries. Prefer loading structured data with `json` or `csv`, or generating derived data through a reproducible script, instead of copying numbers into prose and table cells. Do not create fake values to make a build succeed.
-- Do not include working notes or the citation registry in the published manuscript. Keep temporary build output outside the manuscript sources where practical.
+- Keep working notes, change records and the citation registry outside the published manuscript. Keep temporary build output outside the manuscript sources where practical.
 - When multiple agents or contributors edit, assign nonoverlapping sections where practical, coordinate shared-file edits, re-read files before writing, merge rather than overwrite unrelated changes, and run an integration build. A change to a shared definition is a manuscript-wide change.
 
 ## Modular source and aliases
@@ -54,7 +53,6 @@ Illustrative files:
 
 = Method <sec-method>
 
-// [Logic] Connect the estimate to the selection rule.
 For each candidate, #method-name estimates its probability of success.
 We denote this estimate by #score-est and select the candidate with the highest #score-est.
 ```
@@ -65,7 +63,6 @@ We denote this estimate by #score-est and select the candidate with the highest 
 
 = Evaluation <sec-evaluation>
 
-// [Logic] Identify the comparison that tests the scoring rule.
 The #baseline-name selects a candidate uniformly at random.
 We compare its success rate with that of #method-name on the same candidate sets in @tab-comparison.
 
@@ -95,7 +92,7 @@ A figure/table file should return its body without duplicating the surrounding n
 ## Diff-friendly writing
 
 - Use one sentence per source line for new or modified prose. Split very long sentences at natural clause boundaries if helpful. Use blank lines between paragraphs; do not introduce unintended line breaks in rendered prose. Do not reflow untouched paragraphs.
-- Precede each new or modified argumentative body paragraph with `// [Logic] ...` summarizing its role in the argument. Preserve or update existing logic comments. Use `// NOTE:` for technical caveats. Follow the [design note guidance](revision-and-records.md#design-notes-for-resolved-feedback) when recording a review resolution.
+- Preserve user comments. Put paragraph summaries in `outline.typ`. Skip automatic logic comments and design notes. Follow the [review procedure](revision-and-records.md#review-comments-and-incremental-revision) for agreed comments and the [cutting guidance](revision-and-records.md#shorten-the-manuscript) for whole paragraphs.
 - Write self-contained source comments. Keep ephemeral review IDs, checklist numbers and volatile source line numbers such as `R-001`, `H1`, `M4`, `L2`, `draft.typ:941` and `object.rs:469` out of all comments. Keep any needed references in the review log and keep source comments out of rendered text.
 
 ## Build and check the source

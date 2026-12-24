@@ -24,8 +24,10 @@ entry in the handoff.
 
 ## Scientific requirements
 
-**Define before use. Use every definition.** Explain each technical concept before
-the first statement that depends on it, including inside other definitions.
+**Introduce concepts early. Use every definition.** Preview each concept and its
+purpose when framing the problem or outlining the relevant step. Give the
+precise definition before the first statement that needs that precision,
+including inside other definitions.
 Trace every definition to a substantive use. Check both directions in reading
 order across files, equations, algorithms and displays. Check the abstract and
 other independently read material separately. A forward reference can defer
@@ -44,13 +46,12 @@ any solution must address. In the overview, explain which additional difficultie
 arise from specific design choices. Make the same distinction in
 [motivating cases and diagrams](references/argument-and-story.md#link-motivating-cases-to-challenges).
 
-**Tell the story in the order readers need.** Reorder, combine, split, rename or
-abstract implementation steps when that improves the explanation. Preserve
-scientific meaning and flag any material change to a claim, method, definition
-or metric. For every change to framing or organization, record the previous
-and new presentation, rationale, affected sections and scientific impact in
-the project's decision history or `notes/story-changes.md`. Keep the current
-outline and the history separately. Include the entry in a chat-only rewrite.
+**Preserve the author's positions.** The draft establishes what to include.
+Omissions imply no prohibitions. Keep the author's account where it already
+expresses the point. Discuss new ideas separately. Obtain agreement before
+adding substantive content or removing, weakening or replacing an author
+position. Reorder or regroup steps for clarity while preserving their meaning.
+Keep the current outline separate from the [record of changes](references/revision-and-records.md).
 
 ## Select guidance by task
 
@@ -65,7 +66,7 @@ Combine them when a change crosses topics. Resolve links from this skill.
 | Diagrams, evidence displays or captions | [Figures and tables](references/figures-and-tables.md) |
 | Source support, bibliography or citation registry | [Citations](references/citations.md) |
 | Typst source, project layout, shared styles, notation or builds | [Typst authoring](references/typst-authoring.md) |
-| Story changes, comments, incremental revisions, backups or working records | [Revision and records](references/revision-and-records.md) |
+| Changes to the argument, cuts, comments, incremental revisions or working records | [Revision and records](references/revision-and-records.md) |
 
 ## Workflow
 
@@ -78,25 +79,28 @@ Combine them when a change crosses topics. Resolve links from this skill.
    map. For an existing draft, create or refresh
    [the current manuscript outline](references/argument-and-story.md#maintain-outlinetyp)
    from the draft before planning changes. For a new paper, create `outline.typ`
-   when the first manuscript content is drafted.
+   when the first manuscript content is drafted. Decide which details can be
+   omitted before drafting or shortening. Preserve signposting. Give every
+   paragraph a clear topic sentence. Put all method examples at the end of
+   their respective subsections.
 3. **Protect the sources.** Keep user-provided original drafts and protected outlines
    read-only. Edit a separate working manuscript. Never hand-edit managed bibliography
    exports, raw measurements, generated artifacts or designated read-only files.
-   Before substantial deletion, condensation or replacement, save and verify the
-   exact source in a recoverable archive outside the manuscript. If that fails,
-   leave the passage intact and report the blocker.
+   For every whole paragraph cut, [comment out the original in place](references/revision-and-records.md#shorten-the-manuscript)
+   and mark what stays and what goes.
 4. **Revise within scope.** Work from the latest version. Treat user review comments
    as discussion items until their resolution is agreed. Apply already authorized
    changes without asking again. Follow the
    [review procedure](references/revision-and-records.md#review-comments-and-incremental-revision)
-   to preserve feedback and record the rationale for each resolution beside the
-   edited passage. Preserve earlier decisions and concurrent work. Avoid
-   reformatting untouched prose.
+   to preserve feedback. Add only agreed content to manuscript comments.
+   Only the user's explicit review notes can establish prohibitions in comments.
+   Preserve earlier decisions and concurrent work. Avoid reformatting untouched prose.
 5. **Keep `outline.typ` synced with the paper.** Whenever paper structure, section
    content or claims change, update `outline.typ` to match the current manuscript
    in the same revision. Update affected aliases, terms, symbols, citations,
-   diagrams, evidence records and review statuses. Append the actual story
-   changes to the history. Recheck dependencies after moves and deletions.
+   diagrams, evidence records and review statuses. Record changes to the
+   argument and unresolved findings in `changes/` or the project's equivalent.
+   Recheck dependencies after moves and cuts.
 
 ## Verify and report
 
@@ -115,19 +119,23 @@ context or changes outside the requested scope.
 - [ ] Figures and tables have a clear purpose, labels, units and informative captions.
 - [ ] `outline.typ` matches the manuscript's heading order and each paragraph's
       central point, including the scope of its claims.
-- [ ] The organization serves the argument. Each story change has a history entry
-      and any change in meaning is explicit.
-- [ ] Resolved feedback has a self-contained design note. Working records and
-      review statuses are current. Substantial removals have verified backups.
-      Protected files and unrelated changes are intact.
+- [ ] Topic sentences and transitions make the argument easy to follow. Method
+      examples close their subsections. Each adjective has an established basis.
+- [ ] The change record distinguishes applied decisions from open findings.
+      Review statuses are current. Comments respect the user's decisions and
+      whole paragraphs cut from the text remain marked in place.
 
-After source edits, build the actual entry point and check diagnostics, references,
-terminology and the diff. Report unavailable prerequisites and unverified checks.
+After source edits, build the actual entry point and check diagnostics, references
+and terminology. Always compare the full diff against the starting state and
+intended edits. Check for unexpected files, changes in meaning, lost viewpoints,
+qualifications, signposting or comments, and edits to protected files. Correct
+your own unintended changes, preserve concurrent work and recheck the result.
+Report unavailable prerequisites and unverified checks.
 Skip rendered output inspection except when checking a specific figure.
 Defer layout checks such as overflow, page breaks and float placement until
 the content is stable and the final submission template is in use.
 
 For reviews, prioritize findings by scientific impact with locations and concrete
 fixes. For edits, report changed files, decisions, verification commands and results,
-history and backup locations, resolved and open comments, and remaining scientific,
+change records, resolved and open comments, and remaining scientific,
 implementation or layout issues.
