@@ -18,7 +18,8 @@ Report conflicts with project or venue requirements.
 When you first read this skill for a manuscript project, read the project
 instructions and add or update a short entry in the applicable `AGENTS.md`.
 Direct future manuscript work to `$typst-paper-writing` and summarize the core
-rules on definitions, evidence, challenge framing, review notes and keeping
+rules on definitions, evidence, challenge framing, file layout (`main.typ`,
+`template.typ`, `abstract.typ`), review notes and keeping
 `outline.typ` current. If the project is explicitly read-only, include the proposed
 entry in the handoff.
 
@@ -70,19 +71,22 @@ Combine them when a change crosses topics. Resolve links from this skill.
 
 ## Workflow
 
-1. **Inspect the scope.** Read project instructions, the entry point and affected
-   neighboring sections, user drafts, outlines, definitions and relevant evidence.
+1. **Inspect the scope.** Read project instructions, `main.typ` (report conflicts
+   if another entry point such as `paper.typ` is in use), `template.typ`,
+   `abstract.typ` and affected neighboring sections, user drafts, outlines,
+   definitions and relevant evidence.
    Identify protected files, the current argument and the documented build command.
    For review only, report findings without editing the manuscript or its records.
 2. **Plan the argument.** Identify each section's role, claims, prerequisites and
    evidence. For evaluation, consult the research questions, metrics and evidence
    map. For an existing draft, create or refresh
    [the current manuscript outline](references/argument-and-story.md#maintain-outlinetyp)
-   from the draft before planning changes. For a new paper, create `outline.typ`
-   when the first manuscript content is drafted. Decide which details can be
-   omitted before drafting or shortening. Preserve signposting. Give every
-   paragraph a clear topic sentence. Put all method examples at the end of
-   their respective subsections.
+   from the draft before planning changes. For a new paper, create `main.typ`,
+   `template.typ`, `abstract.typ` and `outline.typ` when the first manuscript
+   content is drafted; keep heavy text and template styling out of `main.typ`.
+   Decide which details can be omitted before drafting or shortening. Preserve
+   signposting. Give every paragraph a clear topic sentence. Put all method
+   examples at the end of their respective subsections.
 3. **Protect the sources.** Keep user-provided original drafts and protected outlines
    read-only. Edit a separate working manuscript. Never hand-edit managed bibliography
    exports, raw measurements, generated artifacts or designated read-only files.
@@ -117,6 +121,9 @@ context or changes outside the requested scope.
       Comparisons, metrics, oracles, aggregation and uncertainty are explicit
       where applicable. Results report exceptions.
 - [ ] Figures and tables have a clear purpose, labels, units and informative captions.
+- [ ] `main.typ` is the entry point (not `paper.typ`), `template.typ` and
+      `abstract.typ` are separate files, and `main.typ` stays lightweight
+      without heavy prose or styling.
 - [ ] `outline.typ` matches the manuscript's heading order and each paragraph's
       central point, including the scope of its claims.
 - [ ] Topic sentences and transitions make the argument easy to follow. Method
@@ -125,11 +132,12 @@ context or changes outside the requested scope.
       Review statuses are current. Comments respect the user's decisions and
       whole paragraphs cut from the text remain marked in place.
 
-After source edits, build the actual entry point and check diagnostics, references
-and terminology. Always compare the full diff against the starting state and
-intended edits. Check for unexpected files, changes in meaning, lost viewpoints,
-qualifications, signposting or comments, and edits to protected files. Correct
-your own unintended changes, preserve concurrent work and recheck the result.
+After source edits, build `main.typ` (or the project's documented build command)
+and check diagnostics, references and terminology. Always compare the full diff
+against the starting state and intended edits. Check for unexpected files,
+changes in meaning, lost viewpoints, qualifications, signposting or comments,
+and edits to protected files. Correct your own unintended changes, preserve
+concurrent work and recheck the result.
 Report unavailable prerequisites and unverified checks.
 Skip rendered output inspection except when checking a specific figure.
 Defer layout checks such as overflow, page breaks and float placement until

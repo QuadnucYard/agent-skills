@@ -2,10 +2,12 @@
 
 ## Manuscript organization
 
-Use the existing structure when adequate. For a new or substantially reorganized manuscript, prefer the following layout; create optional files only when they serve a real purpose. No fixed venue, section list, or research domain is assumed.
+Require `main.typ` as the entry point (not `paper.typ`), `template.typ` for the venue template and document styling, and `abstract.typ` for the abstract. Use the existing structure for the remaining files when adequate, and report conflicts with existing project or venue requirements. For a new or substantially reorganized manuscript, prefer the following layout; create optional files only when they serve a real purpose. No fixed venue, section list, or research domain is assumed.
 
 ```text
-paper.typ                 # Entry point, venue template, section order, bibliography
+main.typ                  # Required entry point: template setup, metadata, includes, bibliography
+template.typ              # Required venue template, page setup, styling and formatting rules
+abstract.typ              # Required abstract text
 common.typ                # Shared aliases, notation, reusable helpers
 sections/                 # One .typ file per top-level section
 figures/                  # Figure/table bodies and optional shared formatting helpers
@@ -26,7 +28,8 @@ notes/
   review-log.md           # Original feedback and status unless tracked elsewhere
 ```
 
-- Compose sections with `#include`; import shared definitions explicitly in each dependent file. Do not assume imports in the entry point are inherited by included files.
+- Keep `main.typ` lightweight as the entry point only: import and apply `template.typ`, supply minimal metadata, include `abstract.typ` and `sections/` files, and load the bibliography. Do not put body prose, the abstract text, long metadata blocks, or lengthy template/styling definitions in `main.typ`.
+- Compose `abstract.typ` and sections with `#include` (passing `abstract: include "abstract.typ"` when the template expects an argument), and apply `template.typ` via `#import` / `#show`. If `template.typ` exposes a parameter for the bibliography, pass it there instead of adding a trailing `#bibliography(...)` at the end of `main.typ`. Import shared definitions explicitly in each dependent file, including `abstract.typ`; do not assume imports in `main.typ` are inherited by included files.
 - Keep section prose separate from nontrivial table/figure bodies. Keep the caption, label, and `#figure` wrapper near the relevant discussion. Put reusable drawing and table-formatting helpers in shared modules.
 - Store raw observations independently of derived summaries. Prefer loading structured data with `json` or `csv`, or generating derived data through a reproducible script, instead of copying numbers into prose and table cells. Do not create fake values to make a build succeed.
 - Keep working notes, change records and the citation registry outside the published manuscript. Keep temporary build output outside the manuscript sources where practical.
@@ -74,9 +77,17 @@ We compare its success rate with that of #method-name on the same candidate sets
 ```
 
 ```typst
-// paper.typ (illustrative fragment, not a complete paper)
+// main.typ (illustrative fragment, not a complete paper)
+#import "template.typ": paper
+
+#show: paper.with(
+  title: [Paper Title],
+  abstract: include "abstract.typ",
+)
+
 #include "sections/method.typ"
 #include "sections/evaluation.typ"
+// Omit this trailing call when template.typ accepts a bibliography parameter.
 #bibliography(("references/managed.bib", "references/supplemental.bib"))
 ```
 
@@ -97,7 +108,7 @@ A figure/table file should return its body without duplicating the surrounding n
 
 ## Build and check the source
 
-- Run the project's documented build command, or `typst compile paper.typ` when that is the entry point. Check relevant diagnostics, unresolved references/citations, labels, imports, and syntax. Use the configured project root and environment. Do not alter the environment or weaken settings merely to hide a failure.
+- Run the project's documented build command, or `typst compile main.typ` when using the default entry point. Check relevant diagnostics, unresolved references/citations, labels, imports, and syntax. Use the configured project root and environment. Do not alter the environment or weaken settings merely to hide a failure.
 - Search affected files for stale terminology, old aliases, broken references, duplicate definitions and inconsistent notation. Check the diff for unintended reflows, protected file changes, and unrelated edits.
 - Use compiler diagnostics and source checks for routine work. Skip PDF inspection, page rasterization and screenshot reviews. For a targeted figure check, follow [figure guidance](figures-and-tables.md).
 - Draft text and templates change frequently. Defer overflow, pagination, column balancing and float placement checks until the manuscript is stable in the final template. Avoid manual breaks or spacing adjustments to fit a provisional layout.
