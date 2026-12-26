@@ -20,8 +20,8 @@ comparison the task requires.
 
 ## Bisect with a regression test from outside history
 
-Use an isolated workspace because `jj bisect run` edits the current working
-copy at each candidate. In a Git-backed JJ repository, the example below
+Use the session's clean workspace for `jj bisect run` because it edits the
+working copy at each candidate. In a Git-backed JJ repository, the example below
 exports tracked files from the selected commit into a disposable directory.
 This keeps the injected test outside candidate history. Verify the harness
 against known-good and known-bad endpoints and use it for a regression whose

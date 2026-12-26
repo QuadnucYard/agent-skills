@@ -48,7 +48,7 @@ installer below. Include the checkout path with the task, for example
 
 | Skill | Purpose |
 | --- | --- |
-| `jj-development-workflow` | Develop and apply targeted review fixes with additive history, workspace reuse, and reviewable change descriptions. |
+| `jj-development-workflow` | Reuse one workspace per agent session, preserve results across checkout removal, and develop or fix a stack with additive commits. |
 | `jj-commit` | Write or refresh Conventional Commit descriptions and commit verified jj changes. |
 | `jj-history-recipes` | Handle targeted jj history operations, including difficult rebases, snapshot-preserving edits, patch recovery, and bisection. |
 | `jj-patch-stack` | Add fixes without rewriting existing changes, then guide squashing after approval. |

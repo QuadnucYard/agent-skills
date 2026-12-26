@@ -60,9 +60,9 @@ meets these conditions, stop before merging HEAD and report the blocker.
    `git merge-tree --write-tree --name-only "$FORK" "$NEXT"` in the task repo.
    It can write Git objects and leaves the working tree and index alone. An
    exit status of 1 with listed paths indicates conflicts. Use the paths as
-   a preview, then review the behavior changes. For Jujutsu, inspect conflicts
-   in a task workspace draft at the chosen cut. Recompute the overlap from
-   the last verified fork tip after each merge.
+   a preview, then review the behavior changes. For Jujutsu, draft the merge
+   at the chosen cut in the session workspace and inspect conflicts. Recompute
+   the overlap from the last verified fork tip after each merge.
 4. Record each upstream commit ID, the prerequisites it includes, the
    overlapping paths or contracts, and the smoke command and expected result.
    Use actual upstream commits as merge parents. For one advancing branch,

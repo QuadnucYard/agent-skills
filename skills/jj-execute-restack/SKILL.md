@@ -25,10 +25,11 @@ during execution. Do not publish or replace the user's branch implicitly.
   `jj --no-pager` commands with explicit descriptions. In colocated repositories,
   mutate with jj and use Git only for read-only verification. Preserve unrelated
   work and record the operation before mutation.
-- Reuse an available workspace at the intended base or create one there from a
-  clean task checkout. Check registered workspace heads against the descendants
-  of revisions to be rewritten. Get explicit user approval before affecting
-  another workspace you did not create.
+- Reuse the agent session's workspace across tasks and follow-ups, wherever
+  its head is. Build the separate stack there from the plan's explicit
+  revisions. Reserve extra workspaces for parallel work. Check registered
+  workspace heads against the descendants of revisions to be rewritten. Get
+  explicit user approval before affecting a workspace outside this session.
 - Require a source snapshot record, explicit base/tip and retained prefix,
   original inventory and semantic timeline, complete redistribution map,
   ordered target commits, authorized fixes, per-boundary checks, final-tree
@@ -110,7 +111,7 @@ during execution. Do not publish or replace the user's branch implicitly.
    that apply. Audit the prepared target independently of the rebuilt tip.
    Verify preserved source IDs and refs, retained-prefix identity, a separate
    suffix, semantic milestones, and per-commit evidence. Verify a clean working
-   copy in the task workspace before handoff. Apply the
+   copy before handoff. No workspace head needs to stay at the clean tip. Apply the
    [completion and recovery rules](references/validation-and-recovery.md).
 
 When a completed rebuild replaces the source stack, hand off the rebuilt tip
@@ -137,8 +138,10 @@ and rebuild from the first affected boundary; never move an existing safety tag.
 If extraction is active, regenerate and validate its target against the updated
 corrected source before resuming; the earlier target cannot silently omit a fix.
 
-Keep execution progress separate from intended design: record exact validated
+Keep execution progress separate from intended design. Record exact validated
 revisions, checks, outcomes, last validated milestone, and pending corrections.
+Agent workspaces are transient. Follow repository policy for retained evidence,
+using tracked records or the main workspace's untracked directory.
 On resume, compare source identities and protected refs to the original snapshot,
 and workflow-owned refs and working-copy state to the execution checkpoint.
 Recorded fixes and bookmark advances are expected progress, not external drift.

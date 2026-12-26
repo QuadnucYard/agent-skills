@@ -24,7 +24,7 @@ refresh the target's current commit ID and full description; if either changed
 since inspection, reconcile the draft before applying it.
 
 Check which other workspace heads would move before rewriting a change. Obtain
-explicit user approval before affecting another workspace you did not create.
+explicit user approval before affecting a workspace outside this session.
 
 ## Red line: stop on unexpected divergence
 
@@ -116,14 +116,14 @@ description; do not finish or advance the working-copy change.
 
 ## Task and commit workflow
 
-1. Resume ongoing work in its existing task workspace. For a new task, use
-   an available workspace already on the intended base. If none fits, add a
-   workspace at that base from a clean task checkout. Before starting new work
-   in the selected workspace, use `jj --no-pager status` and
-   `jj --no-pager diff --git` to check for an empty diff, conflicts, and
-   unexpected untracked files. A described empty change is clean.
-   Requests to commit existing edits, draft messages, or only describe changes
-   do not require an initially empty working copy.
+1. Reuse the workspace assigned to this agent session for new tasks and
+   follow-ups. The user will leave this workspace alone. Only parallel work
+   needs additional workspaces. Before new edits, use `jj --no-pager status`
+   and `jj --no-pager diff --git` to check for an empty diff, conflicts, and
+   unexpected untracked files. A described empty change is clean. If the
+   base changes, use `jj new <base>` in the same workspace. For existing
+   edits, drafts, or description-only requests, keep the current checkout
+   and target the requested change directly.
 2. Determine the change's purpose. Prefer setting a provisional description
    before editing to name the scope and motivation. For quick development,
    identify the plan step when one exists. For exploration, state the goal.
@@ -151,9 +151,13 @@ description; do not finish or advance the working-copy change.
 6. Read back the saved description, checking the revision, backticks, and
    newlines. Before handing off file-changing work, verify a clean working copy
    with `jj status` and `jj diff`. Check for conflicts and unexpected untracked
-   files. Preserve and report any unrelated edits. Keep the task workspace
-   available for follow-up amends. Report the change ID and verification
-   separately. Skip empty completion commits.
+   files. Preserve and report any unrelated edits. Report the change ID and
+   verification separately. No workspace head needs to remain at the tip.
+   Skip empty completion commits.
+
+Agent workspaces can disappear at any time. Follow repository rules for
+retaining experiment results and findings. Commit tracked artifacts or save
+local records in the main workspace's untracked directory.
 
 ## Apply a description from stdin
 

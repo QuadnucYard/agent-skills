@@ -24,11 +24,12 @@ license: MIT
 
 Identify the requested upstream behavior, the downstream guarantees to preserve,
 and any approved behavior changes. Resolve exact starting and target revisions
-or package versions and sources. Use a task-owned worktree or workspace at the
-recorded downstream revision. In a Jujutsu repository, use `jj` for mutations and
-reuse an available workspace already at the intended base or create one there
-from a clean task checkout. Get explicit user approval before affecting another
-workspace you did not create. Keep the task workspace for follow-up merges.
+or package versions and sources. In plain Git, use a task-owned worktree at
+the recorded downstream revision. In Jujutsu, use `jj` for mutations and reuse
+the agent session's workspace for all serial work, including follow-up merges.
+Start from the recorded downstream revision there even if the working copy is
+elsewhere. Reserve extra workspaces for parallel work. Get explicit user
+approval before affecting a workspace outside this session.
 
 Pick a quick smoke test through an affected consumer or public entry point. Reuse
 existing checks that assert the relevant outputs, state changes, or errors. Add a
@@ -48,10 +49,10 @@ changing a public signature. Ask when available evidence leaves an incompatible
 behavior choice unresolved.
 
 Run the checkpoint's smoke checks before proceeding. If a check fails, keep the
-last verified tip reachable and diagnose the candidate in the task workspace.
+last verified tip reachable and diagnose the candidate in the same checkout.
 Retry when the diagnosis suggests a concrete fix or a better checkpoint boundary.
 If progress is blocked, report the failing check and the last verified revision.
 Run the affected repository checks against the final candidate, then verify and
 report the exact upstream inputs, integration commits, passing checks, and any
-remaining gaps. Verify a clean working copy in the task workspace before
-handoff. Publish only when authorized.
+remaining gaps. Verify a clean working copy before handoff. The jj workspace
+head need not stay at the integration tip. Publish only when authorized.

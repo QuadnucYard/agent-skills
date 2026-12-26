@@ -62,17 +62,18 @@ validated retained-feature target. Preserve the split-only contract here.
   preservation destination; calling work redundant does not authorize deleting
   its history. Do not merge reference-only residuals back into the mainline.
 
-Local plan files are deliberately untracked: do not check their tracking status
-or reread them merely to confirm a write.
+Save local plans in the main workspace's designated untracked directory.
+Do not check their tracking status or reread them merely to confirm a write.
 
 ## Split
 
 1. **Protect the source.** Verify `jj root` and the explicit base/tip. Reuse
-   an available workspace at the intended base or create one there from a clean
-   task checkout. Get explicit user approval before affecting another workspace
-   you did not create, including by rewriting an ancestor of its head. Verify the
-   selected workspace state. Record exact source IDs, refs, and the operation
-   and pin the source with a fresh safety tag. Build a separate result line and
+   the agent session's workspace across tasks, even when the base changes.
+   Reserve extra workspaces for parallel work. Check the working copy and
+   get explicit user approval before affecting a workspace outside this
+   session, including by rewriting an ancestor of its head. Record exact
+   source IDs, refs, and the operation and pin the source with a fresh
+   safety tag. Build a separate result line and
    keep original commits and refs intact unless replacement was explicitly
    requested.
 2. **Choose per milestone.** Follow the [command recipes](references/recipes.md):
@@ -111,5 +112,6 @@ or reread them merely to confirm a write.
   fresh result bookmark after validation. Report ordered change IDs, mapping,
   safety tag/bookmark, and checks or limits, including each preserved residual's
   branch point and a fresh bookmark for later reference. Verify a clean working
-  copy in the task workspace. Keep the last validated milestone on failure and
-  inspect intervening operations before recovery. Publish only when requested.
+  copy. No workspace head needs to stay at the result tip. On failure, keep
+  the last validated milestone and inspect intervening operations before
+  recovery. Publish only when requested.

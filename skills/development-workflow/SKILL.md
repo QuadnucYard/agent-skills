@@ -82,6 +82,11 @@ design without material contradictions, and confirmed design and delivery priori
 For essential immature work, carry a bounded investigation or redesign gate while
 retaining the agreed obligation; continue independent ready increments.
 
+Every jj agent workspace can be deleted at any time. Follow repository rules
+for experiment results, findings, and other records to keep. Commit tracked
+artifacts or save local files, including plans, in the designated untracked
+directory under the main workspace root.
+
 Local plan files are deliberately untracked. Do not investigate their tracking
 status or reread them merely to confirm a write. Read a plan when its content is
 needed for implementation or substantive review.
@@ -114,12 +119,15 @@ and include a short example when it helps the user see the difference.
    behavior. Keep wiring, migration, and necessary tests with their owning
    behavior. Report a blocker when required evidence or tooling is unavailable.
 
-   In a Jujutsu repository, use one workspace for serial work. Reuse an
-   available workspace already on the intended base or create one there.
-   Get explicit approval before affecting another workspace you did not
-   create, including via a history rewrite. Follow `jj-development-workflow`
-   for setup and cleanup. Keep the task workspace for follow-up edits and
-   amends. For Rust work, set `CARGO_TARGET_DIR` in the development checkout
+   In a Jujutsu repository, reuse one workspace per agent session across
+   tasks and follow-ups. Use the pre-created session workspace even if its
+   head is elsewhere. The user will leave it alone. Start a change on the
+   intended base there with `jj new <base>` when needed. Only parallel work
+   needs extra workspaces. Follow `jj-development-workflow` for setup and
+   cleanup. Get explicit approval before affecting a workspace outside the
+   session, including via a history rewrite.
+
+   For Rust work, set `CARGO_TARGET_DIR` in the development checkout
    to the absolute path of the primary checkout's Cargo target directory to
    reuse cached builds. An unscoped `cargo clean` against that directory also
    deletes any checkouts nested under it.
@@ -176,10 +184,11 @@ do not add tests merely to mirror an implementation or the wording of a document
 Finish each verified, coherent unit with the repository's commit workflow when
 committing is requested or required by standing instructions. In jj repositories,
 use `jj-commit` for ordinary task boundaries and descriptions. Verify a clean
-working copy before handing off file-changing work. Preserve and report any
-unrelated edits. Respect specialized workflows' commit destinations and
-topology. Serialize repository mutations across workspaces. Use literal message
-arguments and preserve configured signing.
+working copy before handing off file-changing work. No workspace head needs
+to remain at the result tip. Preserve and report any unrelated edits. Respect
+specialized workflows' commit destinations and topology. Serialize repository
+mutations across workspaces. Use literal message arguments and preserve
+configured signing.
 
 In a plain Git repository, follow its conventions and commit only task-owned
 changes when authorized. Message-only requests authorize drafting, not staging,

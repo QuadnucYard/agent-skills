@@ -33,6 +33,10 @@ targets.
 
 ## Prepare the operation
 
+- Reuse the workspace assigned to this agent session across tasks and
+  follow-ups. Select revisions explicitly wherever the working copy points.
+  Reserve additional workspaces for parallel work. Get explicit approval
+  before affecting a workspace outside this session.
 - Identify the exact revisions and repository with `jj root`. Before a
   rewrite, inspect working-copy changes, the actual rewrite range, refs, and
   registered workspace heads. Snapshot in the authorized workspace, record the
