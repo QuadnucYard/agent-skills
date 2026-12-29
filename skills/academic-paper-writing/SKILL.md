@@ -18,15 +18,22 @@ project is explicitly read-only, include the proposed entry in the handoff.
 
 ## Build the argument from evidence
 
-1. **Identify the contribution.** Establish the research question, the gap that motivates it, the contribution, and the evidence available. Keep each main claim within the scope of that evidence.
+1. **Identify the contribution.** Establish the research question, the gap that motivates it, the contribution, and the evidence available. For a new method, pinpoint what it does differently from the closest prior approach. Treat that difference as an answer and work backward to a question readers care about. Can they understand the question without knowing the proposed solution? Check the gap against prior work and keep each claim within the evidence.
 2. **Frame the challenges.** Ask which obstacles would arise under any approach. For each method-specific difficulty, name the design choice that creates it. Make the case-to-challenge mapping explicit in the motivating example and its diagram. Write “Case A illustrates Challenge 1” so readers can tell what each label refers to.
 3. **Outline in reading order.** For each section, identify the question it answers, the concepts it needs, and the evidence or reasoning it contributes. Use methods and results to support empirical claims, assumptions and proofs to support theoretical claims, and selection criteria and sources to support a synthesis. Decide up front which details can be omitted. Drop tangents that might lead readers outside the field to infer unrelated claims. Retain what readers need to follow the argument, understand its limits and reproduce the work.
 4. **Draft from the supplied material and verified sources.** Preserve the author's technical meaning when revising. Treat measured results, interpretations, and proposed explanations distinctly. Report missing evidence, citations or author decisions separately and keep related claims provisional. Never invent findings, methods, or bibliographic details.
 
 ## Guide the reader through the argument
 
+- Give readers a reason to want the answer. Show what an existing approach leaves unresolved in a concrete case and why that matters. Let the question lead to the central idea, then revisit the case to show what the idea enables. If the draft reads like a technical manual, organize the story around the questions each step raises and answers.
 - Connect adjacent subsections and subsubsections through the question left open or the result the next part needs. If the headings hide the relationship, especially when the second part fixes a limitation of the first, consider explaining the sequence before the first subsubsection or moving the first part into the subsection opening without its own heading.
 - Give every paragraph one readily identifiable topic sentence, usually at the start. Split competing points into separate paragraphs and group sentences that develop the same point. Read the topic sentences in sequence to check the argument.
+
+## Explain the method through its central idea
+
+- In the overview, focus on the mechanisms readers need to explain the contribution. Group supporting steps under the mechanism they serve. Keep implementation details needed for reproduction in the detailed method or supplement.
+- Use formalization to simplify the problem. Express the central idea with just the relations, objectives or invariants needed to support the claim. Keep its assumptions visible. Develop refinements under the relevant formal statement and show which rule each mechanism implements or which property it preserves.
+- When a special case looks like a patch, explain what would fail without it and derive the handling from a shared rule where possible. Identify genuine heuristics, their rationale and their limits. Flag unexplained exceptions for the author.
 - In Methods, put all examples at the end of their respective subsections, after all subsubsections. Establish the mechanism and its definitions before illustrating them.
 
 ## Define every concept before use
@@ -49,6 +56,7 @@ For example, in Methods, explain that a request counts as a timeout when it rece
 ## Present the evaluation
 
 - Explain why each task tests the claim and what the tasks cover together. For two tasks, explain why both are needed, whether for complementary coverage or replication. Flag missing rationale for the author.
+- If the method needs extra resources, identify what it needs beyond the comparison methods. Explain how readily users can obtain those resources in the intended setting or show how results change as their quantity or quality varies. If neither is established, flag the gap and limit conclusions to the tested conditions.
 - Present comparable experiments in the same order, for example task, dataset, metric, then result. Keep the dataset and metric order consistent across experiments.
 
 ## Annotate tables

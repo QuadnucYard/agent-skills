@@ -113,13 +113,18 @@ context or changes outside the requested scope.
 
 - [ ] Every use has a sufficient prior definition. No circular dependencies remain.
 - [ ] Every definition has a substantive use, including after reorganization.
+- [ ] For a new method, the motivation poses a question that its distinctive
+      idea answers. Readers can tell what the idea enables and how the main
+      mechanisms implement it.
 - [ ] The overview, examples, formal statements and diagrams explain the chosen
       sound design. Discrepancies, potential defects and consequences are recorded.
 - [ ] Proofs, sources and actual data support the claims. Empirical conclusions
       cover only the evaluated versions and conditions.
 - [ ] Research questions are answerable and task selection is justified.
       Comparisons, metrics, oracles, aggregation and uncertainty are explicit
-      where applicable. Results report exceptions.
+      where applicable. Results report exceptions. Claims about practical use
+      account for the availability of extra resources or sensitivity to their
+      quantity or quality.
 - [ ] Figures and tables have a clear purpose, labels, units and informative captions.
 - [ ] `main.typ` is the entry point (not `paper.typ`), `template.typ` and
       `abstract.typ` are separate files, and `main.typ` stays lightweight

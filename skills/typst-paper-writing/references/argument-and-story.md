@@ -3,7 +3,8 @@
 ## Organize from the claim outward
 
 - Begin with the paper's central contribution and the evidence needed to establish it. Assign each section a distinct argumentative function. Plan each section's opening, logical order, and expected takeaway before polishing sentences.
-- Consider alternative ways to explain the same contribution. A motivating failure can establish the problem before the method. A central invariant can explain why several operations belong together. Choose the order that makes the reasoning easiest to follow.
+- For a method paper, pinpoint the difference from the closest prior approach. Treat it as the answer and work backward to a question that matters even to readers who have never heard of the method. Check the gap against prior work. A question that presupposes the proposed mechanism still needs reframing.
+- Tell the story in the reader's order. Show where an existing approach falls short in a concrete case and what that costs. Let the unresolved question lead to the central idea, then revisit the case to show what that idea enables. If the outline reads like a technical manual, consider other ways to connect the steps. A central invariant can explain why several operations belong together.
 - Connect adjacent subsections and subsubsections through the question left open or the result the next step needs. If the headings hide the relationship, especially when the second part fixes a limitation of the first, consider a short lead-in before the first subsubsection explaining the sequence. If the first part sets up everything that follows, consider moving it into the subsection opening without its own heading.
 - Give every paragraph one readily identifiable topic sentence, usually at the start. Group the explanation and evidence for that point together. Split paragraphs when the point changes. Read the topic sentences in sequence to check whether the argument is clear and keep transitions that show how each point follows.
 - Decide up front which details can be omitted. Avoid tangents that might lead readers outside the field to infer unrelated claims. Keep implementation details only where they serve understanding, reproducibility or a stated contribution. Choose names for explanatory accuracy.
@@ -20,6 +21,8 @@ Create `outline.typ` as a working document for inspecting the current manuscript
 - Sync `outline.typ` in the same revision whenever the paper's structure, section content or claims change. Add, remove, move or rewrite entries to match the edited paper. Compare the affected sections and their entries in reading order before handing off the revision.
 
 ## Link motivating cases to challenges
+
+Suppose adding one edge makes just two more nodes reachable from a source. A fresh traversal scans the entire reachable region again. Can we find every newly reachable node without rescanning the old region? Show how starting at the new edge and expanding only newly reached nodes limits the work in this case. Acknowledge that a single edge can also open up a large region.
 
 Show what each case demonstrates before introducing the proposed mechanism. For example, multiple paths can reach the same node regardless of the algorithm. Keeping a work queue free of duplicate entries becomes relevant only after choosing a queue-based approach.
 

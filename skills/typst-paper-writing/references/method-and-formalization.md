@@ -20,7 +20,8 @@ For example, a reachability algorithm starts at the source and extends the reach
 
 ## Explain the chosen design
 
-- Link each major step to the problem it addresses. Identify further constraints imposed by that step, such as maintaining a queue without duplicates, only after introducing the step.
+- Give the overview only the mechanisms readers need to explain the central idea. Link each to the problem it addresses. Group supporting operations under the step they serve and keep reproducibility details in the detailed method or supplement.
+- Introduce constraints created by a design choice after explaining that choice. If a special case looks like a patch, show what would fail without it and derive the handling from a shared rule where possible. State the rationale and limits of genuine heuristics. Flag exceptions with no defensible explanation.
 - Test the overview as a self-contained explanation: can a reader trace the input through the major steps to the output, identify why the steps fit together, and understand what the subsequent method subsections will explain?
 - In detailed method sections, focus on mechanism and formal specification. Do not repeat motivations, challenge-to-step mappings, or obvious benefits already established in the overview. Explain locally when rationale is needed for an otherwise unclear definition or assumption.
 - Put all method examples together at the end of the subsection they illustrate, after all its steps and subsubsections. Introduce the concepts earlier and make the specification understandable without the examples. Keep a separate motivating example in the motivation.
@@ -30,4 +31,8 @@ For example, a reachability algorithm starts at the source and extends the reach
 
 ## Choose the level of formalism
 
+Use formalization to simplify the problem. State the central idea in plain language, then express it with just the relations, objectives or invariants needed to capture it. Keep assumptions that affect the claim visible. Develop refinements beneath the relevant formal statement. For each mechanism, identify the rule it implements or the property it preserves.
+
 Prefer prose for simple conditions and interpretations. Use formulas when readers need to inspect dependencies, reproduce calculations or reuse relations. Explain what each formula means and follow the [notation guidance](typst-authoring.md#math-notation-and-syntax) for recurring expressions.
+
+In the [edge insertion example](argument-and-story.md#link-motivating-cases-to-challenges), the target is the difference between the sets of nodes reachable from a fixed source after and before insertion. Start with the old reachable set. If the edge starts in that set, consider its destination. Add each unseen node to the set as soon as it enters the queue, then examine its successors when it leaves. This rule expands each new node once, even when several paths lead to it.
