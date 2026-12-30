@@ -33,6 +33,6 @@ For example, a reachability algorithm starts at the source and extends the reach
 
 Use formalization to simplify the problem. State the central idea in plain language, then express it with just the relations, objectives or invariants needed to capture it. Keep assumptions that affect the claim visible. Develop refinements beneath the relevant formal statement. For each mechanism, identify the rule it implements or the property it preserves.
 
-Prefer prose for simple conditions and interpretations. Use formulas when readers need to inspect dependencies, reproduce calculations or reuse relations. Explain what each formula means and follow the [notation guidance](typst-authoring.md#math-notation-and-syntax) for recurring expressions.
+Prefer prose for simple conditions and interpretations. Use formulas when readers need to inspect dependencies, reproduce calculations or reuse relations. Explain what each formula means and keep recurring notation short, unambiguous and consistent.
 
 In the [edge insertion example](argument-and-story.md#link-motivating-cases-to-challenges), the target is the difference between the sets of nodes reachable from a fixed source after and before insertion. Start with the old reachable set. If the edge starts in that set, consider its destination. Add each unseen node to the set as soon as it enters the queue, then examine its successors when it leaves. This rule expands each new node once, even when several paths lead to it.

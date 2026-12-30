@@ -62,8 +62,8 @@ installer below. Include the checkout path with the task, for example
 | Skill | Purpose |
 | --- | --- |
 | `experiment-design-and-audit` | Design experiments and audit settings, execution, results, fair comparisons, and anomalous outcomes. |
-| `academic-paper-writing` | Draft and revise academic papers with properly placed definitions and evidence-backed claims. |
-| `typst-paper-writing` | Draft and review Typst manuscripts, reconcile theory with implementation, and track changes to the argument. |
+| `academic-paper-writing` | Draft, structure, and revise academic papers (argument, definitions, methods, evaluation, figures, citations, comments, and revision records). |
+| `typst-paper-writing` | Author, organize, and compile Typst manuscripts alongside `academic-paper-writing`. |
 | `seminar-supervisor` | Critique arguments and designs for substantive defects. |
 | `weekly-research-mentor` | Rehearse and review research updates. |
 

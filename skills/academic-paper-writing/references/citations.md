@@ -8,7 +8,5 @@
 ## Bibliography and citation registry
 
 - If a bibliography is managed externally, add missing entries to an editable supplemental file. For corrections, prefer a reproducible patch that generates a replacement export; a controlled in-memory transformation is acceptable when it is explicit and maintainable. Load the patched version instead of its unpatched counterpart, not both. Check duplicate keys and verify metadata against the source. Never mutate the managed original.
-
-For `citations.typ`, use a standalone Typst markup registry (headings, lists, or a simple table). Store keys as literal text, e.g. `` `source-key` ``, rather than requiring a bibliography just to review the registry. Include every cited key, with separate roles if it supports multiple claims. Update the registry when a citation is added, removed, moved, or repurposed, including citations in figure captions and appendices. Remove stale usages; keep historical notes separately if needed.
-
-Respect established citation spacing. A default for adjacent shorthand references is `word~@key-a@key-b` when compatible with the style and Typst version. Use a nonbreaking space before the group. Follow the venue's style and let Typst generate citation numbers.
+- Keep a standalone citation registry outside the published manuscript when tracking citation roles across a long draft. Store keys as literal text, include every cited key (with separate roles if it supports multiple claims), and update it whenever a citation is added, removed, moved, or repurposed—including in captions and appendices. Remove stale usages; keep historical notes separately if needed.
+- Follow the venue and typesetting tool's citation spacing, grouping, and numbering rules. Let the typesetting system generate citation numbers.

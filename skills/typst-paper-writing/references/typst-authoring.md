@@ -36,7 +36,10 @@ notes/
 
 ## Modular source and aliases
 
-Use shared `#let` definitions for recurring technical names, method and baseline names, benchmark names, variant labels, and nontrivial or rename-prone mathematical notation. Define each shared alias once. Readers still need an explanation in the manuscript. Do not create aliases for ordinary prose or every local mathematical variable. Keep presentation separate from semantic definitions when useful.
+- Use shared `#let` definitions for recurring technical names, method and baseline names, benchmark names, variant labels, and nontrivial or rename-prone mathematical notation. Define each shared alias once. Readers still need an explanation in the manuscript. Do not create aliases for ordinary prose or every local mathematical variable. Keep presentation separate from semantic definitions when useful.
+- Default to Typst `_emph_` for first introductions of important technical terms and `*strong*` for meaningful paragraph lead-ins, table headers, or key result labels. Do not bold routine prose or italicize every occurrence of a term. Use mathematical typography according to its semantics and the venue.
+- For `notes/citations.typ`, use a standalone Typst markup registry (headings, lists, or a simple table). Store keys as literal text, e.g. `` `source-key` ``, rather than requiring a bibliography just to review the registry.
+- Respect established citation spacing. A default for adjacent shorthand references is `word~@key-a@key-b` when compatible with the style and Typst version. Use a nonbreaking space before the group. Follow the venue's style and let Typst generate citation numbers.
 
 Extract recurring styles into shared functions named for their purpose. For example, define `#let rule-name(body) = smallcaps(body)` once and use `#rule-name[Assign]` in prose, rule headings and tables. Change the function when the venue changes the style.
 
@@ -102,14 +105,21 @@ A figure/table file should return its body without duplicating the surrounding n
 ## Diff-friendly writing
 
 - Use one sentence per source line for new or modified prose. Split very long sentences at natural clause boundaries if helpful. Use blank lines between paragraphs; do not introduce unintended line breaks in rendered prose. Do not reflow untouched paragraphs.
-- Leave unresolved review notes and non-review user comments untouched. Delete typo-only review notes once fixed; rewrite other resolved review notes into requirements (what to write and, where applicable, what not to write) rather than deleting them or keeping raw feedback in full. Mark outdated comments `stale` and deferred follow-up edits `pending`. Keep `outline.typ` current for paragraph summaries. You may add concise passage-summary comments in source explaining what a passage covers and its role only after the user confirms the storytelling is acceptable; skip unconfirmed logic comments and design notes. Follow the [review procedure](revision-and-records.md#review-comments-and-incremental-revision) and the [cutting guidance](revision-and-records.md#shorten-the-manuscript).
+- Use Typst `//` line comments for manuscript source comments, following the full comment and review-note policy in `$academic-paper-writing` (leave unresolved review notes and non-review user comments untouched; delete typo-only review notes once fixed; rewrite other resolved review notes into requirements with prohibitions only where applicable; mark outdated comments `stale` and deferred follow-up edits `pending`; add concise passage-summary comments only after the user confirms the storytelling is acceptable; never comment out old versions of prose to save history). Keep `notes/outline.typ` current for paragraph summaries.
+- When commenting out extra content that still helps authors or reviewers reading the source (such as material cut due to length limits), put `//` on each line with a brief factual label:
+
+```typst
+// Cut for length limit; retained as intuition for the traversal.
+// Consider the second traversal from the same root...
+```
+
 - Write self-contained source comments. In comments you add or rewrite, omit review IDs, numbering, checklist labels and volatile source line numbers such as `R-001`, `H1`, `M4`, `L2`, `draft.typ:941` and `object.rs:469`. Keep source comments out of rendered text.
 
 ## Build and check the source
 
 - Run the project's documented build command, or `typst compile main.typ` when using the default entry point. Check relevant diagnostics, unresolved references/citations, labels, imports, and syntax. Use the configured project root and environment. Do not alter the environment or weaken settings merely to hide a failure.
 - Search affected files for stale terminology, old aliases, broken references, duplicate definitions and inconsistent notation. Check the diff for unintended reflows, protected file changes, and unrelated edits.
-- Use compiler diagnostics and source checks for routine work. Skip PDF inspection, page rasterization and screenshot reviews. For a targeted figure check, follow [figure guidance](figures-and-tables.md).
+- Use compiler diagnostics and source checks for routine work. Skip PDF inspection, page rasterization and screenshot reviews except for targeted figure checks (follow figure-checking guidance in `$academic-paper-writing`).
 - Draft text and templates change frequently. Defer overflow, pagination, column balancing and float placement checks until the manuscript is stable in the final template. Avoid manual breaks or spacing adjustments to fit a provisional layout.
 - If Typst, fonts, packages, data or other prerequisites are unavailable, report what was checked and why compilation was not verified. Do not claim success without running the build.
 

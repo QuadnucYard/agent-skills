@@ -11,14 +11,14 @@
 - Maintain a traceable chain from problem to gap, contribution, design, and supporting evidence. Preserve necessary assumptions, evaluation context and limitations. [Cut redundant material](revision-and-records.md#shorten-the-manuscript) and flag unsupported author claims for discussion.
 - Prefer precise, concise statements to inflated novelty or generic benefits. Do not conflate a plausible explanation with an established causal result. Scope conclusions to the available evidence.
 
-## Maintain `outline.typ`
+## Maintain a current outline
 
-Create `outline.typ` as a working document for inspecting the current manuscript's argument. Use the project's existing location for `outline.typ` or place it at `notes/outline.typ`. Keep it outside the published manuscript.
+Keep a working outline document outside the published manuscript (for example, `notes/outline.md`, `notes/outline.typ`, or the project's existing outline location) for inspecting the current argument.
 
 - Follow the reading order of the assembled paper. Mirror its section and subsection hierarchy, and place the paragraph summaries under their corresponding headings in the same order.
 - Write one concise sentence per paragraph that states the point it makes or the claim it supports. For a definition or transition, state what it establishes or connects. Preserve qualifications that affect a claim's scope. Write the summary in terms specific enough to reveal what the paragraph actually contributes.
 - Read the outline by itself to check whether the claims build on one another, whether a section advances the argument, and where the paper repeats a point or leaves a gap. Record proposed moves or new claims in planning notes until the manuscript incorporates them.
-- Sync `outline.typ` in the same revision whenever the paper's structure, section content or claims change. Add, remove, move or rewrite entries to match the edited paper. Compare the affected sections and their entries in reading order before handing off the revision.
+- Sync the outline in the same revision whenever the paper's structure, section content or claims change. Add, remove, move or rewrite entries to match the edited paper. Compare the affected sections and their entries in reading order before handing off the revision.
 
 ## Link motivating cases to challenges
 
@@ -30,9 +30,9 @@ Give cases and challenges distinct labels and state their relationship in both t
 
 ## Check definitions in both directions
 
-Follow the reader through the paper in the entry point's inclusion order. Trace terms across file boundaries and through headings, equations, algorithms, captions, tables, diagrams and supplements.
+Follow the reader through the paper in the entry point's reading or inclusion order. Trace terms across file boundaries and through headings, equations, algorithms, captions, tables, diagrams and supplements.
 
-1. **Use to definition.** Introduce each concept in familiar language when setting up the problem or step it serves. Explain what it denotes and why readers will need it before reaching the detailed treatment. Supply formal definitions, notation and relevant boundaries before the first inference that needs them. Unpack circular definitions into familiar concepts. A citation, expanded acronym, forward reference or Typst import alone cannot supply the meaning.
+1. **Use to definition.** Introduce each concept in familiar language when setting up the problem or step it serves. Explain what it denotes and why readers will need it before reaching the detailed treatment. Supply formal definitions, notation and relevant boundaries before the first inference that needs them. Unpack circular definitions into familiar concepts. A citation, expanded acronym, forward reference or source import/include alone cannot supply the meaning.
 2. **Definition to use.** Find a later inference, calculation, comparison, explanation or interpretation that requires the definition. A glossary entry, repeated label or restatement alone does not count. Follow chains of definitions to a real purpose. If a whole chain is unused, apply the [cutting guidance](revision-and-records.md#shorten-the-manuscript) within scope or flag it in review.
 3. **Check local scope.** Give the abstract its own plain-language explanation and establish the concept again in the body. Make independently read displays and supplements intelligible locally. Use accessible headings. Give a high-level meaning before the first informal use, then define the precise object before any reasoning that needs it.
 4. **Recheck after edits.** Moving a section can put a use before its definition. Removing an example can eliminate the only use of a term elsewhere. Follow affected dependencies in both directions, including beyond the edited section. For an excerpt, flag unverified dependencies and suggest placements outside the editable scope.
@@ -64,7 +64,7 @@ Do not force empirical sections or this exact order onto theoretical papers, qua
 
 - Use adjectives sparingly. Prefer a clause that states what a property means, when it holds or how it was measured. Use an adjective only after the text has explained the property and its basis. Keep conditions close to their claims and split deeply nested clauses. Give long parenthetical explanations their own sentences and reserve parentheses for brief asides.
 - In English, use “We” for authorial decisions, definitions, and evaluation actions; use the method/system name or a precise noun for what the artifact itself does. Follow venue or disciplinary voice requirements.
-- Default to Typst `_emph_` for first introductions of important technical terms and `*strong*` for meaningful paragraph lead-ins, table headers, or key result labels. Do not bold routine prose or italicize every occurrence of a term. Use mathematical typography according to its semantics and the venue.
+- Use emphasis sparingly for first introductions of important technical terms and bold/strong text for meaningful paragraph lead-ins, table headers, or key result labels. Do not bold routine prose or italicize every occurrence of a term. Follow format and venue typography conventions.
 - Explain a newly emphasized concept when introducing it, before relying on it. Follow a bold result label with evidence or interpretation.
 - Use one canonical name per concept. Distinguish related but different concepts; avoid synonym variation that creates ambiguity. Define acronyms on first relevant use, including in the abstract if necessary.
 - Discuss prior work neutrally and constructively, comparing scope and design rather than disparaging authors or overstating deficiencies.
