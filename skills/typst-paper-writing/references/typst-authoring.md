@@ -25,7 +25,6 @@ notes/
   terminology.md          # Canonical terminology
   evaluation-plan.md      # Planned experiments, missing evidence, reruns
   evaluation-claims.md    # RQ/claim-to-evidence mapping
-  review-log.md           # Original feedback and status unless tracked elsewhere
 ```
 
 - Keep `main.typ` lightweight as the entry point only: import and apply `template.typ`, supply minimal metadata, include `abstract.typ` and `sections/` files, and load the bibliography. Do not put body prose, the abstract text, long metadata blocks, or lengthy template/styling definitions in `main.typ`.
@@ -103,8 +102,8 @@ A figure/table file should return its body without duplicating the surrounding n
 ## Diff-friendly writing
 
 - Use one sentence per source line for new or modified prose. Split very long sentences at natural clause boundaries if helpful. Use blank lines between paragraphs; do not introduce unintended line breaks in rendered prose. Do not reflow untouched paragraphs.
-- Preserve user comments. Put paragraph summaries in `outline.typ`. Skip automatic logic comments and design notes. Follow the [review procedure](revision-and-records.md#review-comments-and-incremental-revision) for agreed comments and the [cutting guidance](revision-and-records.md#shorten-the-manuscript) for whole paragraphs.
-- Write self-contained source comments. Keep ephemeral review IDs, checklist numbers and volatile source line numbers such as `R-001`, `H1`, `M4`, `L2`, `draft.typ:941` and `object.rs:469` out of all comments. Keep any needed references in the review log and keep source comments out of rendered text.
+- Leave unresolved review notes and non-review user comments untouched. Delete typo-only review notes once fixed; rewrite other resolved review notes into requirements (what to write and, where applicable, what not to write) rather than deleting them or keeping raw feedback in full. Mark outdated comments `stale` and deferred follow-up edits `pending`. Keep `outline.typ` current for paragraph summaries. You may add concise passage-summary comments in source explaining what a passage covers and its role only after the user confirms the storytelling is acceptable; skip unconfirmed logic comments and design notes. Follow the [review procedure](revision-and-records.md#review-comments-and-incremental-revision) and the [cutting guidance](revision-and-records.md#shorten-the-manuscript).
+- Write self-contained source comments. In comments you add or rewrite, omit review IDs, numbering, checklist labels and volatile source line numbers such as `R-001`, `H1`, `M4`, `L2`, `draft.typ:941` and `object.rs:469`. Keep source comments out of rendered text.
 
 ## Build and check the source
 

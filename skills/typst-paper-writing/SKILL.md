@@ -90,14 +90,21 @@ Combine them when a change crosses topics. Resolve links from this skill.
 3. **Protect the sources.** Keep user-provided original drafts and protected outlines
    read-only. Edit a separate working manuscript. Never hand-edit managed bibliography
    exports, raw measurements, generated artifacts or designated read-only files.
-   For every whole paragraph cut, [comment out the original in place](references/revision-and-records.md#shorten-the-manuscript)
-   and mark what stays and what goes.
-4. **Revise within scope.** Work from the latest version. Treat user review comments
-   as discussion items until their resolution is agreed. Apply already authorized
-   changes without asking again. Follow the
-   [review procedure](references/revision-and-records.md#review-comments-and-incremental-revision)
-   to preserve feedback. Add only agreed content to manuscript comments.
-   Only the user's explicit review notes can establish prohibitions in comments.
+   Do not comment out old versions of manuscript content to save history; rely on
+   version control, delete superseded prose and unneeded cuts directly, and only
+   comment out [extra content that helps understanding](references/revision-and-records.md#shorten-the-manuscript)
+   (such as material cut for length limits). Leave pre-existing user commented-out
+   blocks untouched and flag them for discussion.
+4. **Revise within scope.** Work from the latest version. Keep unresolved review
+   notes untouched as discussion items until their resolution is agreed. Apply
+   already authorized changes without asking again. Follow the
+   [comment and review procedure](references/revision-and-records.md#review-comments-and-incremental-revision):
+   delete typo-only review notes once fixed, rewrite other resolved review notes
+   into requirements (what to write and, where applicable, what not to write)
+   instead of deleting them or keeping raw feedback in full, leave all other user
+   comments untouched, mark outdated comments `stale`, mark deferred follow-up
+   edits `pending`, and add passage-summary comments only after the user confirms
+   the storytelling is acceptable. Avoid review IDs or numbering in comments.
    Preserve earlier decisions and concurrent work. Avoid reformatting untouched prose.
 5. **Keep `outline.typ` synced with the paper.** Whenever paper structure, section
    content or claims change, update `outline.typ` to match the current manuscript
@@ -134,15 +141,19 @@ context or changes outside the requested scope.
 - [ ] Topic sentences and transitions make the argument easy to follow. Method
       examples close their subsections. Each adjective has an established basis.
 - [ ] The change record distinguishes applied decisions from open findings.
-      Review statuses are current. Comments respect the user's decisions and
-      whole paragraphs cut from the text remain marked in place.
+      No new old draft versions are commented out, unresolved review notes remain
+      untouched, typo-only notes are deleted after fixing, other resolved review
+      notes are rewritten into requirements, other user comments are untouched,
+      outdated comments are marked `stale`, deferred edits are marked `pending`,
+      and added summary comments have confirmed storytelling.
 
 After source edits, build `main.typ` (or the project's documented build command)
 and check diagnostics, references and terminology. Always compare the full diff
 against the starting state and intended edits. Check for unexpected files,
-changes in meaning, lost viewpoints, qualifications, signposting or comments,
-and edits to protected files. Correct your own unintended changes, preserve
-concurrent work and recheck the result.
+changes in meaning, lost viewpoints, qualifications or signposting, unintended
+comment edits or deletions (beyond intentionally rewritten resolved review notes
+and deleted typo-only notes), and edits to protected files. Correct your own
+unintended changes, preserve concurrent work and recheck the result.
 Report unavailable prerequisites and unverified checks.
 Skip rendered output inspection except when checking a specific figure.
 Defer layout checks such as overflow, page breaks and float placement until
