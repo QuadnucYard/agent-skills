@@ -76,6 +76,8 @@ Use this catalog as a set of tests, not as a quota. Apply all universal sections
 
 ## 3. Concepts, Definitions, and Notation
 
+*For CS/technical research papers, load `$cs-academic-writing` (`argument-and-definitions`) for full two-way definition tracing and local-scope rules.*
+
 - Identify every concept that is specialized, overloaded, locally redefined, contested, measured, or central to the conclusion.
 - Require each such concept to be defined before its first consequential use.
 - Reject definitions that merely restate the term with synonyms.
@@ -192,6 +194,8 @@ Use this catalog as a set of tests, not as a quota. Apply all universal sections
 - Distinguish demonstrated fact, interpretation, hypothesis, recommendation, and speculation.
 
 ## 7. Evidence, Sources, and Citations
+
+*For CS/technical research papers, load `$cs-academic-writing` (`citations`) for full claim-level citation, original-source, and role rules.*
 
 - Require evidence proportional to the importance and specificity of the claim.
 - Check that each citation supports the exact proposition attributed to it.
@@ -381,6 +385,8 @@ Use this catalog as a set of tests, not as a quota. Apply all universal sections
 
 ## 14. Structure and Communication
 
+*For CS/technical research papers, load `$cs-academic-writing` (`style-and-presentation`) for full flow, prose, voice, and emphasis conventions; report style-only violations as optional refinements.*
+
 - Put the governing question, thesis, decision, or requested action where the audience can find it promptly.
 - Check that section order follows conceptual and dependency order.
 - Define terms before dependent discussion.
@@ -409,6 +415,8 @@ Use this catalog as a set of tests, not as a quota. Apply all universal sections
 - Check spelling or grammar only when it changes meaning, credibility, or comprehension.
 
 ## 15. Examples, Visuals, Tables, and Code Excerpts
+
+*For CS/technical research papers, load `$cs-academic-writing` (`figures-and-tables` and `style-and-presentation`) for full figure/table, caption, and table-note rules.*
 
 - Check that every example instantiates the stated rule rather than an unstated special case.
 - Check that examples cover a representative normal case and decisive boundary cases.
@@ -460,30 +468,26 @@ Use this catalog as a set of tests, not as a quota. Apply all universal sections
 
 ## 17. Academic and Research Lens
 
-- Require a precise research question, thesis, or hypothesis.
-- Check novelty claims against the stated literature boundary.
-- Check that the literature review synthesizes positions rather than listing sources.
-- Check that cited literature includes relevant contrary findings and recent work.
-- Check whether the theoretical framework defines constructs and relationships.
-- Check construct validity, internal validity, external validity, and conclusion validity.
-- Check that method follows from the research question.
-- Check population, sampling, recruitment, inclusion, exclusion, and attrition.
-- Check controls, randomization, blinding, intervention fidelity, and contamination where applicable.
-- Check instrument validity, reliability, calibration, and administration.
-- Check qualitative sampling, saturation, coding, reflexivity, triangulation, and negative cases where applicable.
-- Check preregistration, protocol deviations, and post hoc analyses.
-- Check data availability, code availability, materials, and reproducibility.
-- Check ethics approval, consent, risk, privacy, and vulnerable populations.
-- Check whether results are separated from interpretation.
-- Check whether the discussion returns to the research question.
-- Check whether limitations identify direction and likely magnitude of bias when possible.
-- Check whether generalization remains within the studied population and setting.
-- Check whether null results are interpreted without proving equivalence.
-- Check whether replication, robustness, and sensitivity are addressed.
-- Check whether abstract and conclusion preserve methodological caveats.
-- Check whether future work follows from actual limitations rather than generic filler.
-- Check whether claims of proof, discovery, causality, and significance match the design.
-- Require a defensible answer to the strongest seminar objection.
+For **Computer Science / technical research papers**, load `$cs-academic-writing` as the authoritative standard (do not assume all CS conventions apply to humanities or non-technical papers). Use this checklist to verify coverage:
+
+**Academic requirements (report defects when violated):**
+- [ ] Contribution, gap vs. closest prior work, problem vs. method challenges, and explicit case-to-challenge mapping (`cs-academic-writing`: `argument-and-definitions`).
+- [ ] Two-way definition tracing (use→def, def→use), local scope in abstract/displays/supplements, domains/quantifiers, and consistent meaning (`cs-academic-writing`: `argument-and-definitions`).
+- [ ] Design/manuscript/implementation reconciliation, discrepancy tracking, distinct proposed vs. proven vs. implemented vs. measured claims, and a self-contained overview, justified alternatives, and bounded heuristics (`cs-academic-writing`: `method-and-formalization`).
+- [ ] RQ-to-claim-to-evidence chain, task rationale, metric non-redundancy, shared setup, extra resources & sensitivity, oracle/failure/fairness handling, and bounded results (`cs-academic-writing`: `evaluation-reporting`; use `$experiment-design-and-audit` to audit execution or anomalies).
+- [ ] Display claim alignment, unfavorable outcomes preserved, zero/missing/N/A/timeout distinct, non-color encoding, accurate diagrams, and prose argumentative role (`cs-academic-writing`: `figures-and-tables`).
+- [ ] Claim-level citations, original sources, role distinction, verified metadata, and no stuffing or fabricated references (`cs-academic-writing`: `citations`).
+
+**Style and presentation (report as optional refinements unless meaning is obscured):**
+- [ ] Paragraph topic sentences, transitions, consistent experiment ordering, direct result-paragraph openings, Discussion vs. Results separation, and method examples at subsection end (`cs-academic-writing`: `style-and-presentation`).
+- [ ] Sparing, grounded adjectives, voice, neutral prior-work tone, canonical names/acronyms, and sparing emphasis (`cs-academic-writing`: `style-and-presentation`).
+- [ ] Prose vs. formulas, concise notation, concise captions, and table notes directly below the table outside the caption (`cs-academic-writing`: `style-and-presentation`).
+
+**General research checks (CS and non-CS, beyond CS-specific writing rules):**
+- [ ] Construct, internal, external, and conclusion validity; population, sampling, recruitment, controls, blinding, or qualitative triangulation/saturation as applicable.
+- [ ] Ethics approval, consent, privacy, vulnerable populations, preregistration/protocol deviations, post hoc disclosures, and data/code availability.
+- [ ] Null results interpreted without proving equivalence; limitations state direction/magnitude of bias when possible; generalization stays within studied setting.
+- [ ] Strongest plausible seminar objection has a defensible answer; future work follows from real limitations rather than filler.
 
 ## 18. Technical Architecture and Design Lens
 

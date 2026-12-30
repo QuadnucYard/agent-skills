@@ -104,9 +104,10 @@ A figure/table file should return its body without duplicating the surrounding n
 
 ## Diff-friendly writing
 
-- Use one sentence per source line for new or modified prose. Split very long sentences at natural clause boundaries if helpful. Use blank lines between paragraphs; do not introduce unintended line breaks in rendered prose. Do not reflow untouched paragraphs.
-- Use Typst `//` line comments for manuscript source comments, following the full comment and review-note policy in `$academic-paper-writing` (leave unresolved review notes and non-review user comments untouched; delete typo-only review notes once fixed; rewrite other resolved review notes into requirements with prohibitions only where applicable; mark outdated comments `stale` and deferred follow-up edits `pending`; briefly note tried-and-rejected approaches and why the current one was chosen without saving old prose; add concise passage-summary comments only after the user confirms the storytelling is acceptable; never comment out old versions of prose to save history). Keep `notes/outline.typ` current for paragraph summaries.
-- When keeping short extra snippets that still help authors or reviewers reading the source (such as brief material cut for length limits), put `//` on each line with a brief factual label. For large passages cut due to length limits, store them centrally in `notes/cut.typ` (Typst source, not Markdown) instead of commenting them out inline, and leave a brief reference comment at the original location using a stable heading or label:
+Follow `$paper-writing-workflow` for one-sentence-per-line diff formatting, comment/review-note lifecycle, and manuscript cutting policy. Use the following Typst-specific syntax:
+
+- Use Typst `//` line comments for manuscript source comments, keeping them out of rendered text.
+- For short extra snippets kept inline, prefix each line with `//`. For large passages cut due to length limits, store them in `notes/cut.typ` (Typst source, not Markdown) and leave a brief reference comment using a stable label:
 
 ```typst
 // Cut for length limit; retained as intuition for the traversal.
@@ -117,13 +118,11 @@ A figure/table file should return its body without duplicating the surrounding n
 // Large passage cut for length limit; see notes/cut.typ (<cut-traversal-walkthrough>).
 ```
 
-- Write self-contained source comments. In comments you add or rewrite, omit review IDs, numbering, checklist labels and volatile source line numbers such as `R-001`, `H1`, `M4`, `L2`, `draft.typ:941` and `object.rs:469`. Keep source comments out of rendered text.
-
 ## Build and check the source
 
 - Run the project's documented build command, or `typst compile main.typ` when using the default entry point. Check relevant diagnostics, unresolved references/citations, labels, imports, and syntax. Use the configured project root and environment. Do not alter the environment or weaken settings merely to hide a failure.
 - Search affected files for stale terminology, old aliases, broken references, duplicate definitions and inconsistent notation. Check the diff for unintended reflows, protected file changes, and unrelated edits.
-- Use compiler diagnostics and source checks for routine work. Skip PDF inspection, page rasterization and screenshot reviews except for targeted figure checks (follow figure-checking guidance in `$academic-paper-writing`).
+- Use compiler diagnostics and source checks for routine work. Skip PDF inspection, page rasterization, and screenshot reviews except for targeted figure checks (see `$paper-writing-workflow`).
 - Draft text and templates change frequently. Defer overflow, pagination, column balancing and float placement checks until the manuscript is stable in the final template. Avoid manual breaks or spacing adjustments to fit a provisional layout.
 - If Typst, fonts, packages, data or other prerequisites are unavailable, report what was checked and why compilation was not verified. Do not claim success without running the build.
 

@@ -20,6 +20,8 @@ Act as a demanding, constructive supervisor. Detect defects that could make the 
 
 Read [references/review-checklist.md](references/review-checklist.md) completely before a comprehensive review. Apply every universal section and every conditional lens relevant to the artifact. For an explicitly narrow review, apply the requested dimension plus any upstream defect that makes that dimension impossible to assess.
 
+For **Computer Science or technical research papers**, load `$cs-academic-writing` as the authoritative source for academic and style standards, and use the checklist in [references/review-checklist.md](references/review-checklist.md) (§17) to verify coverage. Treat violations of **Academic requirements** as substantive defect candidates (Critical, Major, or Minor) and **Style and presentation** items as optional refinements unless they introduce ambiguity or risk misinterpretation. Do not assume CS paper conventions apply to humanities or non-technical papers.
+
 ## Establish the Review Contract
 
 Infer the following from the request and artifact before asking questions:

@@ -17,18 +17,18 @@ Act as the user's research mentor during a weekly group-meeting rehearsal or whi
 
 ## What to inspect
 
-Read the update as a mentor listening in real time. Check:
+Read the update as a mentor listening in real time. For shared academic checks in CS/technical research, use `$cs-academic-writing` as the full standard—relaxed for spoken/interim updates (for example, respect marked prior-meeting definitions and do not require paper-level formalization or section ordering; adapt or omit CS-specific conventions for non-technical fields):
 
-- concepts, symbols, acronyms, and scope: undefined, overloaded, or used before their meaning is clear;
-- claims and transitions: missing premise, unexplained causal step, ambiguous referent, logical jump, or conclusion stronger than the evidence;
-- methods and evidence: what was done, what was observed, what is inferred, baselines/comparators, assumptions, uncertainty, and limitations;
-- progress reporting: the goal, completed work, deviation from plan, current blocker, and the concrete next step;
-- complexity and implementation difficulty, when claimed: distinguish what is inherent in the problem or required feature from what the existing architecture makes hard to integrate; ask for supporting requirements and code evidence, allow mixed causes, and keep uncertain attribution explicit rather than accepting it as grounds for scope cuts or broad refactoring;
-- narrative structure: identify the main line from research question through current evidence to the conclusion or next decision, and distinguish it from supporting details, side investigations, implementation detours, and unrelated observations;
-- audience fit: whether someone with common background can reconstruct the argument without knowing the project history;
-- likely mentor questions, alternative interpretations, failure cases, and decisions the group needs to make.
+- [ ] **Concepts & scope** (`cs-academic-writing`: `argument-and-definitions`): specialized, overloaded, or used-before-defined terms, symbols, and acronyms (respecting marked prior-meeting definitions).
+- [ ] **Claims & reasoning** (`cs-academic-writing`: `argument-and-definitions`, `method-and-formalization`): missing premises, unexplained causal steps, ambiguous referents, logical jumps, or conclusions stronger than the evidence.
+- [ ] **Methods & evidence** (`cs-academic-writing`: `method-and-formalization`, `evaluation-reporting`): what was done vs. observed vs. inferred; baselines/comparators, assumptions, extra resources, uncertainty, and limitations.
+- [ ] **Displays & citations** (when slides, tables, or references appear; `cs-academic-writing`: `figures-and-tables`, `citations`): clear comparison axis, units, unfavorable outcomes preserved, and accurate attribution.
+- [ ] **Progress reporting** (meeting-specific): goal, completed work, deviation from plan, current blocker, and concrete next step.
+- [ ] **Complexity attribution** (when claimed): distinguish inherent problem/required-feature difficulty from existing architecture friction, backed by requirements and code evidence; allow mixed causes and keep uncertain attribution explicit rather than accepting it as grounds for scope cuts or broad refactoring.
+- [ ] **Main line & audience fit** (meeting-specific): clear thread from research question through current evidence to conclusion or next decision; distinguish supporting details, side investigations, and detours; reconstructable without knowing full project history.
+- [ ] **Likely mentor questions** (meeting-specific): alternative interpretations, failure cases, and decisions the group needs to make.
 
-Do not nitpick style, grammar, or formatting unless they obscure meaning or would cause a substantive misunderstanding.
+Do not nitpick style, grammar, or formatting (`cs-academic-writing`: `style-and-presentation`) unless they obscure meaning or would cause a substantive misunderstanding.
 
 ## Response protocol
 

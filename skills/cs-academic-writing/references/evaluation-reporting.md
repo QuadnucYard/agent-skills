@@ -1,6 +1,8 @@
-# Research questions, experimental setup and results
+# Evaluation reporting
 
-Adapt the evaluation to the actual study design. Some papers have no baselines, benchmarks or ground truth. Tie each empirical claim to the version and configuration that produced its evidence. If the formal method and evaluated variant differ, use [the method comparison](method-and-formalization.md) to bound the conclusions.
+*Layer: Academic requirement (CS/technical papers). Style/ordering guidance lives in [Style and presentation](style-and-presentation.md). Boundary: use `$experiment-design-and-audit` to design experiments, audit execution/settings, or investigate anomalies; this reference governs how evaluation claims, setup, metrics, and results are presented and bounded in the paper.*
+
+Adapt the evaluation to the actual study design. Some papers have no baselines, benchmarks or ground truth. Tie each empirical claim to the version and configuration that produced its evidence. If the formal method and evaluated variant differ, use [Method and formalization](method-and-formalization.md) to bound the conclusions.
 
 ## Research questions (RQs)
 
@@ -13,14 +15,12 @@ Adapt the evaluation to the actual study design. Some papers have no baselines, 
 
 ## Experimental setup
 
-Present comparable experiments in a consistent sequence, such as task, dataset, metric, then result. Keep the order of datasets and metrics consistent across experiments. Present shared details once and use the same sequence for task-specific differences.
-
 ### Shared setup
 
 Put common, stable setup information in a shared section; defer RQ-specific choices to their RQ. State what differs rather than repeating common settings.
 
 - Describe datasets/benchmarks, provenance, selection criteria, splits, versions, relevant variants, scope, and which experiments use them. Distinguish benchmark contents from the subset, labels, or oracle actually used in the study.
-- Explain compared methods, versions/configurations, and proposed-method variants, including internal alternatives or ablations when actually evaluated. A compact itemized list is often clearer than a long paragraph. Distinguish external baselines, proposed variants, and controls.
+- Explain compared methods, versions/configurations, and proposed-method variants, including internal alternatives or ablations when actually evaluated. Distinguish external baselines, proposed variants, and controls.
 - State shared environment, execution protocol, budgets, tuning policy and other relevant controls. Explain how comparability is maintained; disclose unavoidable asymmetries.
 - When a method needs extra resources, specify what it requires beyond the baselines. Explain how readily users can obtain those resources in the intended setting or report sensitivity to their quantity or quality. For example, give the cost and availability of expert labels or show how accuracy changes with fewer or noisier labels. If evidence is missing, flag the gap and qualify claims about practical use.
 - If metrics vary by RQ, say where they are defined. Describe common metrics once if truly identical. For each RQ, explain the required ground truth and which dataset fields, annotations, or procedures supply it.
@@ -28,7 +28,7 @@ Put common, stable setup information in a shared section; defer RQ-specific choi
 
 ### RQ-specific methods and metrics
 
-Separate metric definitions/calculation from results, using a short dedicated subsection or clearly labeled paragraph where complexity warrants it. Specify:
+Separate metric definitions/calculation from results. Specify:
 
 - Units of analysis; inputs, outputs, metric formulas, direction of improvement, denominator, inclusion/exclusion rules and aggregation (e.g., micro vs. macro average or per-run vs. pooled statistics), as applicable.
 - Reference values or oracle construction, labeling and matching rules, what is treated as unknown/ambiguous, and whether the benchmark-provided oracle differs from the study's oracle. If there is no defensible ground truth, describe the proxy and its limitations rather than relabeling it as truth.
@@ -37,8 +37,7 @@ Separate metric definitions/calculation from results, using a short dedicated su
 
 ## Results and interpretation
 
-- Open each substantive result paragraph with the direct answer or comparison outcome, then give the key quantitative evidence, table/figure reference, relevant exceptions, and bounded interpretation. Do not open with repeated setup, motivation, or an inventory of table cells.
 - Make the takeaway explicit: in what dimension does the proposed method differ from the alternatives, by how much, and under what conditions? Report ties, losses, uncertainty and costs as well as improvements. Do not force a superiority claim when the data do not support one.
 - Distinguish an observation from an explanation of it; identify hypotheses as such. Avoid claiming significance without an appropriate statistical basis. Distinguish percentage-point differences from relative percentages, and identify the reference value for relative change or speedup.
-- Explain only the numbers needed for the argument; let tables supply supporting detail. Answer the RQ at its end when useful, without mechanically repeating every preceding paragraph. Put broader implications and renewed motivation in discussion, not results.
+- Explain only the numbers needed for the argument; let tables supply supporting detail. Answer the RQ at its end when useful, without mechanically repeating every preceding paragraph.
 - Before finalizing, check that each reported number matches the data, each conclusion follows from the comparison, and every experiment either supports a claim or is clearly labeled exploratory.

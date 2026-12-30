@@ -61,11 +61,12 @@ installer below. Include the checkout path with the task, for example
 
 | Skill | Purpose |
 | --- | --- |
+| `cs-academic-writing` | Apply CS/technical research paper standards, separating academic requirements (argument, definitions, formal methods, evaluation reporting, displays, citations) from style and presentation. |
+| `paper-writing-workflow` | Collaborate with an agent on academic manuscripts across formats (`AGENTS.md`, author decisions, comments, cuts, outline/citation records, and diff checks). |
+| `typst-paper-writing` | Author and compile Typst manuscripts (project layout, modular aliases, math/comment syntax, and builds) alongside `cs-academic-writing` and `paper-writing-workflow`. |
 | `experiment-design-and-audit` | Design experiments and audit settings, execution, results, fair comparisons, and anomalous outcomes. |
-| `academic-paper-writing` | Draft, structure, and revise academic papers (argument, definitions, methods, evaluation, figures, citations, comments, and revision records). |
-| `typst-paper-writing` | Author, organize, and compile Typst manuscripts alongside `academic-paper-writing`. |
-| `seminar-supervisor` | Critique arguments and designs for substantive defects. |
-| `weekly-research-mentor` | Rehearse and review research updates. |
+| `seminar-supervisor` | Critique arguments and designs with a structured review protocol, non-paper lenses, and checklist (defers CS paper standards to `cs-academic-writing`). |
+| `weekly-research-mentor` | Rehearse and review weekly research updates with a mentor protocol and checklist (defers shared CS/technical academic standards to `cs-academic-writing`). |
 
 ## Install
 
