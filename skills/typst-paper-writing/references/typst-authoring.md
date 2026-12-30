@@ -16,11 +16,11 @@ references/
   supplemental.bib        # Editable entries absent from managed sources
   patched.bib             # Optional generated correction; never edit manually
 data/                     # Raw or derived research data, kept distinguishable
-changes/                  # Changes to the argument, decisions and open findings
 notes/
   original-draft.*        # Protected source, if supplied; preserve its original path if needed
   outline.typ             # Current section hierarchy and paragraph summaries
   citations.typ           # Standalone citation-usage registry
+  cut.typ                 # Optional: large passages cut for length limits (Typst, not Markdown)
   symbols.md              # Notation reference
   terminology.md          # Canonical terminology
   evaluation-plan.md      # Planned experiments, missing evidence, reruns
@@ -31,7 +31,7 @@ notes/
 - Compose `abstract.typ` and sections with `#include` (passing `abstract: include "abstract.typ"` when the template expects an argument), and apply `template.typ` via `#import` / `#show`. If `template.typ` exposes a parameter for the bibliography, pass it there instead of adding a trailing `#bibliography(...)` at the end of `main.typ`. Import shared definitions explicitly in each dependent file, including `abstract.typ`; do not assume imports in `main.typ` are inherited by included files.
 - Keep section prose separate from nontrivial table/figure bodies. Keep the caption, label, and `#figure` wrapper near the relevant discussion. Put reusable drawing and table-formatting helpers in shared modules.
 - Store raw observations independently of derived summaries. Prefer loading structured data with `json` or `csv`, or generating derived data through a reproducible script, instead of copying numbers into prose and table cells. Do not create fake values to make a build succeed.
-- Keep working notes, change records and the citation registry outside the published manuscript. Keep temporary build output outside the manuscript sources where practical.
+- Keep working notes and the citation registry outside the published manuscript. Keep temporary build output outside the manuscript sources where practical.
 - When multiple agents or contributors edit, assign nonoverlapping sections where practical, coordinate shared-file edits, re-read files before writing, merge rather than overwrite unrelated changes, and run an integration build. A change to a shared definition is a manuscript-wide change.
 
 ## Modular source and aliases
@@ -105,12 +105,16 @@ A figure/table file should return its body without duplicating the surrounding n
 ## Diff-friendly writing
 
 - Use one sentence per source line for new or modified prose. Split very long sentences at natural clause boundaries if helpful. Use blank lines between paragraphs; do not introduce unintended line breaks in rendered prose. Do not reflow untouched paragraphs.
-- Use Typst `//` line comments for manuscript source comments, following the full comment and review-note policy in `$academic-paper-writing` (leave unresolved review notes and non-review user comments untouched; delete typo-only review notes once fixed; rewrite other resolved review notes into requirements with prohibitions only where applicable; mark outdated comments `stale` and deferred follow-up edits `pending`; add concise passage-summary comments only after the user confirms the storytelling is acceptable; never comment out old versions of prose to save history). Keep `notes/outline.typ` current for paragraph summaries.
-- When commenting out extra content that still helps authors or reviewers reading the source (such as material cut due to length limits), put `//` on each line with a brief factual label:
+- Use Typst `//` line comments for manuscript source comments, following the full comment and review-note policy in `$academic-paper-writing` (leave unresolved review notes and non-review user comments untouched; delete typo-only review notes once fixed; rewrite other resolved review notes into requirements with prohibitions only where applicable; mark outdated comments `stale` and deferred follow-up edits `pending`; briefly note tried-and-rejected approaches and why the current one was chosen without saving old prose; add concise passage-summary comments only after the user confirms the storytelling is acceptable; never comment out old versions of prose to save history). Keep `notes/outline.typ` current for paragraph summaries.
+- When keeping short extra snippets that still help authors or reviewers reading the source (such as brief material cut for length limits), put `//` on each line with a brief factual label. For large passages cut due to length limits, store them centrally in `notes/cut.typ` (Typst source, not Markdown) instead of commenting them out inline, and leave a brief reference comment at the original location using a stable heading or label:
 
 ```typst
 // Cut for length limit; retained as intuition for the traversal.
 // Consider the second traversal from the same root...
+```
+
+```typst
+// Large passage cut for length limit; see notes/cut.typ (<cut-traversal-walkthrough>).
 ```
 
 - Write self-contained source comments. In comments you add or rewrite, omit review IDs, numbering, checklist labels and volatile source line numbers such as `R-001`, `H1`, `M4`, `L2`, `draft.typ:941` and `object.rs:469`. Keep source comments out of rendered text.

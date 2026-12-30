@@ -41,7 +41,7 @@ Include named constructs, assumptions, categories, intermediate products, metric
 
 For example, define a timeout as a request receiving no response within the configured limit. Define the timeout rate as timed-out requests divided by all requests sent before comparing rates. If the paper only reports counts, remove the unused rate definition.
 
-When changing the framing or organization, follow [the history procedure](revision-and-records.md) even if the claims and section titles stay the same.
+When changing the framing or organization, keep the current outline synced and note any dropped approach briefly in source comments if it was tried or discussed.
 
 ## Typical section responsibilities (adapt to genre)
 

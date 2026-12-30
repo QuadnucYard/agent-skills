@@ -26,9 +26,9 @@ When you first read this skill for a manuscript project, read the project instru
    - Keep `main.typ` lightweight as the entry point only (template setup, metadata, includes, bibliography).
    - Put venue styling in `template.typ`, the abstract in `abstract.typ`, shared aliases/helpers in `common.typ`, section prose in `sections/`, and nontrivial table/figure bodies in `figures/`.
    - For a new paper, create `main.typ`, `template.typ`, `abstract.typ`, and `notes/outline.typ` (or the project's existing outline location) when drafting the first manuscript content.
-   - Keep working notes, `changes/`, `notes/outline.typ`, and `notes/citations.typ` outside the published manuscript.
+   - Keep working notes, `notes/outline.typ`, and `notes/citations.typ` outside the published manuscript.
 3. **Protect Typst sources and edit cleanly.** Follow the diff-friendly writing, comment syntax, and source protection rules in [Typst authoring](references/typst-authoring.md#diff-friendly-writing) and the full comment/review-note policy in `$academic-paper-writing`. Never hand-edit managed bibliography exports, raw measurements, generated artifacts, or designated read-only files. Avoid reformatting untouched prose.
-4. **Sync `outline.typ` and `citations.typ`.** Whenever structure, section content, claims, or citations change, update `outline.typ` and `citations.typ` (if used) in the same revision alongside `changes/`.
+4. **Sync `outline.typ` and `citations.typ`.** Whenever structure, section content, claims, or citations change, update `outline.typ` and `citations.typ` (if used) in the same revision.
 5. **Build and check.** Run the project's documented build command (or `typst compile main.typ`) and check diagnostics, unresolved references/citations, aliases, imports, and terminology.
 
 ## Typst verification checklist
@@ -39,6 +39,6 @@ Run this alongside the general verification checklist in `$academic-paper-writin
 - [ ] `outline.typ` is synced with the manuscript's heading order and paragraph points; `citations.typ` (if used) matches actual cited keys.
 - [ ] Shared `#let` aliases, `@label` references, `#include`/`#import` paths, and math grouping (`$a_b (c)$` where needed) compile cleanly with no unresolved references or citations.
 - [ ] One-sentence-per-line formatting is applied to new/modified prose without reflowing untouched paragraphs.
-- [ ] Source edits preserve protected files and follow `$academic-paper-writing` comment/review rules (no new old draft versions commented out, unresolved review notes untouched, typo-only notes deleted after fixing, other resolved review notes rewritten into requirements, other user comments untouched, outdated comments marked `stale`, deferred edits marked `pending`, added summary comments confirmed).
+- [ ] Source edits preserve protected files and follow `$academic-paper-writing` comment/review rules (no new old draft versions commented out, large length-limit cuts stored in `notes/cut.typ` and referenced in place rather than commented out inline, unresolved review notes untouched, typo-only notes deleted after fixing, other resolved review notes rewritten into requirements, other user comments untouched, outdated comments marked `stale`, deferred edits marked `pending`, rejected approaches briefly noted in source comments, added summary comments confirmed).
 
 Skip rendered output inspection except for targeted figure checks. Defer layout checks such as overflow, page breaks, and float placement until the content is stable in the final submission template. Report changed files, build/check commands and results, unavailable prerequisites, and remaining issues.
