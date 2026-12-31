@@ -22,6 +22,8 @@ Read [references/review-checklist.md](references/review-checklist.md) completely
 
 For **Computer Science or technical research papers**, load `$cs-academic-writing` as the authoritative source for academic and style standards, and use the checklist in [references/review-checklist.md](references/review-checklist.md) (§17) to verify coverage. Treat violations of **Academic requirements** as substantive defect candidates (Critical, Major, or Minor) and **Style and presentation** items as optional refinements unless they introduce ambiguity or risk misinterpretation. Do not assume CS paper conventions apply to humanities or non-technical papers.
 
+For **paper writing reviews** (CS and non-CS), distinguish target venue, readers, and likely reviewers so depth and completeness match the paper's positioning (e.g., do not demand theoretical completeness for an application paper at a non-PL-theory conference). Evaluate every suggestion's ROI: when a concept or corner case is hard to explain and of little overall importance, recommend cutting it rather than adding explanation—reviewers rarely challenge unpresented minor corner cases unless omitting them invalidates a core claim, evaluation, or stated guarantee.
+
 ## Establish the Review Contract
 
 Infer the following from the request and artifact before asking questions:
@@ -59,7 +61,7 @@ Run these passes in order:
 6. **Adoption pass:** Check feasibility, ownership, migration, compatibility, operation, security, performance, testing, rollout, recovery, and future extension as relevant.
 7. **Communication pass:** Check organization, information order, audience calibration, examples, visuals, and actionable precision.
 8. **Adversarial pass:** Construct the strongest plausible counterexample, failure scenario, alternate interpretation, and hostile operating condition.
-9. **Self-audit pass:** Challenge every planned finding for evidence, uniqueness, proportionality, and repairability.
+9. **Self-audit pass:** Challenge every planned finding for evidence, uniqueness, proportionality, ROI, and repairability.
 
 ## Classify Findings
 
@@ -88,7 +90,7 @@ Give every distinct finding this information:
 4. **Problematic material:** Quote or tightly paraphrase the relevant content.
 5. **Violated principle:** State the rule, requirement, or dependency that fails.
 6. **Consequence:** Explain what becomes invalid, ambiguous, unsafe, untestable, or difficult to adopt.
-7. **Repair:** Supply a concrete edit, decision, evidence request, interface change, or replacement passage.
+7. **Repair:** Supply a concrete edit, cut, decision, evidence request, interface change, or replacement passage.
 8. **Verification:** State how to establish that the repair works.
 
 Consolidate overlapping findings. Trace secondary effects to the primary finding instead of duplicating it. Keep optional refinements visibly separate from defects.

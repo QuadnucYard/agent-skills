@@ -17,6 +17,15 @@ Keep these two layers strictly separate during drafting and review:
 - **Academic requirements** — Substantive rigor, logical validity, traceability, and evidence integrity. Violations can be **Critical, Major, or Minor defects** depending on impact.
 - **Style and presentation requirements** — Readability, voice, paragraph polish, structure preferences, and display typography. Report these as **optional refinements** unless they create ambiguity, hide assumptions, or risk misinterpretation.
 
+## Audience, venue, and ROI calibration (reviewing and writing)
+
+When reviewing a paper or deciding how to revise it as a writer:
+
+- **Distinguish target readers and venue reviewers.** Calibrate depth, formalism, and completeness to the target venue, readers, and paper positioning rather than applying another subcommunity's standards. For example, for an application paper at a non-PL-theory conference, do not pursue or demand theoretical completeness.
+- **Evaluate ROI as both reviewer and writer.** Before recommending or adopting an addition, elaboration, or formal treatment, weigh its cost (space, formalism, reader cognitive load, and new review surface area) against its impact on the central claim and persuasiveness to target reviewers.
+- **Directly suggest cutting hard-to-explain, low-importance concepts.** If a concept, nuance, or corner case is costly to explain and contributes little overall, recommend cutting it instead of expanding the exposition. Reviewers are unlikely to challenge a minor corner case that is not presented at all, whereas introducing and partially explaining it invites scrutiny—omit or cut only when doing so does not invalidate the central claim, evaluation, or stated guarantees.
+- **Reject bad or low-ROI suggestions explicitly.** As a paper writer, do not blindly adopt every review suggestion: when a suggestion has poor ROI or conflicts with the target venue and positioning, reject it and explicitly record the rejection and rationale in source comments (see `$paper-writing-workflow`) to prevent similar suggestions from recurring.
+
 ## Select guidance by task
 
 Read the relevant references before drafting, revising, or auditing that part of a paper. Combine references when a topic crosses layers. Resolve links from this skill.
@@ -42,6 +51,7 @@ Read the relevant references before drafting, revising, or auditing that part of
 ### Academic requirements (substantive defect candidates)
 
 - [ ] Contribution, gap vs. closest prior work, problem vs. method challenges, and explicit case-to-challenge mapping are clear.
+- [ ] Rigor, formalism, and revision decisions match target readers/reviewers and pass ROI (low-ROI concepts cut; bad suggestions rejected).
 - [ ] Every use has a sufficient prior definition; no circular dependencies remain; every definition has a substantive downstream use; abstract, displays, and supplements remain locally intelligible.
 - [ ] Overview, formal statements, examples, and diagrams reflect the chosen sound design; discrepancies with the implementation are classified and traced; proposed, proven, implemented, and measured claims stay distinct.
 - [ ] RQs map cleanly to claims, comparisons, metrics, oracles, evidence, and qualified conclusions; task selection and metric non-redundancy are justified; extra resources and asymmetries are disclosed or qualified.

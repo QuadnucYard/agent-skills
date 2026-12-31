@@ -19,7 +19,7 @@ When you first read this skill for a manuscript project, read the project instru
 ## End-to-end editing workflow
 
 1. **Inspect the project.** Read the entry point, affected sections, figures, the current outline (e.g., `notes/outline.<ext>`), documented build commands, and protected files (including read-only managed `.bib` exports and raw measurements). For review-only tasks, report findings without editing source files or records.
-2. **Preserve author decisions and scope.** Follow [Revision, comments, and cuts](references/revision-comments-and-cuts.md): obtain agreement before adding substantive material or dropping, weakening, or replacing an author position; apply independent approved edits without re-asking; discuss unresolved feedback separately.
+2. **Preserve author decisions and scope.** Follow [Revision, comments, and cuts](references/revision-comments-and-cuts.md): evaluate incoming suggestions for ROI (rejecting bad ones with explicit source comments), obtain agreement before adding substantive material or dropping, weakening, or replacing an author position, apply independent approved edits without re-asking, and discuss unresolved feedback separately.
 3. **Edit cleanly and diff-friendly.**
    - Use **one sentence per source line** for new or modified prose. Split very long sentences at natural clause boundaries if helpful. Use blank lines between paragraphs; do not introduce unintended line breaks in rendered prose. Do not reflow untouched paragraphs.
    - Follow the full comment, review-note, and shortening rules in [Revision, comments, and cuts](references/revision-comments-and-cuts.md).
@@ -34,7 +34,7 @@ When you first read this skill for a manuscript project, read the project instru
 - [ ] `AGENTS.md` directs future manuscript edits to `$paper-writing-workflow` (plus `$cs-academic-writing` for CS/technical papers and a format skill if applicable), or a proposed entry was included for a read-only project.
 - [ ] Author positions and protected files are preserved; substantive additions/removals have agreement.
 - [ ] New/modified prose uses one sentence per source line without reflowing untouched paragraphs.
-- [ ] Comments follow the review-note, `stale`, `pending`, rejected-approach, confirmed summary-comment, no-review-ID, and no-old-versions rules.
+- [ ] Comments follow the review-note, `stale`, `pending`, rejected-approach/suggestion, confirmed summary-comment, no-review-ID, and no-old-versions rules.
 - [ ] Length-limit cuts keep short snippets inline with a brief factual label, move large passages to `notes/cut.<ext>` (manuscript's own typesetting language, not Markdown), and leave a reference comment in place.
 - [ ] Current outline matches the manuscript's heading order and each paragraph's central point; citation registry (if used) matches actual cited keys; no separate `changes/` log was created.
 - [ ] Complete diff audited; build/source checks ran (or unavailable prerequisites were reported).

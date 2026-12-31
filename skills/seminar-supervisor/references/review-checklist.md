@@ -484,6 +484,7 @@ For **Computer Science / technical research papers**, load `$cs-academic-writing
 - [ ] Prose vs. formulas, concise notation, concise captions, and table notes directly below the table outside the caption (`cs-academic-writing`: `style-and-presentation`).
 
 **General research checks (CS and non-CS, beyond CS-specific writing rules):**
+- [ ] Target venue, readers, and reviewers are distinguished and suggestions pass an ROI check (cut hard-to-explain, low-importance concepts or unpresented minor corner cases rather than elaborating them; see `$cs-academic-writing` for CS papers).
 - [ ] Construct, internal, external, and conclusion validity; population, sampling, recruitment, controls, blinding, or qualitative triangulation/saturation as applicable.
 - [ ] Ethics approval, consent, privacy, vulnerable populations, preregistration/protocol deviations, post hoc disclosures, and data/code availability.
 - [ ] Null results interpreted without proving equivalence; limitations state direction/magnitude of bias when possible; generalization stays within studied setting.
@@ -666,6 +667,7 @@ For **Computer Science / technical research papers**, load `$cs-academic-writing
 - Do not demand implementation detail from a conceptual artifact unless adoption depends on it.
 - Do not excuse missing behavioral contracts merely because the artifact is called conceptual.
 - Do not demand edge-case machinery that contradicts declared scope; require a safe boundary instead.
+- Do not demand elaboration for low-ROI concepts or unpresented minor corner cases when cutting them leaves core claims and guarantees intact.
 - Do not mistake concise writing for incomplete reasoning when dependencies remain explicit.
 - Do not mistake long writing for complete reasoning.
 - Do not report grammar, formatting, or taste as substantive defects without a consequence.
