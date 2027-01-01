@@ -22,6 +22,7 @@ When you first read this skill for a manuscript project, read the project instru
 2. **Preserve author decisions and scope.** Follow [Revision, comments, and cuts](references/revision-comments-and-cuts.md): evaluate incoming suggestions for ROI (rejecting bad ones with explicit source comments), obtain agreement before adding substantive material or dropping, weakening, or replacing an author position, apply independent approved edits without re-asking, and discuss unresolved feedback separately.
 3. **Edit cleanly and diff-friendly.**
    - **Start each sentence on a new source line** in new or modified prose. When a sentence is too long for one line, also break after a semicolon, colon, or other punctuation that marks a natural boundary, such as a comma between clauses. Keep blank lines between paragraphs, preserve the rendered prose, and leave untouched paragraphs as they are.
+   - Defer cuts for word or page limits until the paper's content is stable. Never remove signposts or other important sentences just to shorten a draft.
    - Follow the full comment, review-note, and shortening rules in [Revision, comments, and cuts](references/revision-comments-and-cuts.md).
    - Never hand-edit managed bibliography exports, raw measurements, generated artifacts, or designated read-only files.
    - When multiple agents or contributors edit, assign nonoverlapping sections where practical, coordinate shared-file edits, re-read files before writing, merge rather than overwrite unrelated changes, and run an integration build.

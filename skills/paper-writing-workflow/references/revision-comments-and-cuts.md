@@ -20,7 +20,9 @@ Version control preserves source history. [Working records](working-records.md) 
 
 ## Shorten the manuscript
 
-First identify what the argument needs and what can go. Prefer cutting an entire digression or repeated explanation to shaving words from every paragraph. Preserve topic sentences, transitions, signposting, necessary evidence and qualifications. Removing incidental detail is within scope when it leaves the author's points intact. Keep undecided content active and raise the question separately.
+While the structure, claims, or evidence are still changing, revise for clarity and relevance. Remove repetition when it helps readers, but never cut an important sentence just to save space. For example, keep a signpost that explains why the next section follows from a result, even if it introduces no new claim.
+
+Once the content is stable, assess the paper against the applicable word or page limit. If cuts are needed, first identify what the argument needs and what can go. Prefer cutting an entire digression or repeated explanation to shaving words from every paragraph. Preserve topic sentences, transitions, signposting, necessary evidence and qualifications. Removing incidental detail is within scope when it leaves the author's points intact. Keep undecided content active and raise the question separately.
 
 Do not comment out old or rewritten versions of manuscript content to save history—rely on version control and delete superseded prose and unneeded redundant cuts directly. Extra content (for example, material cut due to length limits) may be retained only when it still helps authors or reviewers reading the source understand the passage:
 
