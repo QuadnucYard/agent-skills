@@ -22,6 +22,7 @@ When you first read this skill for a manuscript project, read the project instru
 2. **Preserve author decisions and scope.** Follow [Revision, comments, and cuts](references/revision-comments-and-cuts.md): evaluate incoming suggestions for ROI (rejecting bad ones with explicit source comments), obtain agreement before adding substantive material or dropping, weakening, or replacing an author position, apply independent approved edits without re-asking, and discuss unresolved feedback separately.
 3. **Edit cleanly and diff-friendly.**
    - **Start each sentence on a new source line** in new or modified prose. When a sentence is too long for one line, also break after a semicolon, colon, or other punctuation that marks a natural boundary, such as a comma between clauses. Keep blank lines between paragraphs, preserve the rendered prose, and leave untouched paragraphs as they are.
+   - When a passage relies on a concept or motivation it does not explain locally, add a source comment at the use pointing to the earlier definition or rationale. If the paper never established it, flag a writing defect and identify where readers first need the explanation.
    - Defer cuts for word or page limits until the paper's content is stable. Never remove signposts or other important sentences just to shorten a draft.
    - Follow the full comment, review-note, and shortening rules in [Revision, comments, and cuts](references/revision-comments-and-cuts.md).
    - Never hand-edit managed bibliography exports, raw measurements, generated artifacts, or designated read-only files.
@@ -35,6 +36,7 @@ When you first read this skill for a manuscript project, read the project instru
 - [ ] `AGENTS.md` directs future manuscript edits to `$paper-writing-workflow` (plus `$cs-academic-writing` for CS/technical papers and a format skill if applicable), or a proposed entry was included for a read-only project.
 - [ ] Author positions and protected files are preserved; substantive additions/removals have agreement.
 - [ ] Each new or edited sentence starts on a fresh source line. Long sentences also break at natural punctuation boundaries. Untouched paragraphs retain their original wrapping.
+- [ ] Every passage that relies on an earlier definition or motivation has a source comment pointing to it. Each target still establishes the required context before the passage in reading order.
 - [ ] Comments follow the review-note, `stale`, `pending`, rejected-approach/suggestion, confirmed summary-comment, no-review-ID, and no-old-versions rules.
 - [ ] Length-limit cuts keep short snippets inline with a brief factual label, move large passages to `notes/cut.<ext>` (manuscript's own typesetting language, not Markdown), and leave a reference comment in place.
 - [ ] Current outline matches the manuscript's heading order and each paragraph's central point; citation registry (if used) matches actual cited keys; no separate `changes/` log was created.

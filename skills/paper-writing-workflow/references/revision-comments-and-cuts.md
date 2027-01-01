@@ -15,8 +15,16 @@ Version control preserves source history. [Working records](working-records.md) 
    - **Stale comments.** If edits make a user comment or a previously confirmed summary comment outdated, mark it `stale` without deleting or rewriting the user's original text.
    - **Pending edits.** When a change implies a deferred follow-up edit elsewhere (for example, revising an earlier section requires updating a later section together in a subsequent pass), add a brief `pending` comment noting what remains to update.
    - **Rejected approaches and suggestions.** When an earlier attempt (such as an alternative structure or framing) was tried or discussed and dropped, or when a review suggestion is rejected (e.g., for poor ROI), add a brief source comment stating what was tried or suggested, why it was rejected, and (where applicable) why the current choice was kept—preventing similar suggestions from recurring—without keeping discarded prose in full or inventing unconsidered alternatives.
+   - **Recall comments.** Whenever a passage assumes a concept or motivation explained elsewhere, add a factual source comment beside the use. Name what readers must recall and point to the earlier passage using a stable label or a heading with a specific paragraph or example. Verify the target again after moves, renames, or cuts. These factual pointers need no storytelling approval.
    - **Summary comments.** You may add concise overview comments explaining what a passage is about and what role it serves in the argument, only after the user confirms that this storytelling is acceptable. Do not add unconfirmed summary or logic comments.
    - In comments you add or rewrite, omit review IDs, numbering, checklist labels, and volatile source line numbers (such as `R-001`, `H1`, `M4`, `L2`, `draft.typ:941`, or `object.rs:469`).
+
+For example, a method paragraph might rely on both a definition and a reason for avoiding repeated work. Use the manuscript's comment syntax to point to each source.
+
+```typst
+// <def-newly-reachable> defines which nodes count as newly reachable.
+// The single-edge example in <sec-motivation> shows why rescanning old nodes is costly.
+```
 
 ## Shorten the manuscript
 

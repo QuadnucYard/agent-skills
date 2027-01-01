@@ -54,6 +54,7 @@ Read the relevant references before drafting, revising, or auditing that part of
 - [ ] Contribution, gap vs. closest prior work, problem vs. method challenges, and explicit case-to-challenge mapping are clear.
 - [ ] Rigor, formalism, and revision decisions match target readers/reviewers and pass ROI (low-ROI concepts cut; bad suggestions rejected).
 - [ ] Every use has a sufficient prior definition; no circular dependencies remain; every definition has a substantive downstream use; abstract, displays, and supplements remain locally intelligible.
+- [ ] Each concept or motivation readers must recall is established earlier in the manuscript. Flag missing explanations at the first use that depends on them.
 - [ ] Overview, formal statements, examples, and diagrams reflect the chosen sound design; discrepancies with the implementation are classified and traced; proposed, proven, implemented, and measured claims stay distinct.
 - [ ] RQs map cleanly to claims, comparisons, metrics, oracles, evidence, and qualified conclusions; task selection and metric non-redundancy are justified; extra resources and asymmetries are disclosed or qualified.
 - [ ] Proofs, sources, and data support the claims; ties, losses, uncertainty, failures, and costs are reported alongside gains; no findings, methods, alternatives, or citations are fabricated.

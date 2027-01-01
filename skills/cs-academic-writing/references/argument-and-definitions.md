@@ -33,6 +33,14 @@ Include named constructs, assumptions, categories, intermediate products, metric
 
 For example, define a timeout as a request receiving no response within the configured limit. Define the timeout rate as timed-out requests divided by all requests sent before comparing rates. If the paper only reports counts, remove the unused rate definition.
 
+## Check what readers must recall
+
+When a passage assumes a concept or motivation without explaining it locally, find where the reader first learned it. Verify that the earlier passage establishes the same meaning, scope, or reason. For example, defining reachability alone does not explain why rescanning a graph is costly.
+
+- **Established earlier.** When editing, add a source comment beside the use identifying the concept or motivation and the specific earlier passage. If readers could miss the connection, include a short reminder or cross-reference in the published prose too. Readers cannot see source comments.
+- **Missing or introduced too late.** Treat this as a writing defect even if the intended meaning seems obvious to the author. Identify the first dependent passage and explain what needs to be introduced there or earlier. A bare mention, a later definition, or an explanation confined to comments leaves the gap open.
+- **Only an excerpt is available.** Mark the dependency as unverified and state which earlier explanation to check.
+
 ## Typical CS section responsibilities (adapt to genre)
 
 | Section | Primary job |
