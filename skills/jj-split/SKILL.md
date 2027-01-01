@@ -62,13 +62,14 @@ validated retained-feature target. Preserve the split-only contract here.
   preservation destination; calling work redundant does not authorize deleting
   its history. Do not merge reference-only residuals back into the mainline.
 
-Save local plans in the main workspace's designated untracked directory.
+Save local plans in the main workspace's designated durable untracked
+directory, outside `/tmp`, `target/`, and disposable checkouts.
 Do not check their tracking status or reread them merely to confirm a write.
 
 ## Split
 
 1. **Protect the source.** Verify `jj root` and the explicit base/tip. Reuse
-   the agent session's workspace across tasks, even when the base changes.
+   the agent session's workspace while work is active, even when the base changes.
    Reserve extra workspaces for parallel work. Check the working copy and
    get explicit user approval before affecting a workspace outside this
    session, including by rewriting an ancestor of its head. Record exact
@@ -108,10 +109,12 @@ Do not check their tracking status or reread them merely to confirm a write.
   and motivation, especially the residual. Keep merge-ready descriptions focused
   on delivered behavior and rationale. Carry relevant plans, progress, findings,
   and blockers with provisional slices, and measurements with exploratory slices.
-  Attribute measurements to the revision actually measured. Advance only a
-  fresh result bookmark after validation. Report ordered change IDs, mapping,
-  safety tag/bookmark, and checks or limits, including each preserved residual's
-  branch point and a fresh bookmark for later reference. Verify a clean working
-  copy. No workspace head needs to stay at the result tip. On failure, keep
+  Attribute measurements to the revision actually measured. Create one fresh
+  result bookmark and advance it as each new tip passes validation.
+  Report ordered change IDs, mapping, safety tag/bookmark, and checks or
+  limits, including each preserved residual's branch point and bookmark.
+  Once all work is complete, verify a clean working copy, the bookmarks, and
+  retained files before removing the session's disposable workspaces. Keep
+  the main checkout intact. On failure, keep
   the last validated milestone and inspect intervening operations before
   recovery. Publish only when requested.

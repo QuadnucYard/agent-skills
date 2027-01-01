@@ -69,6 +69,10 @@ installed directory:
 python scripts/stack_evidence.py --repo REPOSITORY --base BASE --tip TIP --output NEW_DIRECTORY
 ```
 
+If the evidence needs to survive the analysis, choose a durable `NEW_DIRECTORY`
+under repository rules, outside `/tmp`, `target/`, and disposable checkouts.
+Never track generated evidence without explicit user approval.
+
 Add repeated `--term IDENTIFIER` arguments to find literal candidate references
 in the base and every selected tree. For jj, resolve revisions to Git commit IDs
 using read-only `jj --no-pager --ignore-working-copy` commands at a fixed operation

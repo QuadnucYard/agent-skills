@@ -116,8 +116,8 @@ description; do not finish or advance the working-copy change.
 
 ## Task and commit workflow
 
-1. Reuse the workspace assigned to this agent session for new tasks and
-   follow-ups. The user will leave this workspace alone. Only parallel work
+1. Reuse the workspace assigned to this agent session while work is active.
+   The user will leave this workspace alone. Only parallel work
    needs additional workspaces. Before new edits, use `jj --no-pager status`
    and `jj --no-pager diff --git` to check for an empty diff, conflicts, and
    unexpected untracked files. A described empty change is clean. If the
@@ -152,12 +152,18 @@ description; do not finish or advance the working-copy change.
    newlines. Before handing off file-changing work, verify a clean working copy
    with `jj status` and `jj diff`. Check for conflicts and unexpected untracked
    files. Preserve and report any unrelated edits. Report the change ID and
-   verification separately. No workspace head needs to remain at the tip.
-   Skip empty completion commits.
+   verification separately. Skip empty completion commits.
+7. For each branch you develop, mark the verified commit with a local jj
+   bookmark. Advance the same bookmark as the branch grows. Never mark the
+   empty child or move unrelated refs. Once all work is complete, verify the
+   bookmark and retained files before removing the session's disposable
+   workspaces. Keep the main checkout and unrelated workspaces. Report the
+   bookmark and cleanup outcome.
 
-Agent workspaces can disappear at any time. Follow repository rules for
-retaining experiment results and findings. Commit tracked artifacts or save
-local records in the main workspace's untracked directory.
+Follow repository rules for retaining results and reports. Never track them
+without explicit user approval. Use the main workspace's designated durable
+untracked directory for local records. Keep valuable files out of agent
+checkouts, `/tmp`, `target/`, and other disposable paths.
 
 ## Apply a description from stdin
 

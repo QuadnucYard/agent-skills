@@ -25,7 +25,7 @@ during execution. Do not publish or replace the user's branch implicitly.
   `jj --no-pager` commands with explicit descriptions. In colocated repositories,
   mutate with jj and use Git only for read-only verification. Preserve unrelated
   work and record the operation before mutation.
-- Reuse the agent session's workspace across tasks and follow-ups, wherever
+- Reuse the agent session's workspace while work is active, wherever
   its head is. Build the separate stack there from the plan's explicit
   revisions. Reserve extra workspaces for parallel work. Check registered
   workspace heads against the descendants of revisions to be rewritten. Get
@@ -110,9 +110,11 @@ during execution. Do not publish or replace the user's branch implicitly.
    delta against the fixes, extraction, destination integration, and cleanup
    that apply. Audit the prepared target independently of the rebuilt tip.
    Verify preserved source IDs and refs, retained-prefix identity, a separate
-   suffix, semantic milestones, and per-commit evidence. Verify a clean working
-   copy before handoff. No workspace head needs to stay at the clean tip. Apply the
+   suffix, semantic milestones, and per-commit evidence. Apply the
    [completion and recovery rules](references/validation-and-recovery.md).
+   Once all work is complete, verify a clean working copy, the result
+   bookmarks, and retained evidence before removing the session's disposable
+   workspaces. Preserve the main checkout and unrelated workspaces.
 
 When a completed rebuild replaces the source stack, hand off the rebuilt tip
 as the base for future work. Retire the superseded source from development.
@@ -140,8 +142,10 @@ corrected source before resuming; the earlier target cannot silently omit a fix.
 
 Keep execution progress separate from intended design. Record exact validated
 revisions, checks, outcomes, last validated milestone, and pending corrections.
-Agent workspaces are transient. Follow repository policy for retained evidence,
-using tracked records or the main workspace's untracked directory.
+Follow repository policy for retaining evidence and reports. Never track
+them without explicit user approval. Save local records in the main
+workspace's designated durable untracked directory, outside `/tmp`, `target/`,
+and disposable checkouts.
 On resume, compare source identities and protected refs to the original snapshot,
 and workflow-owned refs and working-copy state to the execution checkpoint.
 Recorded fixes and bookmark advances are expected progress, not external drift.

@@ -33,8 +33,8 @@ targets.
 
 ## Prepare the operation
 
-- Reuse the workspace assigned to this agent session across tasks and
-  follow-ups. Select revisions explicitly wherever the working copy points.
+- Reuse the workspace assigned to this agent session while work is active.
+  Select revisions explicitly wherever the working copy points.
   Reserve additional workspaces for parallel work. Get explicit approval
   before affecting a workspace outside this session.
 - Identify the exact revisions and repository with `jj root`. Before a
@@ -53,6 +53,12 @@ targets.
   linear, single-parent stack unless they describe a merge. Check `jj --version`
   and the installed subcommand's `--help` for recent flags. Keep temporary
   scripts and extracted files outside the repository.
+
+For branches you develop, advance one local bookmark per branch to its latest
+verified tip. Preserve protected refs and keep read-only operations read-only.
+When the entire task is complete, verify the bookmarks, retained files, and a
+clean working copy before removing the session's disposable workspaces. Keep
+the main checkout intact.
 
 See the [Jujutsu CLI reference](https://docs.jj-vcs.dev/latest/cli-reference/)
 and [revset reference](https://docs.jj-vcs.dev/latest/revsets/).

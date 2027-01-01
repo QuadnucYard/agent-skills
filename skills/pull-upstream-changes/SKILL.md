@@ -26,7 +26,7 @@ Identify the requested upstream behavior, the downstream guarantees to preserve,
 and any approved behavior changes. Resolve exact starting and target revisions
 or package versions and sources. In plain Git, use a task-owned worktree at
 the recorded downstream revision. In Jujutsu, use `jj` for mutations and reuse
-the agent session's workspace for all serial work, including follow-up merges.
+the agent session's workspace throughout the active integration.
 Start from the recorded downstream revision there even if the working copy is
 elsewhere. Reserve extra workspaces for parallel work. Get explicit user
 approval before affecting a workspace outside this session.
@@ -54,5 +54,8 @@ Retry when the diagnosis suggests a concrete fix or a better checkpoint boundary
 If progress is blocked, report the failing check and the last verified revision.
 Run the affected repository checks against the final candidate, then verify and
 report the exact upstream inputs, integration commits, passing checks, and any
-remaining gaps. Verify a clean working copy before handoff. The jj workspace
-head need not stay at the integration tip. Publish only when authorized.
+remaining gaps. Verify a clean working copy before handoff. In jj, advance
+the same local task bookmark at each verified checkpoint. Once the integration
+is complete, verify the bookmark and retained files before removing the
+session's disposable workspaces. Keep the main checkout intact. Publish only
+when authorized.

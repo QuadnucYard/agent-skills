@@ -102,10 +102,12 @@ not by itself authorize a new study, unbounded retries, paid jobs, production
 load, destructive procedures, or replacement of raw evidence. Respect existing
 authorization and give proposed diagnostics explicit bounds and stop conditions.
 
-In a jj repository, every agent workspace can disappear at any time. Choose
-where to save results and findings before running checks. Follow repository
-rules by committing authorized tracked artifacts or writing local records
-directly to the main workspace's designated untracked directory.
+Before running checks, follow repository rules to decide whether and where
+to save results, reports, and supporting evidence. Never track them without
+explicit user approval. Write anything worth keeping directly to a durable
+path outside `/tmp`, `target/`, disposable checkouts, and other temporary
+storage. In jj repositories, use the main workspace's designated untracked
+directory for local records.
 
 Consider the complete path from question through execution to interpretation.
 For follow-ups, record the unresolved question, required evidence, and concrete

@@ -428,10 +428,10 @@ in the plan itself rather than relying on this skill being loaded during executi
   plan while preserving small, independently reviewable commits. Reconfirm any
   changed design decisions before dependent work.
 
-Local plans are deliberately untracked. In a jj repository, save them in the
-main workspace's designated untracked directory because agent workspaces are
-transient. Do not check a plan's tracking status or reread it solely to confirm
-the write.
+Local plans are deliberately untracked. Save them in a durable location
+outside `/tmp`, `target/`, and disposable checkouts. In a jj repository,
+use the main workspace's designated untracked directory. Do not check a
+plan's tracking status or reread it solely to confirm the write.
 
 For a planning-only request, deliver the plan without implementing the feature.
 When implementation is authorized, follow the plan's implementation contract:

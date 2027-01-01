@@ -163,8 +163,9 @@ jj log -r "$OLD_STACK" --no-graph -T 'commit_id ++ "\\n"'
 ```
 
 Change IDs are insufficient because rewritten versions can retain a change ID.
-Use a file outside the repository when possible, with a path appropriate to
-the host rather than assuming `/tmp` exists.
+Keep these IDs in the durable snapshot record alongside the plan. Use the
+main workspace's designated untracked directory for local records. A temporary
+file or a file in the agent checkout can disappear before recovery.
 
 Verify the fresh tag from the source-fix phase, or create it if this execution
 has not yet pinned its source. Keep its full commit ID for revset use:

@@ -139,10 +139,11 @@ reconstruction. A later fix targeting the prefix moves the affected boundary
 into the rebuilt suffix.
 
 Use short jj change IDs with descriptions in user-facing material. Keep exact
-commit and operation identities in a separate internal snapshot record. Agent
-workspaces are transient. Save local plans and their snapshot records in the
-main workspace's designated untracked directory. Do not check plan tracking
-status or reread plans merely to confirm they were written.
+commit and operation identities in a separate internal snapshot record. Save
+local plans and snapshots in the main workspace's designated durable untracked
+directory. Reserve agent checkouts, `/tmp`, `target/`, and other disposable
+paths for scratch files. Do not check plan tracking status or reread plans
+merely to confirm they were written.
 
 For an execution request, continue with `jj-execute-restack` after the required
 feature discussion and completed planning when available and authorized. Do not

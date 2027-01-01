@@ -23,9 +23,13 @@ comparison the task requires.
 Use the session's clean workspace for `jj bisect run` because it edits the
 working copy at each candidate. In a Git-backed JJ repository, the example below
 exports tracked files from the selected commit into a disposable directory.
-This keeps the injected test outside candidate history. Verify the harness
-against known-good and known-bad endpoints and use it for a regression whose
-bad result persists through the search range.
+This keeps the injected test outside candidate history. Archived sources can
+have older timestamps than cached builds. Give each revision its own Cargo
+target under the session workspace's `target/` before entering the export so
+a stale binary cannot decide another revision's result. Keep retained reports
+outside the disposable workspace and export. Verify the harness against
+known-good and known-bad endpoints and use it for a regression whose bad
+result persists through the search range.
 
 ```sh
 jj --no-pager bisect run --range 'KNOWN_GOOD..KNOWN_BAD' -- bash /absolute/path/to/check-regression.sh
@@ -37,6 +41,8 @@ jj --no-pager bisect run --range 'KNOWN_GOOD..KNOWN_BAD' -- bash /absolute/path/
 #!/usr/bin/env bash
 set -u -o pipefail
 
+workspace=$(jj root) || exit 125
+export CARGO_TARGET_DIR="$workspace/target/bisect/${JJ_BISECT_TARGET:?}"
 scratch=$(mktemp -d) || exit 125
 trap 'rm -rf -- "$scratch"' EXIT
 git archive "${JJ_BISECT_TARGET:?}" | tar -x -C "$scratch" || exit 125

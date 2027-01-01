@@ -82,10 +82,12 @@ design without material contradictions, and confirmed design and delivery priori
 For essential immature work, carry a bounded investigation or redesign gate while
 retaining the agreed obligation; continue independent ready increments.
 
-Every jj agent workspace can be deleted at any time. Follow repository rules
-for experiment results, findings, and other records to keep. Commit tracked
-artifacts or save local files, including plans, in the designated untracked
-directory under the main workspace root.
+Follow repository rules to decide whether and where to save results, reports,
+and other records. Never track them without explicit user approval. Choose a
+durable destination before producing anything valuable. Keep it out of `/tmp`,
+`target/`, agent checkouts, and other disposable paths. In jj repositories,
+use the main workspace's designated untracked directory for local records,
+including plans.
 
 Local plan files are deliberately untracked. Do not investigate their tracking
 status or reread them merely to confirm a write. Read a plan when its content is
@@ -119,18 +121,22 @@ and include a short example when it helps the user see the difference.
    behavior. Keep wiring, migration, and necessary tests with their owning
    behavior. Report a blocker when required evidence or tooling is unavailable.
 
-   In a Jujutsu repository, reuse one workspace per agent session across
-   tasks and follow-ups. Use the pre-created session workspace even if its
-   head is elsewhere. The user will leave it alone. Start a change on the
+   In a Jujutsu repository, reuse one workspace while work is active.
+   Use the pre-created session workspace even if its head is elsewhere.
+   The user will leave it alone. Start a change on the
    intended base there with `jj new <base>` when needed. Only parallel work
-   needs extra workspaces. Follow `jj-development-workflow` for setup and
-   cleanup. Get explicit approval before affecting a workspace outside the
-   session, including via a history rewrite.
+   needs extra workspaces. Keep checkouts outside `target/` and other build
+   or cache directories. Follow `jj-development-workflow` for setup and
+   cleanup. Get explicit approval before affecting a workspace outside
+   the session, including via a history rewrite.
 
-   For Rust work, set `CARGO_TARGET_DIR` in the development checkout
-   to the absolute path of the primary checkout's Cargo target directory to
-   reuse cached builds. An unscoped `cargo clean` against that directory also
-   deletes any checkouts nested under it.
+   For Rust work, set `CARGO_TARGET_DIR` to the absolute path of the main
+   checkout's Cargo target directory to reuse builds. If the cache is stale,
+   first try clearing only this workspace's artifacts when that is simple
+   and safe. Never run an unscoped `cargo clean` on the shared target. For an
+   isolated build, set `CARGO_TARGET_DIR` to the absolute path of this
+   workspace's own `target/` so cleanup removes it. Never put a private
+   target in a sibling directory, `/tmp`, or elsewhere outside the workspace.
 
 Cover the full intended outcome and interactions. Resolve correctness gaps now,
 and name justified extension boundaries and their reconsideration triggers
@@ -183,12 +189,16 @@ do not add tests merely to mirror an implementation or the wording of a document
 
 Finish each verified, coherent unit with the repository's commit workflow when
 committing is requested or required by standing instructions. In jj repositories,
-use `jj-commit` for ordinary task boundaries and descriptions. Verify a clean
-working copy before handing off file-changing work. No workspace head needs
-to remain at the result tip. Preserve and report any unrelated edits. Respect
+use `jj-commit` for ordinary task boundaries and descriptions. Keep one local
+bookmark per result branch and advance it to each new verified tip. Respect
 specialized workflows' commit destinations and topology. Serialize repository
 mutations across workspaces. Use literal message arguments and preserve
 configured signing.
+
+Before handoff, verify a clean working copy and preserve and report unrelated
+edits. Once all work is complete, verify the bookmarks and retained files,
+then remove the session's disposable jj workspaces. Keep the main checkout
+and unrelated workspaces intact. Report the bookmarks for later follow-ups.
 
 In a plain Git repository, follow its conventions and commit only task-owned
 changes when authorized. Message-only requests authorize drafting, not staging,

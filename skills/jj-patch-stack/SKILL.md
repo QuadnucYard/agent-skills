@@ -15,12 +15,15 @@ One goal is to prepare the absorption or dissolution of changes collected at the
 These rules govern patch preparation. "Apply After Approval" permits only the described squash operations and their automatic descendant rewrites after explicit authorization; all other prohibitions remain in force.
 
 - Use `jj` only. Do not run any `git` command.
-- Reuse the agent session's workspace across tasks and follow-ups. Create
+- Reuse the agent session's workspace while work is active. Create
   patch changes on their explicit parents there, regardless of its current
   head. Reserve extra workspaces for parallel work. Get explicit user approval
   before affecting a workspace outside this session, including via squashes.
-- Verify a clean working copy before handoff. No workspace head needs to
-  stay at the last patch.
+- Mark each new patch branch with one local bookmark and advance it as the
+  branch grows through verified patches. Preserve original refs. Once all
+  work is complete, verify the bookmarks, retained files, and a clean working
+  copy before removing the session's disposable workspaces. Keep the main
+  checkout intact.
 - Do not run `jj squash`, `jj rebase`, `jj abandon`, `jj restore`, or `jj undo`.
 - Never directly edit an already-built change, including your committed patches. Do not use `jj edit` to check out and modify an existing revision. Make corrections in a new additive patch on top of the affected patch; never squash it into an existing change. The only revision you may edit directly is the new patch change under construction while it is `@`.
 - Original targets, source top changes, and committed patches keep the same change ID and commit ID throughout. Corrections remain separate additive patches.

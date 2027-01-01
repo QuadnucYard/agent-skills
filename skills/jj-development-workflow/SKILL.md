@@ -20,23 +20,23 @@ and verified fix commits. The superseded source is read-only history. Keep the
 rebuilt commits intact and rebuild again only when the task requires a change to
 the history itself.
 
-## Reuse one workspace per agent session
+## Reuse one workspace while work is active
 
 In each repository, reuse the workspace assigned to or created by this
-session across all serial tasks and follow-ups, even when the base changes.
+session for serial tasks and follow-ups until the work is complete.
 The user will not edit your session workspace. You can move its working copy
 without reconfirming ownership. Reserve additional workspaces for parallel
 tasks that need independent working copies.
 
 1. Identify the repository with `jj root`. Check for a pre-created session
    workspace with `jj --ignore-working-copy --no-pager workspace list`.
-   Remember its name and path for follow-ups, even if the next request
-   starts in the main checkout. A clean checkout or a matching revision
-   does not establish ownership.
+   Record its name and path for reuse and cleanup. A clean checkout or a
+   matching revision does not establish ownership.
 2. If work requires a checkout and the session has none, create one. This
    also covers replacing a deleted checkout. Resolve the base as described
-   below and follow repository naming and path conventions. Keep checkouts
-   outside build and cache directories. Run from a clean, authorized checkout.
+   below and follow repository naming and path conventions. Never put a jj
+   workspace under `target/` or another build or cache directory. Run from
+   a clean, authorized checkout.
    The command can snapshot the source, so disclose pending edits and get
    approval before affecting a workspace outside the session.
 
@@ -68,18 +68,36 @@ scope and describe its status.
 If the working copy has the wrong parent, use `jj new <base-commit-id>` in
 the same workspace and verify the parent before editing. For example, after
 working on a feature, use `jj new 'trunk()'` for an independent fix on trunk.
-Return to the feature with `jj new <feature-tip-id>` for the next increment.
+Return to the feature with `jj new <feature-bookmark>` for the next increment,
+including in a fresh workspace after cleanup. Verify the bookmark against
+the recorded tip first.
 
-## Keep results outside transient checkouts
+## Keep valuable files out of disposable paths
 
-Every agent workspace, including the session's primary one, can be deleted
-at any time. Choose where to save experiment results, benchmark data,
-findings, plans, and other records before producing them. Follow repository
-rules. Commit tracked artifacts with the relevant change. Write local-only
-records directly to the main workspace's designated untracked directory.
-Resolve the main root with `jj workspace root --name <main-name>`. For example,
-if the repository uses `work/`, save results under `<main-root>/work/`.
-The same relative path under the agent checkout is disposable.
+Follow repository rules to decide whether and where to save results, reports,
+benchmark data, plans, and other records. Before producing anything to keep,
+choose a durable path outside agent checkouts, `/tmp`, `target/`, and other
+disposable directories. Never track these files without explicit user approval.
+An ignored directory can still be disposable.
+
+Resolve the main root with `jj workspace root --name <main-name>`. Use its
+designated untracked directory for local records, such as `<main-root>/work/`
+when the repository uses `work/`. The same relative path in the agent checkout
+will disappear. If required records have no safe destination, report the gap
+before risking their loss.
+
+## Keep Cargo caches disposable
+
+When sharing Rust builds, set `CARGO_TARGET_DIR` to the absolute path of the
+main checkout's Cargo target directory. If the cache is stale, check which
+target Cargo will clean. Try clearing only this workspace's build artifacts
+first when that is simple and safe. If you cannot isolate them, switch to a
+private target. Never run an unscoped `cargo clean` against the shared target.
+
+For an isolated rebuild, explicitly point `CARGO_TARGET_DIR` at the absolute
+`<agent-workspace>/target/` path. Never put a private cache in a sibling
+directory, `/tmp`, or any other external location. Removing the workspace
+must remove its private cache too.
 
 ## Quick development
 
@@ -145,25 +163,28 @@ quick development checkpoints and exploration.
 
 ## Handoff and cleanup
 
-Leave the session workspace available for follow-ups unless the user requests
-removal. Report the base and completed change IDs, any bookmark used, and
-the location of retained artifacts. No workspace head needs to stay at the
-completed tip. Resume in the session workspace using the recorded revisions.
+Keep one local jj bookmark per branch you develop. At the first verified
+commit, use `jj bookmark create <name> -r <tip>` with an unused name unless
+the branch already has a designated bookmark. As the branch grows, advance
+that same bookmark with `jj bookmark move <name> --to <tip>`. Use the latest
+verified commit, never the empty working-copy child. Do not create a bookmark
+per increment. Preserve unrelated refs and safety tags. A read-only review
+needs no bookmark.
 
-Remove extra workspaces you created for parallel work once that work ends.
-Leave unrelated workspaces alone. For each extra or explicitly requested
-removal, follow these steps.
+Remove each parallel workspace when its work ends. Once the entire task is
+complete, remove the session's own disposable workspace too, including one
+pre-created for this agent. Keep the main checkout and other users' or
+agents' workspaces intact.
 
-1. Stop tools using the checkout and account for pending tracked, untracked,
-   and ignored files. Preserve any remaining results under the rules above.
-   Commit work that belongs in history before cleanup. Leave a clean working
-   copy and check that the retained commits are reachable in the shared repo.
-   If a stack has no durable ref, create a uniquely named local bookmark at
-   its completed tip with `jj bookmark create <name> -r <tip>`. A single
-   bookmark covers the completed ancestors on that stack.
-2. From a clean workspace you are keeping, verify the registered name and
-   resolved absolute path of the checkout selected for removal. Run
-   `jj workspace remove <name>` to unregister it and delete its directory.
-   This removes ignored and untracked files in that directory as well.
-3. Check that the registration and directory are gone and retained revisions
-   still resolve.
+1. Stop tools using the checkout. Account for tracked, untracked, and ignored
+   files. Finish all intended commits and preserve any remaining valuable
+   files. Verify the working copy is clean and each branch bookmark resolves
+   to its recorded tip in the shared repository. If anything is at risk,
+   keep the workspace and report the blocker.
+2. From a clean checkout you are keeping, verify the registered name and
+   resolved absolute path of the workspace to remove. Run
+   `jj workspace remove <name>` to unregister it and delete its directory,
+   including ignored and untracked files.
+3. Verify the registration and directory are gone and the bookmarks still
+   resolve to the recorded tips. Report the base and completed change IDs,
+   branch bookmarks, retained artifact locations, and cleanup outcome.
