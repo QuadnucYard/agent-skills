@@ -106,7 +106,7 @@ A figure/table file should return its body without duplicating the surrounding n
 
 ## Diff-friendly writing
 
-Follow `$paper-writing-workflow` for one-sentence-per-line diff formatting, comment/review-note lifecycle, and manuscript cutting policy. Use the following Typst-specific syntax:
+Follow `$paper-writing-workflow` for semantic line breaks, comment/review-note lifecycle, and manuscript cutting policy. Use the following Typst-specific syntax:
 
 - Use Typst `//` line comments for manuscript source comments, keeping them out of rendered text.
 - For short extra snippets kept inline, prefix each line with `//`. For large passages cut due to length limits, store them in `notes/cut.typ` (Typst source, not Markdown) and leave a brief reference comment using a stable label:

@@ -1,7 +1,7 @@
 ---
 license: MIT
 name: paper-writing-workflow
-description: Personal workflow for collaborating with an AI agent to draft, revise, shorten, and maintain academic manuscripts across formats (LaTeX, Typst, etc.). Covers AGENTS.md registration, author-decision preservation, review-note and comment lifecycle, length-limit cuts, outline and citation records, one-sentence-per-line diffs, post-edit diff audits, and targeted figure checks.
+description: Personal workflow for collaborating with an AI agent to draft, revise, shorten, and maintain academic manuscripts across formats (LaTeX, Typst, etc.). Covers AGENTS.md registration, author-decision preservation, review-note and comment lifecycle, length-limit cuts, outline and citation records, semantic line breaks, post-edit diff audits, and targeted figure checks.
 ---
 
 # Paper Writing Workflow
@@ -21,7 +21,7 @@ When you first read this skill for a manuscript project, read the project instru
 1. **Inspect the project.** Read the entry point, affected sections, figures, the current outline (e.g., `notes/outline.<ext>`), documented build commands, and protected files (including read-only managed `.bib` exports and raw measurements). For review-only tasks, report findings without editing source files or records.
 2. **Preserve author decisions and scope.** Follow [Revision, comments, and cuts](references/revision-comments-and-cuts.md): evaluate incoming suggestions for ROI (rejecting bad ones with explicit source comments), obtain agreement before adding substantive material or dropping, weakening, or replacing an author position, apply independent approved edits without re-asking, and discuss unresolved feedback separately.
 3. **Edit cleanly and diff-friendly.**
-   - Use **one sentence per source line** for new or modified prose. Split very long sentences at natural clause boundaries if helpful. Use blank lines between paragraphs; do not introduce unintended line breaks in rendered prose. Do not reflow untouched paragraphs.
+   - **Start each sentence on a new source line** in new or modified prose. When a sentence is too long for one line, also break after a semicolon, colon, or other punctuation that marks a natural boundary, such as a comma between clauses. Keep blank lines between paragraphs, preserve the rendered prose, and leave untouched paragraphs as they are.
    - Follow the full comment, review-note, and shortening rules in [Revision, comments, and cuts](references/revision-comments-and-cuts.md).
    - Never hand-edit managed bibliography exports, raw measurements, generated artifacts, or designated read-only files.
    - When multiple agents or contributors edit, assign nonoverlapping sections where practical, coordinate shared-file edits, re-read files before writing, merge rather than overwrite unrelated changes, and run an integration build.
@@ -33,7 +33,7 @@ When you first read this skill for a manuscript project, read the project instru
 
 - [ ] `AGENTS.md` directs future manuscript edits to `$paper-writing-workflow` (plus `$cs-academic-writing` for CS/technical papers and a format skill if applicable), or a proposed entry was included for a read-only project.
 - [ ] Author positions and protected files are preserved; substantive additions/removals have agreement.
-- [ ] New/modified prose uses one sentence per source line without reflowing untouched paragraphs.
+- [ ] Each new or edited sentence starts on a fresh source line. Long sentences also break at natural punctuation boundaries. Untouched paragraphs retain their original wrapping.
 - [ ] Comments follow the review-note, `stale`, `pending`, rejected-approach/suggestion, confirmed summary-comment, no-review-ID, and no-old-versions rules.
 - [ ] Length-limit cuts keep short snippets inline with a brief factual label, move large passages to `notes/cut.<ext>` (manuscript's own typesetting language, not Markdown), and leave a reference comment in place.
 - [ ] Current outline matches the manuscript's heading order and each paragraph's central point; citation registry (if used) matches actual cited keys; no separate `changes/` log was created.

@@ -12,7 +12,7 @@ license: MIT
 
 Use this skill alongside `$cs-academic-writing` and `$paper-writing-workflow`:
 - Follow **`$cs-academic-writing`** for CS/technical academic and style standards.
-- Follow **`$paper-writing-workflow`** for the agent editing workflow (`AGENTS.md`, author-decision preservation, comment/review-note lifecycle, cuts, outline/record sync, one-sentence-per-line diffs, post-edit diff audits, and targeted figure checks).
+- Follow **`$paper-writing-workflow`** for the agent editing workflow (`AGENTS.md`, author-decision preservation, comment/review-note lifecycle, cuts, outline/record sync, semantic line breaks, post-edit diff audits, and targeted figure checks).
 - Follow **this skill** and [Typst authoring](references/typst-authoring.md) only for Typst-specific project layout, modular authoring, math and comment syntax, builds, and source checks.
 
 Report conflicts with project or venue requirements.

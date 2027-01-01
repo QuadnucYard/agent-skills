@@ -41,7 +41,7 @@ Read the relevant references before drafting, revising, or auditing that part of
 
 ## Boundaries with related skills
 
-- **Agent manuscript workflow** (`AGENTS.md` registration, author-decision preservation, review-note/comment lifecycle, cuts, outline/citation records, one-sentence-per-line diffs, post-edit diff audit, targeted figure checks): use `$paper-writing-workflow`.
+- **Agent manuscript workflow** (`AGENTS.md` registration, author-decision preservation, review-note/comment lifecycle, cuts, outline/citation records, semantic line breaks, post-edit diff audit, targeted figure checks): use `$paper-writing-workflow`.
 - **Typst authoring** (project layout, templates, `#let` aliases, math syntax, `//` comment syntax, `notes/cut.typ`, builds): pair with `$typst-paper-writing`.
 - **Experiment design, execution audits, and anomaly investigations**: use `$experiment-design-and-audit`. This skill covers only how evaluation claims, setup, metrics, and results are *presented and bounded* in the paper.
 - **Review and mentoring protocols**: use `$seminar-supervisor` for rigorous critique of papers or non-paper artifacts, and `$weekly-research-mentor` for group-meeting updates (both reference this skill via compact checklists).
