@@ -9,7 +9,17 @@ the original endpoints.
 | --- | --- |
 | Are the resulting files identical after a history-only rewrite? | `jj --no-pager diff --from "$old_tip" --to NEW_TIP --summary` |
 | How has an individual patch changed relative to its own base? | `jj --no-pager interdiff --from "$old_a" --to A` |
-| Does each milestone behave as intended? | `jj --no-pager run -r 'A::C' --ignore-changes -- cargo test` |
+| Does each milestone behave as intended? | Use the isolated `jj run` check below. |
+
+Follow `cargo-cache-pool` for Rust checks. For a revision comparison, give
+each checkout its own outputs even if the parent shell has a target set.
+Run from the repository root in a POSIX shell.
+
+```sh
+jj --no-pager run -r 'A::C' --ignore-changes --clean --root -- sh -c '
+  CARGO_TARGET_DIR="$PWD/target" CARGO_BUILD_BUILD_DIR="$PWD/target" cargo test
+'
+```
 
 `interdiff` conceptually rebases the old patch onto the new parents before
 comparing. Overlap or a changed representation can make the result noisy.
@@ -43,6 +53,7 @@ set -u -o pipefail
 
 workspace=$(jj root) || exit 125
 export CARGO_TARGET_DIR="$workspace/target/bisect/${JJ_BISECT_TARGET:?}"
+export CARGO_BUILD_BUILD_DIR="$CARGO_TARGET_DIR"
 scratch=$(mktemp -d) || exit 125
 trap 'rm -rf -- "$scratch"' EXIT
 git archive "${JJ_BISECT_TARGET:?}" | tar -x -C "$scratch" || exit 125

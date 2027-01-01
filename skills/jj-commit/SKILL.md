@@ -156,9 +156,9 @@ description; do not finish or advance the working-copy change.
 7. For each branch you develop, mark the verified commit with a local jj
    bookmark. Advance the same bookmark as the branch grows. Never mark the
    empty child or move unrelated refs. Once all work is complete, verify the
-   bookmark and retained files before removing the session's disposable
-   workspaces. Keep the main checkout and unrelated workspaces. Report the
-   bookmark and cleanup outcome.
+   bookmark and retained files. Release any `cargo-cache-pool` ticket before
+   removing the session's disposable workspaces. Keep the main checkout
+   and unrelated workspaces. Report the bookmark and cleanup outcome.
 
 Follow repository rules for retaining results and reports. Never track them
 without explicit user approval. Use the main workspace's designated durable

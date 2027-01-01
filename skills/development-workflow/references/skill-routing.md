@@ -35,6 +35,7 @@ an automatic post-implementation checklist.
 | Understand a stack's actual capabilities and dependencies | `recognize-stack-features` | Read-only evidence for reviews, splits, and restack planning; reuse an existing feature inventory when still valid. |
 | Describe or finish ordinary jj work | `jj-commit` | Owns ordinary task commits and message guidance for merge-ready changes, development checkpoints, and experiments. Description-only and message-only requests retain their scope. |
 | Manage a jj session workspace, develop a stack, or review and apply targeted fixes | `jj-development-workflow` | Owns workspace setup and removal, branch bookmarks, artifact retention, and additive commits. |
+| Select Cargo targets for builds, tests or checks across checkouts | `cargo-cache-pool` | Reserves main's cache for main, coordinates exclusive jj pool tickets and release, and isolates clean builds and revision comparisons. |
 | Merge upstream features into a fork or follow an upstream Rust crate API change | `pull-upstream-changes` | Owns upstream target selection, integration checkpoints, and smoke tests for affected downstream behavior in Git, jj, or Cargo. |
 | Split a bounded set of mixed jj changes into semantic units | `jj-split` | Preserve combined behavior and original history as specified; splitting grants no behavior-fix authority. |
 | Review a jj stack and design a broader reconstruction | `jj-plan-restack` | Owns read-only review, source snapshot, semantic timeline, redistribution, boundaries, and handoff. |

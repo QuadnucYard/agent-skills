@@ -31,6 +31,11 @@ Start from the recorded downstream revision there even if the working copy is
 elsewhere. Reserve extra workspaces for parallel work. Get explicit user
 approval before affecting a workspace outside this session.
 
+For Rust smoke tests, follow `cargo-cache-pool` from the baseline through
+the final checkpoint. Release any ticket before removing the checkout.
+Keep both Cargo output directories private to the worktree if pooling is
+unavailable. Never borrow main's target from another checkout.
+
 Pick a quick smoke test through an affected consumer or public entry point. Reuse
 existing checks that assert the relevant outputs, state changes, or errors. Add a
 focused check when existing coverage would miss an important regression. Before

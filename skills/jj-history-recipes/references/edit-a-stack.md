@@ -41,7 +41,9 @@ jj --no-pager new --no-edit -B F -m 'Migrate callers to new API'
 # Record the second inserted change as M.
 jj --no-pager run -r M --root --restore-descendants -- /absolute/path/to/migrate-callers.sh
 jj --no-pager diff --from "$old_f" --to F --summary
-jj --no-pager run -r 'R::F' --ignore-changes -- cargo test
+jj --no-pager run -r 'R::F' --ignore-changes --clean --root -- sh -c '
+  CARGO_TARGET_DIR="$PWD/target" CARGO_BUILD_BUILD_DIR="$PWD/target" cargo test
+'
 ```
 
 `R` introduces the compatibility layer, `M` migrates consumers, and `F`

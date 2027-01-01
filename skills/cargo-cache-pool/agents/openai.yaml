@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cargo Cache Pool"
+  short_description: "Reuse Rust dependencies across isolated jj workspaces"
+  default_prompt: "Use $cargo-cache-pool to select a safe Cargo target for this workspace and release any claimed slot after verification."

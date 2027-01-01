@@ -130,13 +130,12 @@ and include a short example when it helps the user see the difference.
    cleanup. Get explicit approval before affecting a workspace outside
    the session, including via a history rewrite.
 
-   For Rust work, set `CARGO_TARGET_DIR` to the absolute path of the main
-   checkout's Cargo target directory to reuse builds. If the cache is stale,
-   first try clearing only this workspace's artifacts when that is simple
-   and safe. Never run an unscoped `cargo clean` on the shared target. For an
-   isolated build, set `CARGO_TARGET_DIR` to the absolute path of this
-   workspace's own `target/` so cleanup removes it. Never put a private
-   target in a sibling directory, `/tmp`, or elsewhere outside the workspace.
+   For Rust builds, use `cargo-cache-pool`. Reserve the main target for
+   main itself. In other jj workspaces, keep the same pool ticket across
+   verification commands and release it before cleanup. When pooling is
+   unavailable or isolation is needed, set both `CARGO_TARGET_DIR` and
+   `CARGO_BUILD_BUILD_DIR` to an absolute private path under the current
+   checkout's `target/`. Use a fresh path for clean verification.
 
 Cover the full intended outcome and interactions. Resolve correctness gaps now,
 and name justified extension boundaries and their reconsideration triggers

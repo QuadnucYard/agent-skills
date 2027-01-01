@@ -38,6 +38,15 @@ explicit executables. Tests run copied skill scripts in isolated repositories
 and check preservation, lineage, dependencies, and conflict predictions. CI runs
 them on Windows and Linux and checks the Python helper/tests with `mypy --strict`.
 
+The Cargo pool tests use Python 3.11+, jj, Git and Cargo with a host Rust
+toolchain. They create temporary repositories and a local Git dependency.
+They exercise concurrent claims, release during a live build, orphan recovery,
+stale tickets, package removal and dependency reuse across real checkouts.
+
+```sh
+python -B -m unittest discover -s tests -p test_cargo_pool.py -v
+```
+
 ## Shared guidance
 
 When extending writing skills from manuscript reviews, extract only the

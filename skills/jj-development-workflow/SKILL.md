@@ -88,16 +88,13 @@ before risking their loss.
 
 ## Keep Cargo caches disposable
 
-When sharing Rust builds, set `CARGO_TARGET_DIR` to the absolute path of the
-main checkout's Cargo target directory. If the cache is stale, check which
-target Cargo will clean. Try clearing only this workspace's build artifacts
-first when that is simple and safe. If you cannot isolate them, switch to a
-private target. Never run an unscoped `cargo clean` against the shared target.
-
-For an isolated rebuild, explicitly point `CARGO_TARGET_DIR` at the absolute
-`<agent-workspace>/target/` path. Never put a private cache in a sibling
-directory, `/tmp`, or any other external location. Removing the workspace
-must remove its private cache too.
+Use `cargo-cache-pool` for Rust builds. Only main uses main's target, even
+when two workspaces are at the same commit. Keep the session's ticket
+across serial commands. Each parallel workspace needs its own claim.
+For clean checks or when pooling is unavailable, point both
+`CARGO_TARGET_DIR` and `CARGO_BUILD_BUILD_DIR` at a private absolute path
+under this workspace's `target/`. Use a fresh path for isolated checks.
+Never clean another workspace's cache.
 
 ## Quick development
 
@@ -176,8 +173,10 @@ complete, remove the session's own disposable workspace too, including one
 pre-created for this agent. Keep the main checkout and other users' or
 agents' workspaces intact.
 
-1. Stop tools using the checkout. Account for tracked, untracked, and ignored
-   files. Finish all intended commits and preserve any remaining valuable
+1. Stop tools using the checkout. Release its `cargo-cache-pool` ticket while
+   the checkout and Cargo manifests still exist. Verify that cleanup succeeded.
+   Account for tracked, untracked, and ignored files. Finish all intended
+   commits and preserve any remaining valuable
    files. Verify the working copy is clean and each branch bookmark resolves
    to its recorded tip in the shared repository. If anything is at risk,
    keep the workspace and report the blocker.

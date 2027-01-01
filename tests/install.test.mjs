@@ -69,6 +69,7 @@ test("real skills CLI installs available skills with every resource", async () =
 for (const [name, resource] of [
   ["skill-router", "SKILL.md"],
   ["development-workflow", "references/skill-routing.md"],
+  ["cargo-cache-pool", "scripts/cargo_pool.py"],
   ["experiment-design-and-audit", "references/report-contract.md"],
   ["cs-academic-writing", "references/method-and-formalization.md"],
   ["paper-writing-workflow", "references/revision-comments-and-cuts.md"],

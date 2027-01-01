@@ -31,6 +31,7 @@ installer below. Include the checkout path with the task, for example
 | `requirement-alignment-check` | Restate requests for confirmation and check refinements against original intent, ambiguities, and acknowledged issues. |
 | `feature-planning` | Confirm design details and prioritize incremental features with effective tests and evidence-based confidence. |
 | `rust-style-guide` | Apply personal Rust conventions for project layout, naming, types, control flow, and error handling. |
+| `cargo-cache-pool` | Reserve main's Cargo target and reuse compiled dependencies across jj workspaces through exclusive, disposable cache slots. |
 | `pull-upstream-changes` | Merge selected upstream features into a fork or migrate Rust callers to updated crate APIs, with smoke tests at integration checkpoints. |
 
 ### Design and code review

@@ -2,6 +2,10 @@
 
 ## Required validation
 
+For Rust, use `cargo-cache-pool` to select output directories. Give each
+independent revision comparison fresh private target and build directories.
+Release any session ticket before removing the workspace.
+
 Apply validation to the requested scope. A completed partial port is checked
 against its selected-feature target; unrelated deferred work and its missing
 dependencies do not block it. Selected work still requires its prerequisites.
