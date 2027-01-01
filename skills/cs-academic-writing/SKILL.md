@@ -33,10 +33,10 @@ Read the relevant references before drafting, revising, or auditing that part of
 
 | Layer | Task | Guidance |
 | --- | --- | --- |
-| Academic | Contribution, challenge framing, case-to-challenge mapping, definitions, section roles | [Argument and definitions](references/argument-and-definitions.md) |
-| Academic | Design/manuscript/implementation reconciliation, overview, design choices, formalization, guarantees | [Method and formalization](references/method-and-formalization.md) |
+| Academic | Contribution, challenge framing, case-to-challenge mapping, definitions, model domains and scope, section roles | [Argument and definitions](references/argument-and-definitions.md) |
+| Academic | Design/manuscript/implementation reconciliation, overview, general rules and specializations, iteration, convergence, formalization, guarantees | [Method and formalization](references/method-and-formalization.md) |
 | Academic | Research questions, experimental setup, extra resources, metrics, oracles, bounded results | [Evaluation reporting](references/evaluation-reporting.md) |
-| Academic | Figure/table claim alignment, unfavorable outcomes, encodings, diagram accuracy, prose role | [Figures and tables](references/figures-and-tables.md) |
+| Academic | Figure/table claim alignment, unfavorable outcomes, encodings, method diagrams and data flow, prose role | [Figures and tables](references/figures-and-tables.md) |
 | Academic | Claim-level source support, original sources, citation roles, metadata verification | [Citations](references/citations.md) |
 | Style | Paragraph/section flow, method-example placement, prose/voice, adjectives, acronyms, emphasis, formulas/notation, captions, table notes | [Style and presentation](references/style-and-presentation.md) |
 
@@ -55,15 +55,18 @@ Read the relevant references before drafting, revising, or auditing that part of
 - [ ] Rigor, formalism, and revision decisions match target readers/reviewers and pass ROI (low-ROI concepts cut; bad suggestions rejected).
 - [ ] Every use has a sufficient prior definition; no circular dependencies remain; every definition has a substantive downstream use; abstract, displays, and supplements remain locally intelligible.
 - [ ] Each concept or motivation readers must recall is established earlier in the manuscript. Flag missing explanations at the first use that depends on them.
+- [ ] Readers can explain what the representation enables, how it differs from prior work, and which general rule each case instantiates.
+- [ ] For iterative methods, readers can trace one update, identify the stopping condition, and derive the outputs. The paper justifies any convergence claim.
 - [ ] Overview, formal statements, examples, and diagrams reflect the chosen sound design; discrepancies with the implementation are classified and traced; proposed, proven, implemented, and measured claims stay distinct.
 - [ ] RQs map cleanly to claims, comparisons, metrics, oracles, evidence, and qualified conclusions; task selection and metric non-redundancy are justified; extra resources and asymmetries are disclosed or qualified.
 - [ ] Proofs, sources, and data support the claims; ties, losses, uncertainty, failures, and costs are reported alongside gains; no findings, methods, alternatives, or citations are fabricated.
 - [ ] Figures and tables have a clear claim, comparable axis, labels, units, non-color-only encoding, distinct zero/missing/N/A/timeout values, accurate diagrams, and an argumentative role in prose.
+- [ ] Method diagrams distinguish operations, states, and data. Grouping, scope, and feedback paths match the method.
 - [ ] Citations attach to the exact claim they support, prefer original sources, distinguish roles, avoid stuffing, and have verified metadata.
 
 ### Style and presentation (optional refinements unless meaning is obscured)
 
-- [ ] Paragraphs have one identifiable topic sentence and clean transitions; method examples are grouped at the end of their respective subsections (after all subsubsections).
+- [ ] Paragraphs have one identifiable topic sentence. Adjacent sentences make changes of subject clear. Method examples are grouped at the end of their respective subsections (after all subsubsections).
 - [ ] Comparable experiments follow a consistent presentation order; result paragraphs open with the direct answer/outcome; broader implications stay in Discussion.
 - [ ] Adjectives are used sparingly and grounded; conditions stay close to claims; voice distinguishes authorial actions (`We`) from artifact behavior; prior work is discussed neutrally.
 - [ ] Canonical names stay consistent; acronyms are defined on first relevant use; italics and bold text are used sparingly.

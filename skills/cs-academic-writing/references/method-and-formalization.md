@@ -22,13 +22,27 @@ For example, a reachability algorithm starts at the source and extends the reach
 
 ## Explain the chosen design
 
-- Give the overview only the mechanisms readers need to explain the central idea. Link each to the problem it addresses. Group supporting operations under the step they serve and keep reproducibility details in the detailed method or supplement.
+- Lead with what the design enables. When introducing a representation, name the distinction it preserves or the query it makes possible. Explain the method well enough for another team to adapt or improve it. Move prototype-specific details to the implementation section unless they affect the method's semantics or guarantees.
+- Keep the overview focused on the central idea. Trace one input from its origin through the steps that transform it into an output. Map key abstractions to the input as they appear. Explain what each phase does and which problem it solves before using its name as a signpost.
 - Introduce constraints created by a design choice after explaining that choice. If a special case looks like a patch, show what would fail without it and derive the handling from a shared rule where possible. State the rationale and limits of genuine heuristics. Flag exceptions with no defensible explanation.
-- Test the overview as a self-contained explanation: can a reader trace the input through the major steps to the output, identify why the steps fit together, and understand what the subsequent method subsections will explain?
+- Check that the overview alone explains why the steps fit together and what the subsequent method subsections will cover. Group supporting operations under the step they serve and keep reproducibility details in the detailed method or supplement.
 - In detailed method sections, focus on mechanism and formal specification. Do not repeat motivations, challenge-to-step mappings, or obvious benefits already established in the overview. Explain locally when rationale is needed for an otherwise unclear definition or assumption.
 - For non-obvious design choices, explain why a meaningful alternative was not selected, under which assumptions, and what tradeoff follows. Do not invent alternative designs or imply measured superiority without evidence. Not every routine step needs justification.
 - Audit entities, intermediate products, and steps introduced in background, overview, or diagrams against the chosen design. Remove unused details unless they serve another explicit role. Ensure every promised component is specified or clearly scoped out.
 - Cite selectively in methods: support a specific non-obvious design choice, acknowledge borrowed/adapted methods, or establish a necessary known fact. Attribute borrowed material even if it is routine. Avoid unrelated citation surveys inside algorithm descriptions.
+
+## Explain iteration and convergence
+
+Describe one update before describing repetition. Identify the initial state, what the update reads and changes, and which results feed the next update. Distinguish observations recorded for later use from feedback that changes the current computation.
+
+For a fixed point, say which state components have stopped changing under which rules. Explain why repeated updates converge under the stated assumptions, including what prevents oscillation when relevant. Distinguish a stopping cap from convergence. Show how the final state yields each reported output and what carries over or resets if a new pass starts.
+
+## Derive specific cases from a common rule
+
+- Give the general rule before its specializations, including the baseline behavior that the contribution changes. At each step, make the inputs, applicability conditions, outputs, and preserved properties clear enough to follow the model from one subsection to the next. Use an equation or pseudocode where a missing operation would otherwise leave a gap.
+- Group cases by their effect. State which inputs the rule applies to, what changes, and what stays invariant. Explain how each specialization follows from the rule.
+- Introduce a named function when it captures a consequential choice or a reusable operation. Explain the difficulty it resolves, what determines its result, and why each parameter matters. Choose parameters that capture the properties that actually govern behavior. If the construction comes later, state its contract before use and give the construction before relying on its details.
+- When several policies implement one rule, consider a table pairing each policy with its selection condition and effect. Keep the shared mechanism in the text and explain exceptions where they affect the result.
 
 ## Choose the level of formalism
 

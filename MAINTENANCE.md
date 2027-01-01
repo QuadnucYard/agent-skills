@@ -40,6 +40,11 @@ them on Windows and Linux and checks the Python helper/tests with `mypy --strict
 
 ## Shared guidance
 
+When extending writing skills from manuscript reviews, extract only the
+general writing requirements. Never reuse the author's research, draft
+passages, or review notes as examples, even with names changed. Omit the
+example or invent an independent one in an unrelated domain.
+
 `recognize-stack-features` provides a reusable, read-only feature recognition
 contract for reviews, splits, and restack plans. Its standalone Python/Git
 evidence collector retains per-parent diffs, intermediate trees, and unclassified

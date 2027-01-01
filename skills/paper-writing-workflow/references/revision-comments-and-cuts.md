@@ -16,14 +16,21 @@ Version control preserves source history. [Working records](working-records.md) 
    - **Pending edits.** When a change implies a deferred follow-up edit elsewhere (for example, revising an earlier section requires updating a later section together in a subsequent pass), add a brief `pending` comment noting what remains to update.
    - **Rejected approaches and suggestions.** When an earlier attempt (such as an alternative structure or framing) was tried or discussed and dropped, or when a review suggestion is rejected (e.g., for poor ROI), add a brief source comment stating what was tried or suggested, why it was rejected, and (where applicable) why the current choice was kept—preventing similar suggestions from recurring—without keeping discarded prose in full or inventing unconsidered alternatives.
    - **Recall comments.** Whenever a passage assumes a concept or motivation explained elsewhere, add a factual source comment beside the use. Name what readers must recall and point to the earlier passage using a stable label or a heading with a specific paragraph or example. Verify the target again after moves, renames, or cuts. These factual pointers need no storytelling approval.
-   - **Summary comments.** You may add concise overview comments explaining what a passage is about and what role it serves in the argument, only after the user confirms that this storytelling is acceptable. Do not add unconfirmed summary or logic comments.
+   - **Logic and summary comments.** Add these only after the user confirms the passage's role in the argument. In every logic note (such as `[Logic]`), state **what this passage must establish** and **what it must avoid or defer** according to the agreed review. Make both instructions specific to this passage. Name where deferred material belongs when agreed. If the review sets no exclusion, say so without inventing one. Keep tentative suggestions and unresolved questions in their review notes.
    - In comments you add or rewrite, omit review IDs, numbering, checklist labels, and volatile source line numbers (such as `R-001`, `H1`, `M4`, `L2`, `draft.typ:941`, or `object.rs:469`).
 
-For example, a method paragraph might rely on both a definition and a reason for avoiding repeated work. Use the manuscript's comment syntax to point to each source.
+For example, a review of a fictional listening study might yield this logic note.
 
 ```typst
-// <def-newly-reachable> defines which nodes count as newly reachable.
-// The single-edge example in <sec-motivation> shows why rescanning old nodes is costly.
+// [Logic] Define when each listening trial starts and ends so readers can compare durations.
+// Leave participant recruitment to the study design section. Avoid discussing results here.
+```
+
+A separate recall comment can point to an earlier definition and motivation.
+
+```typst
+// <sec-trials> defines the duration of a listening trial.
+// <sec-pilot> explains why the comparison excludes pauses between trials.
 ```
 
 ## Shorten the manuscript

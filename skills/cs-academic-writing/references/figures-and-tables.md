@@ -18,3 +18,10 @@ Before building a table or figure, identify the intended reader takeaway, compar
 - Make units, conditions, and special encodings interpretable from the display, caption, or notes.
 - Reference every included table and figure from the prose, and give it an argumentative role.
 - Ensure rendered displays have legible labels, accurate arrow directions, clean alignment, and no clipping (see `$paper-writing-workflow` for when to run targeted figure checks).
+
+## Check a method diagram against the prose
+
+- Make each node's role clear through labels, shapes, or a legend. Distinguish operations, data, states, and stopping conditions. Mark whether the depicted state belongs to one item, a collection, or the whole computation.
+- Show which operations are peers and which are parts of a larger step. Use grouping to express containment and arrows to express sequence or dependency.
+- Trace each arrow and name what it carries or triggers. Show where feedback enters the next update and label any computation needed to derive the outputs from the final state.
+- Match the overview's terminology. Qualify generic verbs with their operands or effects so readers can identify the proposed operations and distinguish them from established ones.

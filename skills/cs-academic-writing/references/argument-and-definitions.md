@@ -16,6 +16,8 @@ Separate **problem challenges** (obstacles under any approach) from **method cha
 
 Suppose adding one edge makes just two more nodes reachable from a source. A fresh traversal scans the entire reachable region again. Can we find every newly reachable node without rescanning the old region? Show how starting at the new edge and expanding only newly reached nodes limits the work in this case. Acknowledge that a single edge can also open up a large region.
 
+Use a concrete case to expose a class of problems. Name the property shared by the cases, explain what requirement follows, then show how the design meets it.
+
 Show what each case demonstrates before introducing the proposed mechanism. For example, multiple paths can reach the same node regardless of the algorithm. Keeping a work queue free of duplicate entries becomes relevant only after choosing a queue-based approach.
 
 Give cases and challenges distinct labels and state their relationship in both the prose and the diagram. Use wording such as “Case A illustrates Challenge 1.” A bare “C1” beside a case can look like a case number.
@@ -33,9 +35,15 @@ Include named constructs, assumptions, categories, intermediate products, metric
 
 For example, define a timeout as a request receiving no response within the configured limit. Define the timeout rate as timed-out requests divided by all requests sent before comparing rates. If the paper only reports counts, remove the unused rate definition.
 
+## Define what the model represents
+
+- Explain the kinds of elements before combining them into a domain. Define a set's elements or a map's keys and values before explaining how to populate it. Give technical terms precise referents, including in headings. Explain what each abstract index identifies in the problem.
+- Separate the information a record contains from the evidence used to compute it. Several sources can determine one field. State which components can vary independently, what is shared across instances, and when two records count as equal if the rules rely on equality. Include only storage details that affect the model.
+- Identify which concepts are standard and which the paper extends. When reusing familiar notation with changed semantics, spell out the change at first use. Choose a distinct name or symbol if the conventional reading would mislead readers. If the paper claims to generalize a prior model, show how to recover that model and state any assumptions needed.
+
 ## Check what readers must recall
 
-When a passage assumes a concept or motivation without explaining it locally, find where the reader first learned it. Verify that the earlier passage establishes the same meaning, scope, or reason. For example, defining reachability alone does not explain why rescanning a graph is costly.
+When a passage assumes a concept or motivation without explaining it locally, find where the reader first learned it. Verify that the earlier passage establishes the same meaning, scope, or reason. A definition alone may leave the reason for a choice unexplained.
 
 - **Established earlier.** When editing, add a source comment beside the use identifying the concept or motivation and the specific earlier passage. If readers could miss the connection, include a short reminder or cross-reference in the published prose too. Readers cannot see source comments.
 - **Missing or introduced too late.** Treat this as a writing defect even if the intended meaning seems obvious to the author. Identify the first dependent passage and explain what needs to be introduced there or earlier. A bare mention, a later definition, or an explanation confined to comments leaves the gap open.
