@@ -93,7 +93,16 @@ We compare its success rate with that of #method-name on the same candidate sets
 #bibliography(("references/managed.bib", "references/supplemental.bib"))
 ```
 
-A figure/table file should return its body without duplicating the surrounding numbered figure. Use stable descriptive labels and `@label` references, not hard-coded section, figure, table, or equation numbers. Choose explicit `kind` when automatic inference is unreliable. Respect the existing template and bibliography style.
+Use stable descriptive labels and `@label` references, not hard-coded section, figure, table, or equation numbers. Choose explicit `kind` when automatic inference is unreliable. Respect the existing template and bibliography style.
+
+## Figure sources
+
+A file in `figures/` can use either style.
+
+- **Function with a standalone demo.** Define a function that returns the figure body, such as `#let pipeline() = $A -> B$`, and call `#pipeline()` at the top level so the file renders on its own. In the manuscript, use `#import "../figures/pipeline.typ": pipeline` and pass `pipeline()` to `#figure`. Importing the function leaves the demo out of the manuscript.
+- **Direct content.** Write the figure body at the top level. The manuscript passes `include "../figures/pipeline.typ"` directly to `#figure`, as in the table example above.
+
+In both styles, keep the numbered `#figure` wrapper, caption, and label in the consuming document. Let the consumer fit the body to the available space. Never auto-scale the figure or fit it to a page or column inside the figure file. Inherit typography from the consumer or shared template and avoid hard-coded local settings such as font sizes.
 
 ## Math notation and syntax
 

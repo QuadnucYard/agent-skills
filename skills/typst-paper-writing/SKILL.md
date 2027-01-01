@@ -39,6 +39,7 @@ Run this alongside the checklists in `$cs-academic-writing` and `$paper-writing-
 
 - [ ] `main.typ` is the entry point (not `paper.typ`), `template.typ` and `abstract.typ` are separate files, and `main.typ` stays lightweight without heavy prose or styling.
 - [ ] Shared `#let` aliases, `@label` references, and `#include`/`#import` paths compile cleanly with no unresolved references or citations.
+- [ ] [Figure sources](references/typst-authoring.md#figure-sources) expose a function with a standalone demo or directly includable content. The consumer handles fitting, and figures inherit typography without hard-coded font sizes.
 - [ ] Check [math notation](references/typst-authoring.md#math-notation-and-syntax) for arguments accidentally included in subscripts and unnecessary brace escapes.
 - [ ] `notes/outline.typ` and `notes/citations.typ` (if used, literal keys) match the Typst manuscript.
 - [ ] Source comments use `//` syntax, and any large Typst cuts moved per `$paper-writing-workflow` live in `notes/cut.typ` (not Markdown) with a `<cut-...>` reference comment in place.
