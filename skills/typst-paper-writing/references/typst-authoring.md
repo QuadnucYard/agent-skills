@@ -97,9 +97,11 @@ A figure/table file should return its body without duplicating the surrounding n
 
 ## Math notation and syntax
 
+- Typst has no macros. `#let` binds names to values, and functions operate on evaluated arguments without substituting source text.
 - Check frequent expressions for crowded subscripts and superscripts. Consider a short distinct symbol for a recurring quantity with fixed indices. State the shorthand's scope and preserve indices that distinguish varying quantities.
 - Distinguish math mode, markup mode, and code mode. Use named aliases directly in math when appropriate, and `#alias` in markup. Use quoted math text or `op(...)` for multi-letter notation as appropriate.
-- Avoid the subscript/function-call parsing trap: if the intended expression is a subscripted symbol followed by an ordinary parenthesized argument, use `$a_b (c)$` or explicit grouping, rather than `$a_b(c)$`, where the parentheses may bind to the subscript or be parsed as a math call. Preserve intentional Typst calls such as `frac(a, b)`; do not globally insert spaces before parentheses.
+- Write `$f_a (x)$` to keep `(x)` outside the subscript. In `$f_a(x)$`, the entire `a(x)` is the subscript. After `#let fa = $f_a$`, write `$fa(x)$` without the space. The alias already holds the complete expression, so the subscript ends at `a`.
+- Write braces directly in math mode, as in `${x, y}$`. They need no TeX-style escaping.
 - Use the manuscript's existing Typst version, template, and packages. Consult the official documentation for unfamiliar or version-sensitive syntax. Avoid new dependencies unless they provide a clear benefit.
 
 ## Diff-friendly writing

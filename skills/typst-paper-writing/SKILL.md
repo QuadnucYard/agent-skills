@@ -38,7 +38,8 @@ When you first read this skill for a manuscript project, read the project instru
 Run this alongside the checklists in `$cs-academic-writing` and `$paper-writing-workflow`:
 
 - [ ] `main.typ` is the entry point (not `paper.typ`), `template.typ` and `abstract.typ` are separate files, and `main.typ` stays lightweight without heavy prose or styling.
-- [ ] Shared `#let` aliases, `@label` references, `#include`/`#import` paths, and math grouping (`$a_b (c)$` where needed) compile cleanly with no unresolved references or citations.
+- [ ] Shared `#let` aliases, `@label` references, and `#include`/`#import` paths compile cleanly with no unresolved references or citations.
+- [ ] Check [math notation](references/typst-authoring.md#math-notation-and-syntax) for arguments accidentally included in subscripts and unnecessary brace escapes.
 - [ ] `notes/outline.typ` and `notes/citations.typ` (if used, literal keys) match the Typst manuscript.
 - [ ] Source comments use `//` syntax, and any large Typst cuts moved per `$paper-writing-workflow` live in `notes/cut.typ` (not Markdown) with a `<cut-...>` reference comment in place.
 - [ ] Protected files were untouched; build/check commands and results, unavailable prerequisites, and remaining issues are reported.
